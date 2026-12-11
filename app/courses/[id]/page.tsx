@@ -1408,6 +1408,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
+        bookingUrl={isPortugal ? portugalProfile?.bookingUrl : null}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
         directionsUrl={directionsUrl}
