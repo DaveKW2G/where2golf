@@ -3,7 +3,7 @@ import dynamic from 'next/dynamic'
 import { useEffect, useMemo, useState } from 'react'
 import CourseCard from '@/components/CourseCard'
 import CorkPriceControls from '@/components/CorkPriceControls'
-import { corkDate, corkBandDisplay } from '@/lib/cork-pilot'
+import { corkDate, corkSelectedBand } from '@/lib/cork-pilot'
 import Link from 'next/link'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
 import { travelBandLabel, travelMonth } from '@/lib/portugal-travel-month'
@@ -76,7 +76,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const filtered = useMemo(() => {
     if (!corkPilot || !corkDay) return filterCourses(courses, filters, origin, sort, month)
     const relevant = courses.flatMap(c => {
-      const match = corkBandDisplay(c.id, corkDay, corkMember)
+      const match = corkSelectedBand(c.id, corkDay, corkMember, c.price_range)
       if (filters.price && !match.bands.includes(filters.price)) return []
       return [{ ...c, price_range: match.bands[0] ?? null }]
     })

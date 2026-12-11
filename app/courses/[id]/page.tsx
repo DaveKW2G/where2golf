@@ -1094,7 +1094,7 @@ export default async function CoursePage({
               </div>
 
               {isCork && corkTariff?.par && <p className="mt-2 text-sm font-semibold text-slate-700">Par {corkTariff.par}</p>}
-              {isCork && <div className="mt-4"><CorkCourseFees id={course.id} guideBand={course.price_range} /></div>}
+              {isCork && <div className="mt-4"><CorkCourseFees id={course.id} guideBand={course.price_range} discount={course.golf_ireland_discount} /></div>}
               {!isCork && <Link
                 href={priceGuideHref}
                 className="mt-3 inline-block text-sm font-semibold text-emerald-700 no-underline hover:text-emerald-900"
@@ -1114,10 +1114,7 @@ export default async function CoursePage({
                       value={`${course.holes} holes`}
                     />
 
-                    <DetailRow
-                      label="Golf Ireland Discount"
-                      value={corkTariff?.rates.some(rate => rate.member) ? "Member band shown above" : golfIrelandDiscountText}
-                    />
+                    {!isCork && <DetailRow label="Golf Ireland Discount" value={golfIrelandDiscountText} />}
                   </>
                 ) : isPortugal ? (
                   <>

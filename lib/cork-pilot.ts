@@ -1,3 +1,4 @@
+export const cork2026Label = "2026 rates.";
 export const corkGuideHref = "/golf-green-fees-ireland#price-band-guide";
 
 export function isCorkPilot(country: string | null | undefined, region: string | null | undefined) {
@@ -20,7 +21,7 @@ type CourseTariff = {
   closed?: readonly [string, string]; rates: Rate[];
   observed?: { standard: number; late: number; checked: string };
   shortWinterRound?: { holes: number; amount: number; monthLabel: string };
-  publishedBands?: { rows: { label: string; amount: number }[]; note: string; sourceLabel?: string };
+  publishedBands?: { rows: { label: string; amount: number }[]; note?: string; sourceLabel?: string; year?: 2026 | 2027 };
 };
 const fotaObserved = { standard: 180, late: 95, checked: "2026-12-11" };
 const weekday = [1, 2, 3, 4, 5];
@@ -168,7 +169,7 @@ export const corkTariffs: Record<number, CourseTariff> = {
     booking: "https://www.mallowgolfclub.net/visitor-bookings",
     par: 72,
     rates: [],
-    publishedBands: { note: "Indicative 2026 pricing. The club hasn’t published its 2027 tariff yet.", rows: [
+    publishedBands: { year: 2026, rows: [
       { label: "18 holes · published starting band", amount: 25 },
     ] },
   },
@@ -213,7 +214,7 @@ export const corkTariffs: Record<number, CourseTariff> = {
     source: "https://fermoygolfclub.ie/green-fees/",
     booking: "https://www.brsgolf.com/fermoy/visitor_home.php",
     rates: [],
-    publishedBands: { note: "Indicative 2026 pricing. The club lists a separate non-Golf Ireland rate; check which applies when booking.", rows: [
+    publishedBands: { year: 2026, note: "Check with the club which visitor rate applies.", rows: [
       { label: "Visitor weekdays", amount: 30 },
       { label: "Visitor weekends", amount: 40 },
       { label: "Overseas / non-Golf Ireland", amount: 80 },
@@ -230,7 +231,7 @@ export const corkTariffs: Record<number, CourseTariff> = {
   211: {
     source: "https://glengarriffgolfclub.com/visitors/",
     rates: [],
-    publishedBands: { note: "Indicative summer 2026 pricing. The club doesn’t list exact season dates.", rows: [
+    publishedBands: { year: 2026, note: "Summer dates not listed by the club.", rows: [
       { label: "Summer · 9 holes", amount: 30 },
       { label: "Summer · 18 holes", amount: 40 },
     ] },
@@ -240,10 +241,10 @@ export const corkTariffs: Record<number, CourseTariff> = {
     booking: "https://www.blarneygolfclub.ie/book-a-tee-time",
     par: 70,
     rates: [
-      { label: "Summer weekdays", amount: 50, weekdays: weekday, from: "2026-03-20", to: "2026-09-20", tier: "published" },
-      { label: "Summer weekends", amount: 55, weekdays: weekend, from: "2026-03-20", to: "2026-09-20", tier: "published" },
+      { label: "Summer weekdays", amount: 50, weekdays: weekday, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
+      { label: "Summer weekends", amount: 55, weekdays: weekend, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
     ],
-    publishedBands: { note: "Indicative 2026 pricing. The published summer window was 20 March to 20 September.", rows: [
+    publishedBands: { year: 2026, note: "Summer · 20 March to 20 September.", rows: [
       { label: "Summer weekdays", amount: 50 },
       { label: "Summer weekends", amount: 55 },
       { label: "Weekday twilight · after 6 pm", amount: 40 },
@@ -283,8 +284,13 @@ export function matchCorkRate(id: number, date: string, member: boolean) {
     const comparableDate = rate.tier === "2026" ? `2026-${valid.slice(5)}` : valid;
     return (!rate.months || rate.months.includes(Number(valid.slice(5, 7)))) && (!rate.from || rate.from <= comparableDate) && (!rate.to || rate.to >= comparableDate) && (!rate.weekdays || (rate.publicHoliday !== undefined && publicHolidays.has(valid) ? rate.publicHoliday : rate.weekdays.includes(day)));
   });
-  const special = candidates.filter(rate => rate.from && rate.to);
-  const bySeason = special.length ? special : candidates;
+  // A published rate for the selected date beats an indicative fallback.
+  // Don't let an ineligible member-only rule override a visitor rate.
+  const eligible = member ? candidates : candidates.filter(rate => !rate.member);
+  const confirmed = eligible.filter(rate => rate.tier === "published");
+  const sourceRates = confirmed.length ? confirmed : eligible;
+  const special = sourceRates.filter(rate => rate.from && rate.to);
+  const bySeason = special.length ? special : sourceRates;
   const memberOffers = member ? bySeason.filter(rate => rate.member) : [];
   return { rates: memberOffers.length ? memberOffers : bySeason.filter(rate => !rate.member), closed: false };
 }
@@ -293,5 +299,117 @@ export function corkBandDisplay(id: number, date: string, member: boolean) {
   const { rates, closed } = matchCorkRate(id, date, member);
   const bands = [...new Set(rates.map(rate => corkBand(rate.amount)))].sort((a, b) => a.length - b.length);
   const band = bands.length > 1 ? `${bands[0]}–${bands.at(-1)}` : bands[0];
-  return { band, bands, closed, note: closed ? "Closed on selected date" : !band ? "Price band unavailable for this date" : rates.some(r => r.tier === "estimate") ? "Indicative · April rate not confirmed." : rates.some(r => r.tier === "2026") ? "Indicative 2026 pricing." : rates.some(r => r.tier === "undated") ? "Club rate; tariff year not stated." : "" };
+  return { band, bands, closed, note: closed ? "Closed on selected date" : !band ? "Price band unavailable for this date" : rates.some(r => r.tier === "estimate") ? "Indicative · April rate not confirmed." : rates.some(r => r.tier === "2026") ? cork2026Label : rates.some(r => r.tier === "undated") ? "Club rate; tariff year not stated." : "" };
+}
+
+/** The saved directory price is a weekend guide, never a weekday quote. */
+export function corkWeekendGuide(input?: string | null) {
+  const clean = input?.trim();
+  return clean && /^€{1,5}$/.test(clean) ? clean : undefined;
+}
+
+export function corkSelectedBand(id: number, date: string, member: boolean, guide?: string | null) {
+  const result = corkBandDisplay(id, date, member);
+  const valid = corkDate(date);
+  const day = valid ? new Date(valid + "T00:00:00Z").getUTCDay() : -1;
+  const fallback = !result.closed && !result.band && weekend.includes(day) ? corkWeekendGuide(guide) : undefined;
+  return fallback ? { ...result, band: fallback, bands: [fallback], note: "Weekend guide band." } : result;
+}
+
+type FourCells = [number | "Closed" | undefined, number | "Closed" | undefined, number | "Closed" | undefined, number | "Closed" | undefined];
+
+export function corkRateCard(id: number, guide?: string | null, savedDiscount?: string | null) {
+  const tariff = corkTariffs[id];
+  const r = (i: number) => tariff?.rates[i]?.amount;
+  const p = (i: number) => tariff?.publishedBands?.rows[i]?.amount;
+  const short = tariff?.shortWinterRound;
+  const same = (weekday: number | undefined, weekend: number | undefined = weekday): FourCells => [weekday, weekend, weekday, weekend];
+  let amounts: FourCells = [undefined, undefined, undefined, undefined];
+  let context = "";
+  let observedWinter = false;
+  switch (id) {
+    case 103:
+      amounts = [r(0), r(0), "Closed", "Closed"];
+      context = "High season: 14 Apr–10 Oct 2027. A lower late-October tariff also applies; see the club tariff. Winter closure: 1 Nov 2026–13 Apr 2027.";
+      break;
+    case 104:
+      amounts = [undefined, undefined, tariff.observed?.standard, tariff.observed?.standard];
+      observedWinter = true;
+      context = "Deerpark, 18 holes. April’s standard band is indicative. Check the booking site for late tee times.";
+      break;
+    case 108: case 143: case 208:
+      amounts = same(r(0));
+      context = "The club lists one standard visitor band.";
+      break;
+    case 111: case 142: case 147: case 157: case 176: case 188:
+      amounts = same(r(0), r(1));
+      context = id === 147 ? "Midweek: Mon–Thu. Weekend: Fri–Sun. No separate seasonal tariff listed by the club." : "No separate seasonal tariff listed by the club.";
+      break;
+    case 180:
+      amounts = same(p(0), p(1));
+      context = "The club lists no seasonal split or tariff year.";
+      break;
+    case 181:
+      amounts = [p(2), p(3), p(0), p(1)];
+      context = "2026/27 club tariff. Season dates not listed.";
+      break;
+    case 182:
+      amounts = [r(1), r(3), r(0), r(0)];
+      context = "Winter tariff: Jan–Feb. Standard peak tariff: Mon–Thu and Fri–Sun.";
+      break;
+    case 148:
+      amounts = [r(0), r(1), undefined, undefined];
+      context = "Summer: 20 Mar–20 Sep.";
+      break;
+    case 210:
+      amounts = [r(0), r(0), r(1), r(1)];
+      context = "9 holes. Summer: Apr–Sep. Winter: Oct–Mar.";
+      break;
+    case 211:
+      amounts = [p(0), p(0), undefined, undefined];
+      context = "9 holes. Summer dates not listed by the club.";
+      break;
+    case 149: case 185:
+      amounts = [undefined, undefined, short?.amount, undefined];
+      observedWinter = true;
+      // Cobh: €25 weekday and €30 weekend on the same 12-hole layout.
+      if (id === 149) amounts = [undefined, undefined, 25, short?.amount];
+      context = `The observed winter rate was for ${short?.holes} holes. Full-round rates haven’t been verified.`;
+      break;
+    case 110: case 186: case 187: case 189: case 286:
+      amounts = [undefined, undefined, p(0), p(0)];
+      observedWinter = true;
+      context = id === 286 ? "December visitor bookings for 9 holes." : "Winter starting band seen on midweek and weekend bookings.";
+      break;
+    case 209:
+      amounts = same(p(0));
+      context = "Rate is for 18 holes, playing the 9-hole course twice. No separate 9-hole rate.";
+      break;
+    case 183:
+      context = "The club publishes a starting band only; no seasonal tariff confirmed.";
+      break;
+    case 184:
+      context = "The club lists separate visitor categories. Check which rate applies before booking.";
+      break;
+    case 109:
+      context = "The club lists a separate international visitor rate. Check eligibility before booking.";
+      break;
+  }
+  const fallback = corkWeekendGuide(guide);
+  const labels = ["Summer weekday", "Summer weekend", "Winter weekday", "Winter weekend"] as const;
+  const cells = labels.map((label, index) => {
+    const value = amounts[index];
+    const isGuide = value === undefined && index % 2 === 1 && !!fallback;
+    return { label, band: typeof value === "number" ? corkBand(value) : value || (isGuide ? fallback : undefined), isGuide };
+  });
+  const publishedDiscount = ({108: "€80 off (2026 rates).", 111: "€20 off the visitor rate.", 143: "€55 off the visitor rate.", 186: "December off-season offer: up to 50% off."} as Record<number, string>)[id];
+  const stored = savedDiscount?.trim();
+  // Only surface existing discount text when it explicitly gives a saving, not vague notes.
+  const legacyDiscount = stored && /^Save up to \d{1,2}%$/i.test(stored) ? `${stored} (existing guide; check with the club).` : undefined;
+  return {
+    cells, context, observedWinter,
+    has2026: tariff?.publishedBands?.year === 2026 || (!!tariff?.rates.length && tariff.rates.every(rate => rate.tier === "2026")),
+    hasGuide: cells.some(cell => cell.isGuide),
+    discount: publishedDiscount ?? legacyDiscount,
+  };
 }
