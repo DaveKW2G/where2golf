@@ -5,6 +5,9 @@ import Link from "next/link";
 import { createClient } from "@/lib/supabase/server";
 import BackButton from "@/components/BackButton";
 import CourseNavigationLink from "@/components/CourseNavigationLink";
+import CourseCard from "@/components/CourseCard";
+import { getPortugalSearchSummaries } from "@/lib/portugal-search-data";
+import { portugalCourseArtwork } from "@/lib/portugal-course-summary";
 import Breadcrumbs, {
   getIrelandCourseBreadcrumbs,
 } from "@/components/Breadcrumbs";
@@ -47,6 +50,7 @@ type Course = {
 };
 
 type NearbyCourse = {
+  season?: string | null;
   id: number;
   course_name: string;
   town: string;
@@ -70,6 +74,12 @@ type NearbyGuideLink = {
 };
 
 const siteUrl = "https://guestplaygolf.com";
+
+function getPortugalShareImage(id: number, artworkUrl?: string | null) {
+  const artwork = portugalCourseArtwork(id, artworkUrl);
+  // A social preview can't apply our visual crop; don't publish a sprite sheet.
+  return artwork && !artwork.crop ? new URL(artwork.url, siteUrl).href : undefined;
+}
 
 const irelandGolfHubs = [
   {
@@ -248,6 +258,7 @@ export async function generateMetadata({
       : `Planning to play ${data.course_name}? Find guest play rules, handicap requirements, course information and nearby golf courses. Planning a golf trip? Use GuestPlayGolf's free trip planner to share and vote with friends.`;
 
   const openGraphDescription = description;
+  const shareImage = isPortugal ? getPortugalShareImage(data.id) : data.course_image;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -261,11 +272,13 @@ export async function generateMetadata({
       description: openGraphDescription,
       url: canonicalUrl,
       siteName: "GuestPlayGolf",
-      images: data.course_image
+      images: shareImage
         ? [
             {
-              url: data.course_image,
-              alt: `${data.course_name} golf course in ${data.town}`,
+              url: shareImage,
+              alt: isPortugal
+                ? `Original course illustration of ${data.course_name}`
+                : `${data.course_name} golf course in ${data.town}`,
             },
           ]
         : undefined,
@@ -824,6 +837,10 @@ export default async function CoursePage({
       .slice(0, 4);
   }
 
+  const portugalNearbySummaries = isPortugal
+    ? await getPortugalSearchSummaries(nearbyCourses)
+    : {};
+
   const latParam = getSingleParam(resolvedSearchParams.lat);
   const lngParam = getSingleParam(resolvedSearchParams.lng);
 
@@ -884,7 +901,9 @@ export default async function CoursePage({
     "@type": "GolfCourse",
     name: course.course_name,
     url: `${siteUrl}/courses/${course.id}`,
-    image: course.course_image || undefined,
+    image: isPortugal
+      ? getPortugalShareImage(course.id, portugalProfile?.artworkUrl)
+      : course.course_image || undefined,
     telephone: course.phone_number || undefined,
     description: isIreland
       ? `Visitor information for ${course.course_name} and free Irish golf trip planning tools from GuestPlayGolf.`
@@ -1266,7 +1285,33 @@ export default async function CoursePage({
                     </p>
 
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                      {nearbyCourses.map((nearbyCourse) => (
+                      {nearbyCourses.map((nearbyCourse) => isPortugal ? (
+                        <CourseCard
+                          key={nearbyCourse.id}
+                          id={nearbyCourse.id}
+                          country="Portugal"
+                          course_name={nearbyCourse.course_name}
+                          town={nearbyCourse.town}
+                          region={nearbyCourse.region}
+                          holes={nearbyCourse.holes ?? undefined}
+                          independent_guest_days={nearbyCourse.independent_guest_days}
+                          season={nearbyCourse.season ?? undefined}
+                          price_range={nearbyCourse.price_range ?? undefined}
+                          course_type={nearbyCourse.course_type ?? undefined}
+                          max_handicap={nearbyCourse.max_handicap ?? undefined}
+                          distance={nearbyCourse.distanceKm}
+
+                          portugalSummary={portugalNearbySummaries[nearbyCourse.id]}
+                          portugalPlannerFooter={
+                            <CourseNavigationLink
+                              courseId={nearbyCourse.id}
+                              className="inline-flex min-h-11 w-full items-center justify-center gap-1 rounded-lg border border-emerald-900/10 bg-[#f4f7f1] px-3 py-2 text-center text-xs font-semibold text-emerald-900 no-underline hover:bg-emerald-50"
+                            >
+                              View Course <span aria-hidden="true">↗</span>
+                            </CourseNavigationLink>
+                          }
+                        />
+                      ) : (
                         <CourseNavigationLink
                           key={nearbyCourse.id}
                           courseId={nearbyCourse.id}

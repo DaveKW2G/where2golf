@@ -436,9 +436,9 @@ export default function PlannerV2({ country: initialCountry, courses }: { countr
         latitude={course.latitude ?? undefined}
         longitude={course.longitude ?? undefined}
         max_handicap={course.max_handicap ?? undefined}
-        portugalSearch
+
         portugalSummary={course.portugalSummary}
-        portugalPlannerArtworkOnly
+
         portugalPlannerFooter={shortlistFooter}
         searchParams={{ country: "portugal", source: "planner", planner: "true", ...(tripId ? { tripId } : {}), returnTo }}
       />;

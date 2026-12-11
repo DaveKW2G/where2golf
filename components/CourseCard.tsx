@@ -27,9 +27,9 @@ interface CourseCardProps {
   userLat?: number | null
   userLng?: number | null
   searchParams?: Record<string, string | string[] | undefined>
-  portugalSearch?: boolean
+
   portugalSummary?: PortugalCourseSummary
-  portugalPlannerArtworkOnly?: boolean
+
   portugalPlannerFooter?: ReactNode
 }
 
@@ -186,9 +186,7 @@ export default function CourseCard({
   longitude,
   max_handicap,
   searchParams,
-  portugalSearch = false,
   portugalSummary,
-  portugalPlannerArtworkOnly = false,
   portugalPlannerFooter,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
@@ -352,7 +350,7 @@ export default function CourseCard({
     }
   }
 
-  if (isPortugal && portugalSearch) {
+  if (isPortugal) {
     const facts = [
       holes ? `${holes} holes` : null,
       portugalSummary?.par ? `Par ${portugalSummary.par}` : null,
@@ -365,7 +363,7 @@ export default function CourseCard({
     return (
       <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
-          <PortugalSearchCardArt artwork={portugalSummary?.artwork} fallback={portugalPlannerArtworkOnly ? undefined : course_image} />
+          <PortugalSearchCardArt artwork={portugalSummary?.artwork} />
           <div className="space-y-1 px-3 py-3 sm:px-4">
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>

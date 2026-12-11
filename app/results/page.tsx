@@ -305,8 +305,10 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
 
   let sortedCourses = courses ? [...courses] : []
 
-  if (selectedCountry === "portugal" && (params.today === "true" || params.guestPlay || params.price || isPlannerMode)) {
-    sortedCourses = sortedCourses.filter(course => !isPortugalCourseClosed(course.season))
+  if (params.today === "true" || params.guestPlay || params.price || isPlannerMode) {
+    sortedCourses = sortedCourses.filter(course =>
+      course.country?.toLowerCase() !== "portugal" || !isPortugalCourseClosed(course.season)
+    )
   }
 
   if (params.handicap === "N/A") {
@@ -355,9 +357,9 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     })
   }
 
-  const portugalSummaries = selectedCountry === "portugal"
-    ? await getPortugalSearchSummaries(sortedCourses)
-    : {}
+  const portugalSummaries = await getPortugalSearchSummaries(
+    sortedCourses.filter(course => course.country?.trim().toLowerCase() === "portugal")
+  )
 
   const mapHref = (() => {
     const urlParams = new URLSearchParams()
@@ -453,7 +455,6 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
             <CourseCard
               key={course.id}
               {...course}
-              portugalSearch={selectedCountry === "portugal"}
               portugalSummary={portugalSummaries[course.id]}
               userLat={userLat}
               userLng={userLng}
