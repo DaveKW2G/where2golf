@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node’s type-stripping runner requires the explicit extension.
-import { corkDate, matchCorkRate, corkBandDisplay, corkRateCard, corkSelectedBand, corkBand, corkTariffs, corkSummaryBand, isCorkPilot } from "../lib/cork-pilot.ts";
+import { corkDate, matchCorkRate, corkBandDisplay, corkRateCard, corkSelectedBand, corkTwilight, corkBand, corkTariffs, corkSummaryBand, isCorkPilot } from "../lib/cork-pilot.ts";
 assert.equal(isCorkPilot("Ireland", "Cork"), true);
 assert.equal(isCorkPilot("Portugal", "Cork"), false);
 assert.equal(corkDate("2027-02-29"), "");
@@ -79,4 +79,14 @@ assert.equal(corkSelectedBand(110,"2027-04-14",false,"€€").band,undefined);
 assert.equal(corkSelectedBand(110,"2027-04-17",false,"€€").note,"Weekend guide band.");
 assert.equal(corkSelectedBand(103,"2027-04-10",false,"€€€€").closed,true);
 assert.equal(corkSelectedBand(103,"2027-04-10",false,"€€€€").band,undefined);
+assert.equal(corkTwilight(104).band,"€€");
+assert.match(corkTwilight(104).detail,/varies/);
+assert.equal(corkTwilight(148).band,"€");
+assert.match(corkTwilight(148).detail,/after 6 pm/);
+assert.equal(corkTwilight(180).band,"€");
+assert.match(corkTwilight(180).detail,/6:30 pm/);
+assert.match(corkTwilight(182).detail,/Mon–Thu, from 6 pm/);
+assert.equal(corkTwilight(183).band,undefined);
+assert.match(corkTwilight(183).href!,/visitor-bookings/);
+assert.equal(corkTwilight(143).band,undefined);
 console.log("Cork price-band, visitor-date and membership checks passed.");

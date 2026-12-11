@@ -335,7 +335,7 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
     case 104:
       amounts = [undefined, undefined, tariff.observed?.standard, tariff.observed?.standard];
       observedWinter = true;
-      context = "Deerpark, 18 holes. April’s standard band is indicative. Check the booking site for late tee times.";
+      context = "Deerpark, 18 holes. April’s standard band is indicative.";
       break;
     case 108: case 143: case 208:
       amounts = same(r(0));
@@ -412,4 +412,24 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
     hasGuide: cells.some(cell => cell.isGuide),
     discount: publishedDiscount ?? legacyDiscount,
   };
+}
+
+export function corkTwilight(id: number): { band?: string; detail: string; href?: string } {
+  const tariff = corkTariffs[id];
+  switch (id) {
+    case 104: // The direct booking system shows a lower rate on selected late slots.
+      return { band: corkBand(tariff.observed!.late), detail: "Selected late tee times; start time varies." };
+    case 148: // Blarney publishes different twilight euro prices, both in the same band.
+      return { band: corkBand(tariff.publishedBands!.rows[2].amount), detail: "Summer, after 6 pm." };
+    case 180:
+      return { band: corkBand(tariff.publishedBands!.rows[2].amount), detail: "After 6:30 pm." };
+    case 182:
+      return { band: corkBand(tariff.rates[2].amount), detail: "Mon–Thu, from 6 pm." };
+    case 183:
+      return { detail: "Price shown when booking.", href: tariff.booking };
+    case 147:
+      return { detail: "Available; check with the club." };
+    default:
+      return { detail: "Not confirmed." };
+  }
 }
