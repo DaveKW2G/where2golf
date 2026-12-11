@@ -23,10 +23,13 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function AlgarveGolfPage({ searchParams }: { searchParams: Promise<{ travelMonth?: string }> }) {
+export default async function AlgarveGolfPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { courses, error } = await getAlgarveCourses()
   const courseCount = courses.length
-  const month = travelMonth((await searchParams).travelMonth)
+  const params = await searchParams
+  const month = travelMonth(params.travelMonth)
+  const initialQuery = new URLSearchParams()
+  Object.entries(params).forEach(([key, value]) => { if (typeof value === 'string') initialQuery.set(key, value) })
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
@@ -108,6 +111,7 @@ export default async function AlgarveGolfPage({ searchParams }: { searchParams: 
             regionLabel="Area"
             travelOptions={travelMonths()}
             initialTravelMonth={month}
+            initialQueryString={initialQuery.toString()}
           />
         </section>
       </section>

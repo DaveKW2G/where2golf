@@ -31,10 +31,11 @@ type Props = {
   pricingNotice?: string
   travelOptions?: string[]
   initialTravelMonth?: string
+  initialQueryString?: string
 }
-export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "" }: Props) {
+export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "", initialQueryString }: Props) {
   const [initialQuery] = useState(() => {
-    const params = typeof window === 'undefined' ? new URLSearchParams() : new URLSearchParams(window.location.search)
+    const params = new URLSearchParams(initialQueryString ?? (typeof window === 'undefined' ? '' : window.location.search))
     const queryFilters: Filters = {
       search: params.get('search') || '', price: params.get('price') || '',
       courseType: params.get('courseType') || '', holes: params.get('holes') || '',
