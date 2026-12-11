@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalTee } from "@/lib/portugal-course-summary";
-import { portugalFeeStatus, portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalDatedBookingSamples, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
+import { portugalFeeStatus, portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalObservedBandFees, portugalBandLabel, isPortugal2026Fee, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
 type Props = { profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
@@ -19,7 +19,7 @@ const groups:Record<string,string[]>={Practice:["driving_range","putting_green",
 const icons:Record<string,string>={driving_range:"M5 19V5l12 4-12 4M3 19h8",putting_green:"M3 19q9-5 18 0M12 18V3l8 3-8 3",chipping_area:"M3 17q8-11 17 0M3 20h18",practice_bunker:"M3 14q9-7 18 0v5H3z",clubhouse:"M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7",restaurant:"M5 3v7m4-7v7M3 3v5q0 3 4 3v10M17 3q-4 4-4 10h4v8M17 3v10",bar:"M5 3h14l-7 10zM12 13v7m-5 0h10",pro_shop:"M4 8h16l-2 13H6zM9 8V5a3 3 0 0 1 6 0v3",buggy_hire:"M3 16V9h13l5 7v3H3zM6 9V5h10v4M16 9v7",trolley_hire:"M4 3h3l6 12 6 2M8 7l7-2 4 10-6 2",club_hire:"M7 9l2 12h8l2-12zM9 9L6 3H3m10 6V3h3m0 6 4-5h2"};
 function Icon({name}:{name:string}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-emerald-700"><path d={icons[name]||"M4 12l5 5L20 6"}/></svg>}
 const descriptions=["Forgiving","Moderate","Balanced","Challenging","Very challenging"];
-const feeLabels:Record<string,string>={high_season:"High season",mid_season:"Mid season",low_season:"Low season",premium_season:"Premium season",twilight:"Twilight",standard_visitor:"Standard visitor",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
+const feeLabels:Record<string,string>={high_season:"High season",mid_season:"Mid season",low_season:"Low season",premium_season:"Premium season",twilight:"Twilight",standard_visitor:"Standard round",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
 export default function PortugalCourseProfile(p:Props){
  const profile=p.profile,tees=profile?.tees||[],routes=[...new Set(tees.map(t=>t.routing))];
  const [routing,setRouting]=useState(routes[0]??"");
@@ -38,16 +38,20 @@ export default function PortugalCourseProfile(p:Props){
  const cats=["high_season","mid_season","low_season","twilight"];
  if(profile?.fees.some(f=>f.category==="premium_season"))cats.unshift("premium_season");
  for(const k of ["weekday","weekend","off_season","standard_visitor"])if(profile?.fees.some(f=>f.category===k&&f.band)||(!profile&&k==="standard_visitor"))cats.push(k);
- const show2026Guide=usesPortugal2026FeeGuide(profile?.fees??[]);
  const feeHoles=active?.holes??p.holes;
- const bookingSamples=portugalDatedBookingSamples(profile?.fees??[],feeHoles);
+ const show2026Guide=usesPortugal2026FeeGuide(profile?.fees??[],feeHoles);
+ const observed=portugalObservedBandFees(profile?.fees??[],p.priceDate,feeHoles);
  const feeRows=cats.map(k=>{
    const all=profile?.fees.filter(f=>f.category===k&&f.band&&!portugalBookingSampleDate(f))||[];
+   const online=observed.filter(f=>f.category===k);
    const current=portugalHeadlineFees(all,p.priceDate,feeHoles);
-   const fees=current.length||!show2026Guide?current:portugal2026GuideFees(all,feeHoles);
-   return {k,all,fees,bands:[...new Set(fees.map(f=>f.band))].join(" / ")||missing};
+   const fees=online.length?online:current.length||!show2026Guide?current:portugal2026GuideFees(all,feeHoles);
+   return {k,all,fees,bands:portugalBandLabel(fees),online:online.length>0};
  });
- const tariffRows=feeRows.flatMap(({k,all})=>all.map(f=>({k,f})));
+ const hasSeasonBands=feeRows.some(row=>row.bands&&/^(low|mid|high|premium)_season$/.test(row.k));
+ const headlineRows=feeRows.filter(row=>row.bands&&(!hasSeasonBands||row.k!=="standard_visitor"));
+ const only2026=headlineRows.length>0&&headlineRows.every(row=>row.fees.every(isPortugal2026Fee));
+ const tariffRows=feeRows.flatMap(({k,all})=>all.filter(f=>f.kind!=="legacy_official_booking_sample").map(f=>({k,f})));
  const known=profile?.amenities??[];
  const listed=Object.values(groups).flat();
  const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
@@ -80,39 +84,27 @@ export default function PortugalCourseProfile(p:Props){
 
  </div></section>
  <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-lg font-semibold text-slate-900">Green fees</h2>{p.closed ? <p className="mt-2 text-sm text-slate-600">No visitor green fees while the course is closed.</p> : <>
- <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:gap-0">
- {feeRows.map(({k,bands,fees})=>{
+ {headlineRows.length>0&&<div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:gap-0">
+ {headlineRows.map(({k,bands,fees,online})=>{
    const dates=[...new Set(fees.map(f=>f.months).filter(Boolean))].join(" · ");
    const partner=fees.length>0&&fees.every(f=>f.kind==="partner_reference");
    return <div key={k} className="min-w-0 flex-1 rounded-lg bg-slate-50 p-3 lg:rounded-none lg:border-l lg:border-slate-200 lg:bg-transparent lg:px-4 lg:py-1 first:border-l-0">
    <span className="block text-sm font-semibold text-slate-800">{feeLabels[k]||label(k)}</span>
-   <span className="mt-1 block min-h-[2.5rem] text-xs leading-relaxed text-slate-600">{dates||(bands===missing?"No current guidance":k==="twilight"?"Time varies":"Dates not published")}</span>
+   {!online&&dates&&<span className="mt-1 block text-xs leading-relaxed text-slate-600">{dates}</span>}
    <strong className="mt-1 block text-xl font-bold text-emerald-800">{bands}</strong>
    {partner&&<span className="block text-xs text-slate-600">Partner guidance</span>}
    {fees.some(f=>portugalFeeStatus(f,p.priceDate)==="Undated")&&<span className="block text-xs text-slate-600">Validity dates not published</span>}
    </div>;
  })}
- </div>
- {show2026Guide&&feeRows.some(row=>row.fees.length>0)&&<p className="mt-2 text-sm text-slate-600">Indicative 2026 pricing. Confirm the green fee for your dates with the course.</p>}
- {bookingSamples.length>0&&<div className="mt-3 rounded-lg border border-emerald-100 bg-emerald-50/60 p-3">
- <h3 className="text-sm font-semibold text-slate-800">Dated booking samples</h3>
- <ul className="mt-2 grid gap-2 sm:grid-cols-2">
- {bookingSamples.map((sample,i)=>{
-   const dateLabel=new Intl.DateTimeFormat("en-IE",{day:"numeric",month:"short",year:"numeric",timeZone:"UTC"}).format(new Date(sample.date+"T00:00:00Z"));
-   return <li key={sample.category+sample.date+i} className="flex items-start justify-between gap-2 rounded-md bg-white px-2.5 py-2 text-xs text-slate-700">
-     <span><span className="block font-semibold">{feeLabels[sample.category]||label(sample.category)}</span><time dateTime={sample.date}>{dateLabel}</time> · {portugalFeeStatus(sample,p.priceDate)}{sample.holes?" · "+sample.holes+" holes":""}</span>
-     <strong className="text-sm text-emerald-800">{sample.band}</strong>
-   </li>;
- })}
- </ul>
- <p className="mt-2 text-xs text-slate-600">From the club’s booking system for these dates only. Not a season-wide price.</p>
  </div>}
+ {headlineRows.length===0&&<p className="mt-2 text-sm text-slate-600">Check with the club for green fees for your dates.</p>}
+ {headlineRows.length>0&&<p className="mt-2 text-sm text-slate-600">{only2026?"Indicative 2026 pricing. ":"Indicative price bands. "}Confirm the band for your dates with the course.</p>}
  {tariffRows.length>0&&<details className="mt-2 text-xs text-slate-500">
  <summary className="cursor-pointer">Tariff dates and sources, including historical guidance</summary>
  <ul className="mt-2 space-y-1">
  {tariffRows.map(({k,f},i)=>{
    const status=portugalFeeStatus(f,p.priceDate);
-   const source=f.kind==="partner_reference"?"Partner guidance":f.kind==="legacy_official_booking_sample"?"Booking sample":"Published tariff";
+   const source=f.kind==="partner_reference"?"Partner guidance":"Published tariff";
    return <li key={k+i}>{feeLabels[k]||label(k)}: {f.band}{f.holes?" · "+f.holes+" holes":""} · {status} · {source}{f.months?" · "+f.months:""}{f.from?" · From "+f.from:""}{f.to?" · Valid to "+f.to:""}</li>;
  })}
  </ul>

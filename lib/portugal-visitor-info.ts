@@ -17,7 +17,7 @@ export type PortugalFee = {
 /** A direct quote describes one booking date, not the season around it. */
 export function portugalBookingSampleDate(fee: PortugalFee): string | null {
   if (
-    (fee.kind !== "direct_booking_sample" && fee.kind !== "legacy_official_booking_sample") ||
+    (fee.kind !== "direct_booking_sample" && fee.kind !== "direct_promotional_booking_sample" && fee.kind !== "legacy_official_booking_sample") ||
     !fee.from ||
     fee.from !== fee.to ||
     !/^\d{4}-\d{2}-\d{2}$/.test(fee.from)
@@ -67,7 +67,12 @@ export function isPortugal2026Fee(fee: PortugalFee) {
   );
 }
 
-export function usesPortugal2026FeeGuide(fees: readonly PortugalFee[]) {
+export function usesPortugal2026FeeGuide(fees: readonly PortugalFee[], holes: number) {
+  // A verified 2027 booking quote supersedes old indicative guidance for this
+  // round, without becoming a season-wide headline rate.
+  if (portugalDatedBookingSamples(fees, holes).some(sample =>
+    sample.kind === "direct_booking_sample" && sample.date.startsWith("2027-")
+  )) return false;
   const valid = fees.filter(f => Boolean(f.band) && !portugalBookingSampleDate(f));
   return valid.some(isPortugal2026Fee) && !valid.some(f =>
     f.kind !== legacy2026Sample && (
@@ -84,4 +89,24 @@ export function portugal2026GuideFees(fees: readonly PortugalFee[], holes: numbe
   const candidates = matching.length ? matching : known.filter(f => f.holes == null);
   const official = candidates.filter(f => f.kind !== "partner_reference");
   return official.length ? official : candidates;
+}
+
+/** Recent ordinary online prices inform an indicative band, not a season guarantee. */
+export function portugalObservedBandFees(fees: readonly PortugalFee[], date: string, holes: number) {
+  const cutoff = new Date(date + "T00:00:00Z");
+  cutoff.setUTCDate(cutoff.getUTCDate() - 60);
+  const recent = cutoff.toISOString().slice(0, 10);
+  return portugalDatedBookingSamples(fees, holes).filter(row =>
+    row.kind !== "direct_promotional_booking_sample" && row.date >= recent
+  );
+}
+
+export function portugalBandLabel(fees: readonly PortugalFee[]) {
+  const bands = [...new Set(fees.map(f => f.band).filter((band): band is string => !!band))];
+  if (bands.length < 2) return bands[0] ?? "";
+  if (bands.every(band => /^€{1,5}$/.test(band))) {
+    bands.sort((a, b) => a.length - b.length);
+    return bands[0] + "–" + bands[bands.length - 1];
+  }
+  return bands.join(" / ");
 }
