@@ -25,7 +25,7 @@ export default function CorkCourseFees({ id, guideBand }: { id: number; guideBan
         {tariff.publishedBands.rows.map(rate => <div key={rate.label} className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>{rate.label}</span><strong className="text-emerald-900">{corkBand(rate.amount)}</strong></div>)}
       </div>
       <p className="mt-2 text-xs text-slate-500">{tariff.publishedBands.note}</p>
-      <a href={tariff.source} className="mt-3 inline-block text-xs font-semibold text-emerald-800 underline">Club tariff</a>
+      <a href={tariff.source} className="mt-3 inline-block text-xs font-semibold text-emerald-800 underline">{tariff.publishedBands.sourceLabel || "Club tariff"}</a>
     </> : tariff?.observed ? <>
       <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-emerald-900/10 bg-white">
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Standard visitor · 18 holes</span><strong className="text-emerald-900">{corkBand(tariff.observed.standard)}</strong></div>

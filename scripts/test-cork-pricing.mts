@@ -43,7 +43,7 @@ for (const id of [149,185]) for(const date of ["2026-12-16","2027-04-15"]) {
 }
 assert.equal(corkBandDisplay(148,"2026-04-04",false).band,"€€");
 assert.equal(corkBandDisplay(148,"2027-04-17",false).band,undefined);
-for(const id of [181,184,209,211]) {
+for(const id of [181,184,186,209,211]) {
   assert.ok(corkTariffs[id].publishedBands?.rows.length);
   assert.deepEqual(matchCorkRate(id,"2027-04-15",false).rates,[]);
 }

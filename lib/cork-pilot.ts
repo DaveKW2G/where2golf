@@ -20,7 +20,7 @@ type CourseTariff = {
   closed?: readonly [string, string]; rates: Rate[];
   observed?: { standard: number; late: number; checked: string };
   shortWinterRound?: { holes: number; amount: number; monthLabel: string };
-  publishedBands?: { rows: { label: string; amount: number }[]; note: string };
+  publishedBands?: { rows: { label: string; amount: number }[]; note: string; sourceLabel?: string };
 };
 const fotaObserved = { standard: 180, late: 95, checked: "2026-12-11" };
 const weekday = [1, 2, 3, 4, 5];
@@ -146,6 +146,15 @@ export const corkTariffs: Record<number, CourseTariff> = {
       { label: "Summer · midweek", amount: 63 },
       { label: "Summer · weekend", amount: 78 },
       { label: "Shortened winter round · 12 or 14 holes", amount: 32 },
+    ] },
+  },
+  186: {
+    source: "https://visitors.brsgolf.com/bantrybay#/course/1",
+    booking: "https://visitors.brsgolf.com/bantrybay#/course/1",
+    rates: [],
+    publishedBands: { note: "Seen on the booking site in December 2026. Other dates and the off-season end date aren’t verified.", sourceLabel: "Check your date on the club’s booking site", rows: [
+      { label: "Visitor · December booking band", amount: 60 },
+      { label: "Golf Ireland member · off-season offer", amount: 30 },
     ] },
   },
   184: {
