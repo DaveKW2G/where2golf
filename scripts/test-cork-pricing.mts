@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node’s type-stripping runner requires the explicit extension.
-import { corkDate, matchCorkRate, corkBandDisplay, corkBand, isCorkPilot } from "../lib/cork-pilot.ts";
+import { corkDate, matchCorkRate, corkBandDisplay, corkBand, corkTariffs, corkSummaryBand, isCorkPilot } from "../lib/cork-pilot.ts";
 assert.equal(isCorkPilot("Ireland", "Cork"), true);
 assert.equal(isCorkPilot("Portugal", "Cork"), false);
 assert.equal(corkDate("2027-02-29"), "");
@@ -22,5 +22,9 @@ assert.equal(corkBandDisplay(111, "2028-05-03", true).band, undefined);
 assert.equal(corkBandDisplay(108, "2027-04-17", true).note, "Indicative 2026 pricing.");
 assert.deepEqual(matchCorkRate(182,"2027-01-18",false).rates.map(r=>r.amount),[15]);
 assert.deepEqual(matchCorkRate(182,"2027-04-15",false).rates.map(r=>r.amount),[25,20]);
+assert.equal(corkSummaryBand(104, "€€€€"), "€€€");
+assert.equal(corkBand(corkTariffs[104].observed!.late), "€€");
+assert.equal(corkSummaryBand(111, "€€"), "€€");
+assert.equal(corkBandDisplay(104, "2027-04-15", false).band, undefined);
 assert.deepEqual(matchCorkRate(104,"2027-04-15",false).rates,[]);
 console.log("Cork price-band, visitor-date and membership checks passed.");

@@ -15,7 +15,11 @@ type Rate = {
   publicHoliday?: boolean;
   tier?: "2026" | "undated" | "published";
 };
-type CourseTariff = { source: string; booking?: string; par?: number; closed?: readonly [string, string]; rates: Rate[] };
+type CourseTariff = {
+  source: string; booking?: string; par?: number;
+  closed?: readonly [string, string]; rates: Rate[];
+  observed?: { standard: number; late: number; checked: string };
+};
 const weekday = [1, 2, 3, 4, 5];
 const weekend = [6, 0];
 // Republic of Ireland public holidays for the editions covered by the pilot.
@@ -33,6 +37,14 @@ export const corkTariffs: Record<number, CourseTariff> = {
       { label: "High season · 14 Apr–10 Oct 2027", amount: 550, from: "2027-04-14", to: "2027-10-10", tier: "published" },
       { label: "Low season · 11–31 Oct 2027", amount: 275, from: "2027-10-11", to: "2027-10-31", tier: "published" },
     ],
+  },
+  104: {
+    source: "https://www.chronogolf.com/club/17624/widget?medium=widget&source=club",
+    booking: "https://www.fotaisland.ie/online-golf-booking/",
+    rates: [],
+    // 18-hole Deerpark Public tee sheet: Dec 2026 and Jan 2027 dates.
+    // These are indicative bands, not date rules or planner estimates.
+    observed: { standard: 180, late: 95, checked: "2026-12-11" },
   },
   111: {
     source: "https://www.kinsalegolf.ie/visitors",
@@ -93,6 +105,11 @@ export const corkTariffs: Record<number, CourseTariff> = {
 
 export function corkBand(amount: number) {
   return "€".repeat(amount <= 50 ? 1 : amount <= 100 ? 2 : amount <= 200 ? 3 : amount <= 300 ? 4 : 5);
+}
+
+export function corkSummaryBand(id: number, fallback?: string) {
+  const standard = corkTariffs[id]?.observed?.standard;
+  return standard === undefined ? fallback : corkBand(standard);
 }
 
 export function corkDate(input: unknown) {

@@ -4,7 +4,7 @@ import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-vi
 
 import Link from 'next/link'
 import CorkCourseArt from '@/components/CorkCourseArt'
-import { corkBandDisplay, corkDayLabel, corkGuideHref, corkTariffs, isCorkPilot } from '@/lib/cork-pilot'
+import { corkBandDisplay, corkDayLabel, corkGuideHref, corkSummaryBand, corkTariffs, isCorkPilot } from '@/lib/cork-pilot'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
 import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
@@ -361,7 +361,7 @@ export default function CourseCard({
     const corkSelected = isCork && corkPricing?.day ? corkBandDisplay(id, corkPricing.day, corkPricing.member) : null
     const noBooking = portugalClosed || corkSelected?.closed
     const travelPrice = portugalTravel?.price
-    const displayedBand = corkSelected ? corkSelected.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
+    const displayedBand = corkSelected ? corkSelected.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : isCork ? corkSummaryBand(id, price_range) : price_range
     const facts = [
       holes ? `${holes} holes` : null,
       (isCork ? corkTariffs[id]?.par : portugalSummary?.par) ? `Par ${isCork ? corkTariffs[id].par : portugalSummary?.par}` : null,
