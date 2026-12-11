@@ -11,56 +11,55 @@ export type Profile = { artworkUrl: string | null; bookingUrl: string | null; te
 const colors: Record<string,string> = {white:"#fff",yellow:"#f7cf35",red:"#c83c3c",black:"#242424",blue:"#3978b8",gold:"#bd963c",green:"#498a53",purple:"#8753a1"};
 const label = (v: string) => v.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
 const missing = "N/A";
-const tiles: Record<number, [number,number,number,number]> = {489:[4,25,303,473],490:[313,25,300,473],491:[619,25,300,473],492:[925,25,299,473],486:[1229,25,303,473],487:[4,512,303,491],474:[313,512,300,491],475:[619,512,300,491],485:[925,512,299,491],467:[1229,512,303,491]};
-function Artwork({id,name,url}:{id:number;name:string;url?:string|null}) {
-  const tile=tiles[id];
-  if(tile && url) {
-    const [x,y,w,h]=tile;
-    return <div role="img" aria-label={name+" original illustrated course sticker"} className="mx-auto w-full max-w-[330px] self-start rounded-xl" style={{aspectRatio:w+"/"+h,backgroundImage:'url("'+url+'")',backgroundSize:(1536/w*100)+"% "+(1024/h*100)+"%",backgroundPosition:(x/(1536-w)*100)+"% "+(y/(1024-h)*100)+"%",backgroundRepeat:"no-repeat"}}/>;
-  }
-  return <div className="relative mx-auto w-full max-w-[330px] overflow-hidden rounded-xl border-4 border-[#cbbd91] bg-[#eee5ce]">
-    <svg viewBox="0 0 300 420" role="img" aria-label="Decorative Algarve golf illustration, not a depiction of the actual course" className="block w-full">
-      <rect width="300" height="420" fill="#eee5ce"/><rect x="12" y="12" width="276" height="396" rx="8" fill="#e1cf9d" stroke="#69806a" strokeWidth="2"/>
-      <circle cx="224" cy="106" r="44" fill="#e5b35e"/>
-      <path d="M13 180 Q78 96 155 167 T287 151 V310 H13Z" fill="#899b76"/>
-      <path d="M13 219 Q98 142 175 214 T287 191 V330 H13Z" fill="#4d7952"/>
-      <path d="M13 292 Q106 217 287 291 V365 H13Z" fill="#286047"/>
-      <path d="M91 365 Q192 302 133 263 Q108 240 173 211 Q245 259 193 292 Q154 323 246 365Z" fill="#afbf75"/>
-      <path d="M145 311 Q167 291 201 303 Q207 315 184 329 Q155 329 145 311Z" fill="#eedbad"/>
-      <path d="M167 303 L167 241" stroke="#233d32" strokeWidth="3"/><path d="M167 241 L202 250 L167 263Z" fill="#be5440"/>
-      <g transform="translate(29 30)"><rect width="55" height="34" fill="#c93634"/><rect width="22" height="34" fill="#217447"/><circle cx="22" cy="17" r="8" fill="#e4c04c"/></g>
-      <text x="150" y="389" textAnchor="middle" fontSize="13" letterSpacing="3" fill="#234a38" fontWeight="bold">ALGARVE • PORTUGAL</text>
-    </svg>
-    <p className="px-3 pb-3 text-center text-xs text-stone-600">Decorative regional illustration</p>
-  </div>;
-}
-export default function PortugalCourseProfile(p: Props) {
- const profile=p.profile;
- const tees=profile?.tees||[];
- const routes=[...new Set(tees.map(t=>t.routing))];
+
+const tiles:Record<number,[number,number]>={489:[14,34],490:[323,34],491:[629,34],492:[935,34],486:[1239,34],487:[14,522],474:[323,522],475:[629,522],485:[935,522],467:[1239,522]};
+const frames:Record<string,string>={"Parkland":"#174c35","Links":"#c3a86e","Heathland":"#805c45","Alpine":"#68869b","Links-style":"#9b9068","Heathland / Parkland":"#805c45","Parkland / Links":"#9b9068"};
+const groups:Record<string,string[]>={Practice:["driving_range","putting_green","chipping_area","practice_bunker"],Clubhouse:["clubhouse","restaurant","bar","pro_shop"],Equipment:["buggy_hire","trolley_hire","club_hire","electric_trolley"],"Other services":["golf_lessons","locker_rooms","accommodation","golf_academy"]};
+const icons:Record<string,string>={driving_range:"M5 19V5l12 4-12 4M3 19h8",putting_green:"M3 19q9-5 18 0M12 18V3l8 3-8 3",chipping_area:"M3 17q8-11 17 0M3 20h18",practice_bunker:"M3 14q9-7 18 0v5H3z",clubhouse:"M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7",restaurant:"M5 3v7m4-7v7M3 3v5q0 3 4 3v10M17 3q-4 4-4 10h4v8M17 3v10",bar:"M5 3h14l-7 10zM12 13v7m-5 0h10",pro_shop:"M4 8h16l-2 13H6zM9 8V5a3 3 0 0 1 6 0v3",buggy_hire:"M3 16V9h13l5 7v3H3zM6 9V5h10v4M16 9v7",trolley_hire:"M4 3h3l6 12 6 2M8 7l7-2 4 10-6 2",club_hire:"M7 9l2 12h8l2-12zM9 9L6 3H3m10 6V3h3m0 6 4-5h2"};
+function Icon({name}:{name:string}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-emerald-700"><path d={icons[name]||"M4 12l5 5L20 6"}/></svg>}
+function score(t:Tee|undefined){if(!t||t.slope==null||t.rating==null||t.par==null)return null;const h=t.holes===9?9:18;const e=(h*t.slope/113+t.rating-t.par-h)*(18/t.holes);return e<-4?1:e<-1?2:e<2?3:e<5?4:5}
+const descriptions=["Forgiving","Moderate","Balanced","Challenging","Very challenging"];
+const feeLabels:Record<string,string>={high_season:"High",mid_season:"Mid",low_season:"Low",premium_season:"Premium",twilight:"Twilight",standard_visitor:"Standard",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
+export default function PortugalCourseProfile(p:Props){
+ const profile=p.profile,tees=profile?.tees||[],routes=[...new Set(tees.map(t=>t.routing))];
  const [routing,setRouting]=useState(routes[0]??"");
  const [gender,setGender]=useState("men");
  const [yards,setYards]=useState(false);
- const selected=tees.filter(t=>t.routing===routing&&t.gender===gender);
- const rows=selected.length?selected:tees.filter(t=>t.routing===routing&&t.gender==="unspecified");
- const cats=[486,487].includes(p.id)?["premium_season","high_season","low_season","twilight"]:p.id===467?["high_season","low_season","twilight"]:["high_season","mid_season","low_season","twilight"];
- if(profile?.fees.some(f=>f.category==="standard_visitor")||!profile) cats.push("standard_visitor");
+ const [selectedTee,setSelectedTee]=useState("yellow");
+ const routeTees=tees.filter(t=>t.routing===routing);
+ const selected=routeTees.filter(t=>t.gender===gender);
+ const rows=selected.length?selected:routeTees.filter(t=>t.gender==="unspecified");
+ const active=rows.find(t=>t.tee===selectedTee)||rows[0];
+ const par=active?.par??routeTees[0]?.par;
+ const rating=score(active);
+ const tile=tiles[p.id];
+ const type=p.id===492?"Links-style":p.type||"N/A";
+ const cats=["high_season","mid_season","low_season","twilight"];
+ if(profile?.fees.some(f=>f.category==="premium_season"))cats.unshift("premium_season");
+ for(const k of ["weekday","weekend","off_season","standard_visitor"])if(profile?.fees.some(f=>f.category===k&&f.band)||(!profile&&k==="standard_visitor"))cats.push(k);
+ const feeRows=cats.map(k=>{const all=profile?.fees.filter(f=>f.category===k&&f.band)||[];const official=all.filter(f=>f.kind!=="partner_reference");const fees=official.length?official:all;return {k,fees,bands:[...new Set(fees.map(f=>f.band))].join(" / ")||(!profile&&k==="standard_visitor"?p.price||missing:missing)}});
+ const known=profile?.amenities??[];
+ const listed=Object.values(groups).flat();
+ const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
+ const toggle=(active:boolean)=>"rounded-md px-2.5 py-1.5 text-xs font-semibold "+(active?"bg-emerald-800 text-white":"text-slate-700");
  return <>
- <section className="grid gap-6 border-b border-slate-200 px-5 py-5 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:px-8 lg:py-7">
- <Artwork id={p.id} name={p.name} url={profile?.artworkUrl}/>
- <div className="min-w-0">
- <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">Portugal · Algarve</p>
- <h1 className="mt-2 text-3xl font-bold leading-tight text-slate-900 lg:text-4xl">{p.name}</h1>
- <p className="mt-2 text-sm text-slate-600">{p.town}, {p.region}{p.distance?" · "+p.distance:""}</p>
- <div className="mt-4 flex flex-wrap gap-2">{[p.type,p.holes+" holes",p.access,p.season].filter(Boolean).map(v=><span key={v} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">{v}</span>)}</div>
- <h2 className="mt-6 text-xl font-semibold text-slate-900">Tees & ratings</h2>
- {tees.length>0?<><div className="my-3 flex flex-wrap gap-2">{["men","women"].map(g=><button type="button" key={g} aria-pressed={gender===g} onClick={()=>setGender(g)} className={"rounded-lg border px-3 py-2 text-sm "+(gender===g?"bg-emerald-800 text-white":"bg-white text-slate-700")}>{label(g)}</button>)}<button type="button" onClick={()=>setYards(!yards)} className="rounded-lg border px-3 py-2 text-sm">{yards?"Yards":"Metres"} ↔</button>{routes.length>1&&<select aria-label="Course routing" value={routing} onChange={e=>setRouting(e.target.value)} className="max-w-full rounded-lg border px-2 py-2 text-sm">{routes.map(r=><option key={r} value={r}>{r||"9-hole loop"}</option>)}</select>}</div>
- <div className="overflow-x-auto"><table className="w-full text-sm tabular-nums"><thead className="text-xs uppercase text-slate-500"><tr>{["Tee",yards?"yd":"m","Par","Slope","Rating"].map(t=><th key={t} className="border-b px-1 py-2 text-right first:text-left">{t}</th>)}</tr></thead><tbody>{rows.map((t,i)=><tr key={i} className="border-b text-slate-800"><td className="py-2"><span className="mr-2 inline-block h-3 w-3 rounded-full border border-slate-400" style={{background:colors[t.tee]||"#ddd"}}/>{label(t.tee)}</td><td className="text-right">{Math.round(t.distance*(yards?1.0936133:1)).toLocaleString("en-IE")}</td><td className="text-right">{t.par??missing}</td><td className="text-right">{t.slope??missing}</td><td className="text-right">{t.rating??missing}</td></tr>)}</tbody></table></div>{!rows.length&&<p className="mt-3 text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
- {profile?.bookingUrl&&<a href={profile.bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-5 inline-block rounded-xl bg-emerald-800 px-5 py-3 text-sm font-bold text-white">Book tee time</a>}
+ <section className="grid gap-5 border-b border-slate-200 px-4 py-4 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:px-7 lg:py-6">
+ <div className="self-start rounded-xl bg-[#f4e8c5] p-1.5 shadow-sm" style={{border:"3px solid "+(frames[type]||"#c8b783")}}>
+ <div className="relative isolate aspect-[1.55] overflow-hidden rounded-lg bg-[#557a53]">
+ {tile&&profile?.artworkUrl?<svg viewBox={`${tile[0]} ${tile[1]+106} 280 250`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={p.name+" original course illustration"} className="absolute inset-0 h-full w-full"><image href={profile.artworkUrl} width="1536" height="1024"/></svg>:<svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative regional illustration"><rect width="400" height="260" fill="#bbcbb0"/><circle cx="320" cy="50" r="34" fill="#e5b35e"/><path d="M0 130Q100 30 200 130T400 110V260H0Z" fill="#72946a"/><path d="M0 180Q110 70 240 180T400 140V260H0Z" fill="#286047"/><path d="M100 260Q200 160 170 120Q275 165 230 220L280 260Z" fill="#acbd75"/><path d="M225 220v-64l32 10-32 10" stroke="#f4e8c5" fill="#c4573f"/></svg>}
+ <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/75"/>
+ <div className="absolute left-3 right-3 top-3 text-[#fff4d8] drop-shadow"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider"><span aria-label="Portugal" className="inline-flex h-5 w-7 overflow-hidden rounded-sm border border-white/60"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>Algarve collection · {p.town}</div><h1 className="mt-1 font-serif text-2xl font-bold leading-tight sm:text-3xl">{p.name}</h1></div>
+ <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 rounded-md border border-white/30 bg-[#17382be8] px-2 py-2 text-[10px] font-semibold text-[#fff4d8] sm:text-xs">
+ <span className="whitespace-nowrap">{active?.holes??p.holes} holes</span><span className="border-l border-white/30 pl-2 whitespace-nowrap">Par {par??missing}</span><span className="border-l border-white/30 pl-2">{type}</span><span className="border-l border-white/30 pl-2 whitespace-nowrap" title={rating?descriptions[rating-1]:"Not rated"}>Difficulty <strong>{rating?rating+"/5":missing}</strong></span></div></div>
+ {!tile&&<p className="pt-1 text-center text-[10px] text-stone-600">Decorative regional illustration</p>}</div>
+ <div className="min-w-0"><h2 className="text-xl font-semibold text-slate-900">Tees & ratings</h2><div className="mt-2 flex flex-wrap gap-2">{[p.access,p.season,p.distance].filter(Boolean).map(v=><span key={v} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">{v}</span>)}</div>
+ {tees.length>0?<><div className="my-3 flex flex-wrap gap-2"><div className="inline-flex rounded-lg bg-slate-100 p-1">{["men","women"].map(g=><button type="button" key={g} aria-pressed={gender===g} onClick={()=>setGender(g)} className={toggle(gender===g)}>{g==="men"?"Men’s ratings":"Women’s ratings"}</button>)}</div><div className="inline-flex rounded-lg bg-slate-100 p-1">{[false,true].map(y=><button type="button" key={String(y)} aria-pressed={yards===y} onClick={()=>setYards(y)} className={toggle(yards===y)}>{y?"Yards (yd)":"Metres (m)"}</button>)}</div>{routes.length>1&&<select aria-label="Course routing" value={routing} onChange={e=>setRouting(e.target.value)} className="max-w-full rounded-lg border px-2 py-2 text-sm">{routes.map(r=><option key={r} value={r}>{r||"9-hole loop"}</option>)}</select>}</div>
+ <table className="w-full text-sm tabular-nums"><thead className="text-xs uppercase text-slate-500"><tr>{["Tee",yards?"Distance (yd)":"Distance (m)","Slope","Rating"].map(t=><th key={t} className="border-b px-1 py-2 text-right first:text-left">{t}</th>)}</tr></thead><tbody>{rows.map((t,i)=><tr key={i} className={"border-b text-slate-800 "+(active===t?"bg-emerald-50":"")}><td className="py-2"><button type="button" aria-pressed={active===t} onClick={()=>setSelectedTee(t.tee)} className="font-semibold"><span className="mr-2 inline-block h-3 w-3 rounded-full border border-slate-400" style={{background:colors[t.tee]||"#ddd"}}/>{label(t.tee)}</button></td><td className="text-right">{t.distance==null?missing:Math.round(t.distance*(yards?1.0936133:1)).toLocaleString("en-IE")}</td><td className="text-right">{t.slope??missing}</td><td className="text-right">{t.rating??missing}</td></tr>)}</tbody></table>
+ <p className="mt-2 text-xs text-slate-500">{active?label(active.tee)+" tees · "+(active.gender==="unspecified"?"Unspecified":label(active.gender)+" ratings")+" · ":""}Select a tee to change the indicative GPG difficulty. Championship designation: N/A.</p>{!rows.length&&<p className="text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
+ {profile?.bookingUrl&&<a href={profile.bookingUrl} target="_blank" rel="noopener noreferrer" className="mt-4 inline-block rounded-lg bg-emerald-800 px-5 py-3 text-sm font-bold text-white">Book tee time ↗</a>}
  </div></section>
- <section className="border-b border-slate-200 px-5 py-5 lg:px-8 lg:py-7"><h2 className="text-xl font-semibold text-slate-900">Visitor green fees</h2>
- <div className="mt-4 grid grid-cols-2 divide-y divide-slate-100 lg:grid-cols-4 lg:divide-y-0">{cats.map(k=>{let fees=profile?.fees.filter(f=>f.category===k&&f.band)||[];if(p.id===467&&k==="low_season"){const current=profile?.fees.filter(f=>f.category==="off_season"&&f.band)||[];if(current.length)fees=[...current,...fees.filter(f=>f.holes===18)]}return <div key={k} className="px-3 py-3 lg:border-l lg:border-slate-200 first:border-l-0"><p className="text-xs font-semibold uppercase tracking-wide text-slate-500">{label(k)}</p>{fees.length?fees.map((f,i)=><div key={i} className="mt-2"><p className="text-lg font-bold text-emerald-800">{f.band}</p><p className="text-xs text-slate-600">{f.holes?f.holes+" holes · ":""}{f.kind==="official_historical_tariff"?"Historical 2025/26":f.kind==="legacy_official_booking_sample"?"Nov 2026 booking sample":f.to?"Valid through "+f.to:"Published tariff"}</p>{f.months&&<p className="text-xs text-slate-500">{f.months}</p>}</div>):<p className="mt-2 text-lg font-bold text-slate-700">{k==="standard_visitor"&&!profile?p.price||missing:missing}</p>}</div>})}</div>
- <p className="mt-4 text-xs text-slate-500">Indicative planning bands, not live quotes. Confirm prices with the course before booking.</p></section>
- <section className="border-b border-slate-200 px-5 py-5 lg:px-8 lg:py-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 flex flex-wrap gap-2">{profile?.amenities.length?profile.amenities.map(a=><span key={a} className="rounded-full bg-stone-100 px-3 py-2 text-sm text-slate-700">✓ {label(a)}</span>):<p className="text-sm text-slate-500">N/A</p>}</div></section>
+ <section className="border-b border-slate-200 px-4 py-3 lg:px-7"><div className="flex flex-col gap-2 lg:flex-row lg:items-center lg:gap-4"><h2 className="shrink-0 text-lg font-semibold text-slate-900">Green fees</h2><div className="flex flex-1 flex-wrap gap-x-4 gap-y-1">{feeRows.map(({k,bands})=><div key={k} className="flex items-baseline gap-2 whitespace-nowrap"><span className="text-xs text-slate-600">{feeLabels[k]||label(k)}</span><strong className="text-lg text-emerald-800">{bands}</strong></div>)}</div></div>
+ <details className="mt-1 text-xs text-slate-500"><summary className="cursor-pointer">Indicative planning bands · season dates &amp; source type</summary><ul className="mt-2 space-y-1">{feeRows.flatMap(({k,fees})=>fees.map((f,i)=><li key={k+i}>{feeLabels[k]||label(k)}: {f.band} {f.holes? " · "+f.holes+" holes":""} · {f.kind==="partner_reference"?"Partner-published guidance":f.kind==="legacy_official_booking_sample"?"Nov 2026 direct booking sample":f.kind==="official_historical_tariff"?"Historical official tariff":"Published tariff"}{f.months?" · "+f.months:""}{f.to?" · Valid to "+f.to:""}</li>))}</ul><p className="mt-2">Confirm live prices before booking. Weekday/weekend split only displayed when available.</p></details></section>
+ <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">{Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>{items.filter(a=>known.includes(a)).length?items.filter(a=>known.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-center gap-2 text-sm text-slate-700"><Icon name={a}/>{label(a)}</div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}</div></section>
  </>;
 }
