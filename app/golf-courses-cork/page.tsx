@@ -105,8 +105,10 @@ function RelatedGolfLinks() {
   );
 }
 
-export default async function GolfCoursesCorkPage() {
+export default async function GolfCoursesCorkPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
   const { courses, error } = await getCorkCountyCourses();
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(await searchParams)) if (typeof value === "string") query.set(key, value);
 
   const courseCount = courses.length;
 
@@ -334,7 +336,7 @@ export default async function GolfCoursesCorkPage() {
               No golf courses are currently listed in County Cork.
             </div>
           ) : (
-            <CountyCourseExplorer courses={courses} countyName="County Cork" source="golf-courses-cork" initialCenter={[51.8985, -8.4756]} townExample="Cork" />
+            <CountyCourseExplorer courses={courses} countyName="County Cork" source="golf-courses-cork" initialCenter={[51.8985, -8.4756]} townExample="Cork" corkPilot initialQueryString={query.toString()} />
           )}
         </section>
 

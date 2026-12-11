@@ -6,6 +6,9 @@ import { createClient } from "@/lib/supabase/server";
 import BackButton from "@/components/BackButton";
 import CourseNavigationLink from "@/components/CourseNavigationLink";
 import CourseCard from "@/components/CourseCard";
+import CorkCourseArt from "@/components/CorkCourseArt";
+import CorkCourseFees from "@/components/CorkCourseFees";
+import { corkTariffs, isCorkPilot } from "@/lib/cork-pilot";
 import { getPortugalSearchSummaries } from "@/lib/portugal-search-data";
 import { portugalCourseArtwork } from "@/lib/portugal-course-summary";
 import Breadcrumbs, {
@@ -50,6 +53,7 @@ type Course = {
 };
 
 type NearbyCourse = {
+  country?: string;
   season?: string | null;
   id: number;
   course_name: string;
@@ -258,7 +262,7 @@ export async function generateMetadata({
       : `Planning to play ${data.course_name}? Find guest play rules, handicap requirements, course information and nearby golf courses. Planning a golf trip? Use GuestPlayGolf's free trip planner to share and vote with friends.`;
 
   const openGraphDescription = description;
-  const shareImage = isPortugal ? getPortugalShareImage(data.id) : data.course_image;
+  const shareImage = isPortugal ? getPortugalShareImage(data.id) : isCorkPilot(country, data.region) ? undefined : data.course_image;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -723,6 +727,8 @@ export default async function CoursePage({
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  const isCork = isCorkPilot(country, course.region);
+  const corkTariff = isCork ? corkTariffs[course.id] : undefined;
   const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
@@ -903,7 +909,7 @@ export default async function CoursePage({
     url: `${siteUrl}/courses/${course.id}`,
     image: isPortugal
       ? getPortugalShareImage(course.id, portugalProfile?.artworkUrl)
-      : course.course_image || undefined,
+      : isCork ? undefined : course.course_image || undefined,
     telephone: course.phone_number || undefined,
     description: isIreland
       ? `Visitor information for ${course.course_name} and free Irish golf trip planning tools from GuestPlayGolf.`
@@ -959,6 +965,16 @@ export default async function CoursePage({
               </div>
               <PortugalCourseProfile closed={portugalClosed} priceDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={portugalClosed ? PORTUGAL_CLOSED_LABEL : accessLabel} season={portugalClosed ? "" : course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
             </>
+          ) : isCork ? (
+            <header>
+              <div className="px-5 py-5 lg:px-8">
+                <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
+                <p className="mt-4 text-xs font-semibold uppercase tracking-widest text-emerald-800">Golf in Cork</p>
+                <h1 className="mt-1 text-2xl font-bold text-slate-900 lg:text-4xl">{course.course_name}</h1>
+                <p className="mt-2 text-sm text-slate-600">{course.town}, {regionName}{distanceBadge ? ` · ${distanceBadge}` : ""}</p>
+              </div>
+              <CorkCourseArt id={course.id} type={course.course_type} large />
+            </header>
           ) : (
             <>
           <div className="relative h-60 w-full overflow-hidden bg-slate-200 sm:h-72 lg:h-[420px]">
@@ -1019,7 +1035,7 @@ export default async function CoursePage({
               <>
 
             <div className="border-b border-slate-200 px-5 pb-5 pt-5 lg:col-span-2 lg:px-8 lg:py-6">
-              <div className="lg:hidden">
+              {!isCork && <div className="lg:hidden">
                 <h1 className="text-[22px] font-bold text-slate-900">
                   {course.course_name}
                 </h1>
@@ -1033,7 +1049,7 @@ export default async function CoursePage({
                     {distanceBadge}
                   </p>
                 )}
-              </div>
+              </div>}
 
               <div className="flex flex-wrap gap-2 pt-2 lg:pt-0">
                 {usesVisitorLanguage ? (
@@ -1044,7 +1060,7 @@ export default async function CoursePage({
                       </span>
                     )}
 
-                    {course.price_range && (
+                    {!isCork && course.price_range && (
                       <span className="rounded-full bg-yellow-100 px-3 py-1 text-[12px] font-bold text-yellow-800">
                         {course.price_range}
                       </span>
@@ -1077,17 +1093,19 @@ export default async function CoursePage({
                 )}
               </div>
 
-              <Link
+              {isCork && corkTariff?.par && <p className="mt-2 text-sm font-semibold text-slate-700">Par {corkTariff.par}</p>}
+              {isCork && <div className="mt-4"><CorkCourseFees id={course.id} guideBand={course.price_range} /></div>}
+              {!isCork && <Link
                 href={priceGuideHref}
                 className="mt-3 inline-block text-sm font-semibold text-emerald-700 no-underline hover:text-emerald-900"
               >
                 Price guide →
-              </Link>
+              </Link>}
             </div>
 
             <div className="border-b border-slate-200 lg:col-span-2">
               <div className="lg:grid lg:grid-cols-3">
-                <DetailRow label="Season" value={course.season} />
+                <DetailRow label="Season" value={isCork && course.id === 103 ? "14 Apr–31 Oct 2027" : course.season} />
 
                 {isIreland ? (
                   <>
@@ -1098,7 +1116,7 @@ export default async function CoursePage({
 
                     <DetailRow
                       label="Golf Ireland Discount"
-                      value={golfIrelandDiscountText}
+                      value={corkTariff?.rates.some(rate => rate.member) ? "Member band shown above" : golfIrelandDiscountText}
                     />
                   </>
                 ) : isPortugal ? (
@@ -1285,11 +1303,11 @@ export default async function CoursePage({
                     </p>
 
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                      {nearbyCourses.map((nearbyCourse) => isPortugal ? (
+                      {nearbyCourses.map((nearbyCourse) => (isPortugal || isCorkPilot(nearbyCourse.country || country, nearbyCourse.region)) ? (
                         <CourseCard
                           key={nearbyCourse.id}
                           id={nearbyCourse.id}
-                          country="Portugal"
+                          country={nearbyCourse.country || country}
                           course_name={nearbyCourse.course_name}
                           town={nearbyCourse.town}
                           region={nearbyCourse.region}
@@ -1456,7 +1474,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : corkTariff?.booking}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
         directionsUrl={directionsUrl}

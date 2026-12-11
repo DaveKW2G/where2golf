@@ -3,6 +3,8 @@
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
+import CorkCourseArt from '@/components/CorkCourseArt'
+import { corkBandDisplay, corkDayLabel, corkGuideHref, corkTariffs, isCorkPilot } from '@/lib/cork-pilot'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
 import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
@@ -33,6 +35,7 @@ interface CourseCardProps {
   portugalTravel?: { month: string; price?: TravelPrice }
 
   portugalPlannerFooter?: ReactNode
+  corkPricing?: { day: string; member: boolean }
 }
 
 type PlannerCourse = {
@@ -116,11 +119,12 @@ function getPlannerBasePath(countryValue: string) {
   return '/ireland/planner'
 }
 
-function getPlannerHref(countryValue: string, tripId?: string | null, month?: string) {
+function getPlannerHref(countryValue: string, tripId?: string | null, month?: string, cork?: { day: string; member: boolean }) {
   const basePath = getPlannerBasePath(countryValue)
   const params = new URLSearchParams()
   if (isValidTripId(tripId || null)) params.set('tripId', tripId!)
   if (countryValue === 'portugal' && month) params.set('travelMonth', month)
+  if (countryValue === 'ireland' && cork?.day) { params.set('playDate', cork.day); params.set('golfIreland', cork.member ? 'yes' : 'no') }
   return `${basePath}${params.size ? `?${params}` : ''}`
 }
 
@@ -189,6 +193,7 @@ export default function CourseCard({
   portugalSummary,
   portugalTravel,
   portugalPlannerFooter,
+  corkPricing,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
@@ -210,6 +215,7 @@ export default function CourseCard({
   const countryValue = getCountryFromParams(country, searchParams)
   const isIreland = countryValue === 'ireland'
   const isPortugal = countryValue === 'portugal'
+  const isCork = isCorkPilot(countryValue, region)
   const portugalClosed = isPortugal && isPortugalCourseClosed(season)
   const isSwitzerland = countryValue === 'switzerland'
   const isPlannerCountry = isIreland || isSwitzerland || isPortugal
@@ -217,7 +223,7 @@ export default function CourseCard({
   const isPlannerMode = getSingleParam(searchParams?.planner) === 'true'
   const urlTripId = getSingleParam(searchParams?.tripId)
   const activeTripIdForLink = urlTripId || storedTripIdState
-  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month)
+  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month, corkPricing)
 
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
@@ -351,12 +357,14 @@ export default function CourseCard({
     }
   }
 
-  if (isPortugal) {
+  if (isPortugal || isCork) {
+    const corkSelected = isCork && corkPricing?.day ? corkBandDisplay(id, corkPricing.day, corkPricing.member) : null
+    const noBooking = portugalClosed || corkSelected?.closed
     const travelPrice = portugalTravel?.price
-    const displayedBand = portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
+    const displayedBand = corkSelected ? corkSelected.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
     const facts = [
       holes ? `${holes} holes` : null,
-      portugalSummary?.par ? `Par ${portugalSummary.par}` : null,
+      (isCork ? corkTariffs[id]?.par : portugalSummary?.par) ? `Par ${isCork ? corkTariffs[id].par : portugalSummary?.par}` : null,
       course_type,
     ].filter(Boolean).join(" · ")
     const difficulty = portugalSummary?.difficulty
@@ -366,14 +374,15 @@ export default function CourseCard({
     return (
       <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
-          <PortugalSearchCardArt artwork={portugalSummary?.artwork} />
+          {isCork ? <CorkCourseArt id={id} type={course_type} /> : <PortugalSearchCardArt artwork={portugalSummary?.artwork} />}
           <div className="space-y-1 px-3 py-3 sm:px-4">
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
             {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
             <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-              {!portugalClosed && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}</span>}
-              {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
+              {!noBooking && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}</span>}
+              {corkSelected?.closed && <span className="rounded-full bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-900">Closed on selected date</span>}
+              {!corkSelected?.closed && accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
                 <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
                   <span aria-hidden="true" className="inline-flex gap-0.5">
@@ -392,16 +401,20 @@ export default function CourseCard({
             )}
           </div>
         </Link>
+        {isCork && <div className="px-3 pb-2 sm:px-4">
+          {corkSelected && !corkSelected.closed && <p className="mb-1 text-xs text-slate-500">{corkDayLabel(corkPricing!.day)}{corkSelected.note ? ` · ${corkSelected.note}` : ""}</p>}
+          <Link href={corkGuideHref} className="inline-block text-xs font-semibold text-emerald-800 underline">What do the price bands mean?</Link>
+        </div>}
         <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
           {portugalPlannerFooter ?? <>
-          {!portugalClosed && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
+          {!noBooking && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
           <div className="grid grid-cols-2 gap-2">
-            {isPlannerMode && !portugalClosed ? (
+            {isPlannerMode && !noBooking ? (
               <Link href={plannerHref} className={secondary}>Back to Planner</Link>
             ) : (
               <Link href={href} onClick={handleCourseClick} className={secondary}>View Course <span aria-hidden="true">↗</span></Link>
             )}
-            {!portugalClosed && (isPlannerMode || hasActiveTrip ? (
+            {!noBooking && (isPlannerMode || hasActiveTrip ? (
               <button type="button" onClick={handleAddToPlanner} disabled={isSavingToPlanner} className={`${isAddedToPlanner ? secondary : primary} disabled:opacity-70`}>
                 {isSavingToPlanner ? 'Adding...' : isAddedToPlanner ? 'Added to Trip' : 'Add to Trip'}
               </button>

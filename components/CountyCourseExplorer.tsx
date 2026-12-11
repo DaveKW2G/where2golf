@@ -2,6 +2,8 @@
 import dynamic from 'next/dynamic'
 import { useEffect, useMemo, useState } from 'react'
 import CourseCard from '@/components/CourseCard'
+import CorkPriceControls from '@/components/CorkPriceControls'
+import { corkDate, corkBandDisplay } from '@/lib/cork-pilot'
 import Link from 'next/link'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
 import { travelBandLabel, travelMonth } from '@/lib/portugal-travel-month'
@@ -32,8 +34,9 @@ type Props = {
   travelOptions?: string[]
   initialTravelMonth?: string
   initialQueryString?: string
+  corkPilot?: boolean
 }
-export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "", initialQueryString }: Props) {
+export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "", initialQueryString, corkPilot = false }: Props) {
   const [initialQuery] = useState(() => {
     const params = new URLSearchParams(initialQueryString ?? (typeof window === 'undefined' ? '' : window.location.search))
     const queryFilters: Filters = {
@@ -46,6 +49,8 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     const queryOrigin: [number, number] | null = Number.isFinite(lat) && Number.isFinite(lng) && params.has('lat') && params.has('lng') ? [lat, lng] : null
     return {
       filters: { ...empty, ...queryFilters },
+      corkDay: corkPilot ? corkDate(params.get("playDate")) : "",
+      corkMember: corkPilot && params.get("golfIreland") === "yes",
       origin: queryOrigin || initialOrigin || null,
       locationLabel: params.get('location') || originName,
       sort: params.get('sort') || (initialOrigin ? 'distance' : pricingFocus ? 'price' : 'name'),
@@ -55,6 +60,8 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   })
   const [filters, setFilters] = useState<Filters>(initialQuery.filters)
   const [month, setMonth] = useState(initialTravelMonth)
+  const [corkDay, setCorkDay] = useState(initialQuery.corkDay)
+  const [corkMember, setCorkMember] = useState(initialQuery.corkMember)
   const [sort, setSort] = useState(initialQuery.sort)
   const [view, setView] = useState<'list' | 'map'>(initialQuery.view)
   const [origin, setOrigin] = useState<[number,number] | null>(initialQuery.origin)
@@ -66,13 +73,23 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const [restoringFromHistory, setRestoringFromHistory] = useState(false)
   const [selectedBase, setSelectedBase] = useState(baseLocations.some(base => base.name === initialQuery.locationLabel) ? initialQuery.locationLabel : '')
   function change(key: keyof Filters, value: string) { setFilters(current => ({...current, [key]: value})); setVisibleCount(24) }
-  const filtered = useMemo(() => filterCourses(courses,filters,origin,sort,month), [courses,filters,origin,sort,month])
+  const filtered = useMemo(() => {
+    if (!corkPilot || !corkDay) return filterCourses(courses, filters, origin, sort, month)
+    const relevant = courses.flatMap(c => {
+      const match = corkBandDisplay(c.id, corkDay, corkMember)
+      if (filters.price && !match.bands.includes(filters.price)) return []
+      return [{ ...c, price_range: match.bands[0] ?? null }]
+    })
+    return filterCourses(relevant, { ...filters, price: "" }, origin, sort)
+  }, [courses, filters, origin, sort, month, corkPilot, corkDay, corkMember])
   const returnParams = new URLSearchParams()
   for (const [key, value] of Object.entries(filters)) {
     const isDefaultRadius = key === 'radius' && initialRadiusKm && value === String(initialRadiusKm)
     if (value && !isDefaultRadius) returnParams.set(key, value)
   }
   if (month) returnParams.set('travelMonth', month)
+  if (corkDay) returnParams.set('playDate', corkDay)
+  if (corkMember) returnParams.set('golfIreland', 'yes')
   const originMatchesDefault = origin && initialOrigin && origin[0] === initialOrigin[0] && origin[1] === initialOrigin[1]
   if (origin && !originMatchesDefault) { returnParams.set('lat', String(origin[0])); returnParams.set('lng', String(origin[1])) }
   if (locationLabel && locationLabel !== originName) returnParams.set('location', locationLabel)
@@ -106,6 +123,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
 
       setRestoringFromHistory(true)
       if (travelOptions) setMonth(travelMonth(params.get('travelMonth')))
+      if (corkPilot) { setCorkDay(corkDate(params.get('playDate'))); setCorkMember(params.get('golfIreland') === 'yes') }
       setFilters({
         ...empty,
         search: params.get('search') || '',
@@ -138,7 +156,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const access = ['Everyday', 'Weekdays', 'Weekend', 'Limited Access', ...new Set(courses.map(c => c.independent_guest_days?.trim()).filter((x): x is string => Boolean(x) && !['Everyday','Weekdays','Weekend','Weekends','Limited','Limited Access'].includes(x!))) ]
   const holes = [...new Set(courses.map(c => c.holes).filter((x): x is number => x != null))].sort((a,b)=>a-b)
   const regionPlural = regionLabel.toLowerCase() === 'county' ? 'counties' : `${regionLabel.toLowerCase()}s`
-  function clear() { setMonth(""); setFilters({...empty, radius: initialOrigin && initialRadiusKm ? String(initialRadiusKm) : ''}); setOrigin(initialOrigin || null); setPlace(''); setLocationLabel(originName); setSelectedBase(baseLocations.some(base => base.name === originName) ? originName : ''); setLocationError(''); setSort(initialOrigin ? 'distance' : pricingFocus ? 'price' : 'name'); setVisibleCount(24) }
+  function clear() { setMonth(""); setCorkDay(""); setCorkMember(false); setFilters({...empty, radius: initialOrigin && initialRadiusKm ? String(initialRadiusKm) : ''}); setOrigin(initialOrigin || null); setPlace(''); setLocationLabel(originName); setSelectedBase(baseLocations.some(base => base.name === originName) ? originName : ''); setLocationError(''); setSort(initialOrigin ? 'distance' : pricingFocus ? 'price' : 'name'); setVisibleCount(24) }
   function located(point: [number,number], label: string, baseName = '') { setOrigin(point); setLocationLabel(label); setSelectedBase(baseName); setFilters(current => ({...current, radius: current.radius || '50'})); setSort('distance'); setLocationError(''); setVisibleCount(24); setBusy(false) }
   function chooseBase(name: string) {
     setSelectedBase(name)
@@ -172,9 +190,10 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   function select(label: string, key: keyof Filters, options: {value:string;label:string}[]) {
     return <label className="text-sm font-semibold text-slate-700">{label}<select aria-label={label} className={control} value={filters[key]} onChange={e=>change(key,e.target.value)}><option value="">{key === 'when' ? 'Any visitor access' : key === 'county' ? `All ${regionPlural}` : key === 'price' ? 'All prices' : key === 'courseType' ? 'All course types' : 'Any number of holes'}</option>{options.map(o=><option key={o.value} value={o.value}>{o.label}</option>)}</select></label>
   }
-  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={month ? {month, price: c.portugalPrices?.[month]} : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
+  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={month ? {month, price: c.portugalPrices?.[month]} : undefined} corkPricing={corkPilot ? {day: corkDay, member: corkMember} : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
   return <div>
     <div className="mb-5 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 lg:p-5">
+      {corkPilot && <div className="mb-4"><CorkPriceControls day={corkDay} member={corkMember} onDay={(day) => {setCorkDay(day); setVisibleCount(24)}} onMember={(member) => {setCorkMember(member); setVisibleCount(24)}} /></div>}
       {travelOptions && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
         <PortugalTravelMonth months={travelOptions} value={month} onChange={(value) => { setMonth(value); setVisibleCount(24) }} />
         <p className="text-xs leading-5 text-emerald-950">Compare visitor green-fee bands for your month. Rates can change within a month and by tee time. {month && <Link className="font-semibold underline" href={`/portugal/planner?travelMonth=${month}`}>Use this month in the trip planner</Link>}</p>
@@ -183,7 +202,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm font-semibold text-slate-700">Search courses, towns or {regionPlural}<input className={control} value={filters.search} onChange={e=>change('search',e.target.value)} placeholder="Course name or location" /></label>
         {showCounty && select(regionLabel,'county',counties.map(x=>({value:x,label:x})))}
-        {!pricingFocus && select('Price','price',availablePriceBands.map(b=>({value:b.value,label:`${b.value} · ${b.range}`})))}
+        {!pricingFocus && select('Price','price',availablePriceBands.map(b=>({value:b.value,label:corkPilot ? b.value : `${b.value} · ${b.range}`})))}
         {!hideCourseType && select('Course type','courseType',types.map(x=>({value:x,label:x})))}
         {select('Holes','holes',holes.map(x=>({value:String(x),label:`${x} holes`})))}
         {select('When can you play?','when',access.map(x=>({value:x,label:x==='Weekend'?'Weekends':x==='Everyday'?'Every day':x})))}
