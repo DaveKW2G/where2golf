@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node’s type-stripping runner requires the explicit extension.
-import { isPortugalCourseClosed, portugalFeeStatus, portugalHeadlineFees, isPortugal2026Fee, usesPortugal2026FeeGuide, portugal2026GuideFees, type PortugalFee } from "../lib/portugal-visitor-info.ts";
+import { isPortugalCourseClosed, portugalFeeStatus, portugalHeadlineFees, isPortugal2026Fee, usesPortugal2026FeeGuide, portugal2026GuideFees, portugalBookingSampleDate, portugalDatedBookingSamples, type PortugalFee } from "../lib/portugal-visitor-info.ts";
 
 const date = "2026-12-11";
 const reference: PortugalFee = { category: "standard_visitor", band: "€€€", holes: 18, from: "2026-11-01", to: "2027-12-31", kind: "partner_reference", months: null };
@@ -38,4 +38,26 @@ assert.equal(usesPortugal2026FeeGuide([older]), false);
 assert.equal(usesPortugal2026FeeGuide([]), false);
 assert.deepEqual(portugal2026GuideFees([bookingSample, older], 18), [bookingSample]);
 assert.deepEqual(portugal2026GuideFees([bookingSample, older], 9), []);
-console.log("25 Portugal visitor-info assertions passed");
+const datedLow = { ...bookingSample, category: "low_season", from: "2026-12-12", to: "2026-12-12", band: "€€€" };
+const datedDecTwilight = { ...datedLow, category: "twilight", band: "€€" };
+const datedHigh = { ...datedLow, category: "high_season", from: "2027-04-17", to: "2027-04-17", kind: "direct_booking_sample" };
+const datedAprTwilight = { ...datedHigh, category: "twilight" };
+assert.equal(portugalBookingSampleDate(datedLow), "2026-12-12");
+assert.equal(portugalBookingSampleDate(bookingSample), null);
+assert.equal(portugalBookingSampleDate({ ...datedHigh, from: "2027-02-31", to: "2027-02-31" }), null);
+assert.equal(portugalBookingSampleDate(current), null);
+assert.equal(portugalFeeStatus(datedLow, date), "Upcoming");
+assert.equal(portugalFeeStatus(datedHigh, "2027-04-17"), "Current");
+assert.equal(portugalFeeStatus(datedLow, "2027-04-17"), "Historical");
+assert.deepEqual(portugalHeadlineFees([datedHigh, reference], "2027-04-17", 18), [reference]);
+assert.deepEqual(portugal2026GuideFees([datedLow, bookingSample], 18), [bookingSample]);
+assert.equal(usesPortugal2026FeeGuide([expired, datedHigh]), true);
+assert.equal(usesPortugal2026FeeGuide([datedLow]), false);
+assert.deepEqual(portugalDatedBookingSamples([datedAprTwilight, reference, datedHigh, datedDecTwilight, datedLow], 18).map(s => [s.date,s.category,s.band]), [
+  ["2026-12-12","low_season","€€€"],
+  ["2026-12-12","twilight","€€"],
+  ["2027-04-17","high_season","€€€"],
+  ["2027-04-17","twilight","€€€"],
+]);
+assert.deepEqual(portugalDatedBookingSamples([datedLow, datedHigh], 9), []);
+console.log("38 Portugal visitor-info assertions passed");

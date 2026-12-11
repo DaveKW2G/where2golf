@@ -5,7 +5,7 @@ import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-vi
 import Link from 'next/link'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
 import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { rememberCourseReturnTo } from '@/lib/course-navigation'
 
 interface CourseCardProps {
@@ -29,6 +29,8 @@ interface CourseCardProps {
   searchParams?: Record<string, string | string[] | undefined>
   portugalSearch?: boolean
   portugalSummary?: PortugalCourseSummary
+  portugalPlannerArtworkOnly?: boolean
+  portugalPlannerFooter?: ReactNode
 }
 
 type PlannerCourse = {
@@ -186,6 +188,8 @@ export default function CourseCard({
   searchParams,
   portugalSearch = false,
   portugalSummary,
+  portugalPlannerArtworkOnly = false,
+  portugalPlannerFooter,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
@@ -361,7 +365,7 @@ export default function CourseCard({
     return (
       <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
-          <PortugalSearchCardArt artwork={portugalSummary?.artwork} fallback={course_image} />
+          <PortugalSearchCardArt artwork={portugalSummary?.artwork} fallback={portugalPlannerArtworkOnly ? undefined : course_image} />
           <div className="space-y-1 px-3 py-3 sm:px-4">
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
@@ -383,6 +387,7 @@ export default function CourseCard({
           </div>
         </Link>
         <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
+          {portugalPlannerFooter ?? <>
           {!portugalClosed && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
           <div className="grid grid-cols-2 gap-2">
             {isPlannerMode && !portugalClosed ? (
@@ -397,6 +402,7 @@ export default function CourseCard({
             ) : <Link href={plannerHref} className={primary}><span aria-hidden="true">+</span> Plan Trip</Link>)}
           </div>
           {plannerSaveError && <p className="mt-2 text-center text-xs text-red-600">{plannerSaveError}</p>}
+          </>}
         </div>
       </article>
     )

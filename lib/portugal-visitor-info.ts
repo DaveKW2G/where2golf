@@ -14,10 +14,33 @@ export type PortugalFee = {
   months: string | null;
 };
 
+/** A direct quote describes one booking date, not the season around it. */
+export function portugalBookingSampleDate(fee: PortugalFee): string | null {
+  if (
+    (fee.kind !== "direct_booking_sample" && fee.kind !== "legacy_official_booking_sample") ||
+    !fee.from ||
+    fee.from !== fee.to ||
+    !/^\d{4}-\d{2}-\d{2}$/.test(fee.from)
+  ) return null;
+  const parsed = new Date(fee.from + "T00:00:00Z");
+  return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== fee.from ? null : fee.from;
+}
+
+export function portugalDatedBookingSamples(fees: readonly PortugalFee[], holes: number) {
+  return fees
+    .flatMap(fee => {
+      const date = portugalBookingSampleDate(fee);
+      return date && fee.band && (fee.holes === holes || fee.holes == null)
+        ? [{ ...fee, band: fee.band, date }]
+        : [];
+    })
+    .sort((a, b) => a.date.localeCompare(b.date) || a.category.localeCompare(b.category));
+}
+
 export function portugalFeeStatus(fee: PortugalFee, date: string) {
   if (
     fee.kind === "official_historical_tariff" ||
-    fee.kind === "legacy_official_booking_sample" ||
+    (fee.kind === "legacy_official_booking_sample" && !portugalBookingSampleDate(fee)) ||
     (fee.to && fee.to < date)
   ) return "Historical";
   if (fee.from && fee.from > date) return "Upcoming";
@@ -26,7 +49,7 @@ export function portugalFeeStatus(fee: PortugalFee, date: string) {
 }
 
 export function portugalHeadlineFees(fees: readonly PortugalFee[], date: string, holes: number) {
-  const eligible = fees.filter(f => f.band && ["Current", "Undated"].includes(portugalFeeStatus(f, date)));
+  const eligible = fees.filter(f => f.band && !portugalBookingSampleDate(f) && ["Current", "Undated"].includes(portugalFeeStatus(f, date)));
   const matching = eligible.filter(f => f.holes === holes);
   const forRound = matching.length ? matching : eligible.filter(f => f.holes == null);
   const dated = forRound.filter(f => portugalFeeStatus(f, date) === "Current");
@@ -45,7 +68,7 @@ export function isPortugal2026Fee(fee: PortugalFee) {
 }
 
 export function usesPortugal2026FeeGuide(fees: readonly PortugalFee[]) {
-  const valid = fees.filter(f => Boolean(f.band));
+  const valid = fees.filter(f => Boolean(f.band) && !portugalBookingSampleDate(f));
   return valid.some(isPortugal2026Fee) && !valid.some(f =>
     f.kind !== legacy2026Sample && (
       (!f.from && !f.to && f.kind !== "official_historical_tariff") ||
@@ -56,7 +79,7 @@ export function usesPortugal2026FeeGuide(fees: readonly PortugalFee[]) {
 }
 
 export function portugal2026GuideFees(fees: readonly PortugalFee[], holes: number) {
-  const known = fees.filter(f => f.band && isPortugal2026Fee(f));
+  const known = fees.filter(f => f.band && !portugalBookingSampleDate(f) && isPortugal2026Fee(f));
   const matching = known.filter(f => f.holes === holes);
   const candidates = matching.length ? matching : known.filter(f => f.holes == null);
   const official = candidates.filter(f => f.kind !== "partner_reference");

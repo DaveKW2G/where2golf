@@ -7,6 +7,7 @@ import CourseCard from "@/components/CourseCard";
 import type { Course } from "@/lib/course-explorer";
 import { distanceKm, filterCourses } from "@/lib/course-explorer";
 import { rememberCourseReturnTo } from "@/lib/course-navigation";
+import { isPortugalCourseClosed } from "@/lib/portugal-visitor-info";
 
 const CourseMap = dynamic(() => import("@/components/CountyCourseMap"), { ssr: false });
 
@@ -225,7 +226,25 @@ export default function PlannerV2({ country: initialCountry, courses }: { countr
     await loadTrip(id, savedCountry, getParticipantId(savedCountry));
   }
 
-  const tripCourses = useMemo(() => trip?.selected_courses || [], [trip?.selected_courses]);
+  // Trips created before the redesign contain a legacy photo and can have older access
+  // data. Join them to the live catalogue for display without rewriting the saved trip.
+  const portugalCatalogue = useMemo(() => new Map(
+    initialCountry === "Portugal" ? courses.map((course) => [course.id, course]) : [],
+  ), [initialCountry, courses]);
+  const tripCourses = useMemo(() => {
+    const saved = trip?.selected_courses || [];
+    if (country !== "Portugal") return saved;
+    return saved.map((course) => {
+      const current = portugalCatalogue.get(course.id);
+      if (!current) return course;
+      return {
+        ...course,
+        ...current,
+        distance: course.distance,
+        price_range: isPortugalCourseClosed(current.season) ? null : current.price_range,
+      };
+    });
+  }, [country, portugalCatalogue, trip?.selected_courses]);
   const leading = useMemo(() => [...tripCourses].sort((a, b) => (summary[b.id]?.score || 0) - (summary[a.id]?.score || 0)), [tripCourses, summary]);
   const targetCount = Math.max(1, Number(trip?.courses_wanted) || leading.length || 3);
   const boundaryIndex = Math.min(targetCount, leading.length) - 1;
@@ -310,6 +329,10 @@ export default function PlannerV2({ country: initialCountry, courses }: { countr
   }
 
   async function addCourseToTrip(courseId: number) {
+    if (country === "Portugal" && isPortugalCourseClosed(portugalCatalogue.get(courseId)?.season)) {
+      setNotice("This course is temporarily closed.");
+      return;
+    }
     const response = await fetch("/api/trips/add-course", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -386,6 +409,40 @@ export default function PlannerV2({ country: initialCountry, courses }: { countr
     if (view === "map") returnParams.set("view", "map");
     const returnTo = `${plannerRoute(country)}${returnParams.size ? `?${returnParams.toString()}` : ""}`;
     const courseHref = `/courses/${course.id}`;
+    if (country === "Portugal") {
+      const shortlistFooter = shortlisted ? (
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`Votes for ${course.course_name}`}>
+            <button type="button" aria-label={`Upvote ${course.course_name}`} aria-pressed={votes[course.id] === "up"} onClick={() => void vote(course.id, "up")} className={`rounded-full border px-3 py-2 font-semibold ${votes[course.id] === "up" ? "bg-emerald-800 text-white" : "border-emerald-300 text-emerald-900"}`}>👍 {summary[course.id]?.up || 0}</button>
+            <button type="button" aria-label={`Downvote ${course.course_name}`} aria-pressed={votes[course.id] === "down"} onClick={() => void vote(course.id, "down")} className={`rounded-full border px-3 py-2 font-semibold ${votes[course.id] === "down" ? "bg-rose-700 text-white" : "border-rose-200 text-rose-800"}`}>👎 {summary[course.id]?.down || 0}</button>
+            {(ownerToken || legacyOwnerId) && <button type="button" onClick={() => void removeCourse(course.id)} className="rounded-full border border-slate-300 px-3 py-2 text-sm">Remove</button>}
+          </div>
+          <p className="text-xs text-slate-500">Net votes: {summary[course.id]?.score || 0}</p>
+        </div>
+      ) : undefined;
+      return <CourseCard
+        key={course.id}
+        id={course.id}
+        country={country}
+        course_name={course.course_name}
+        town={course.town || ""}
+        region={course.region || ""}
+        holes={course.holes ?? undefined}
+        independent_guest_days={course.independent_guest_days || undefined}
+        season={course.season || undefined}
+        price_range={course.price_range || undefined}
+        course_type={course.course_type || undefined}
+        distance={course.distance ?? undefined}
+        latitude={course.latitude ?? undefined}
+        longitude={course.longitude ?? undefined}
+        max_handicap={course.max_handicap ?? undefined}
+        portugalSearch
+        portugalSummary={course.portugalSummary}
+        portugalPlannerArtworkOnly
+        portugalPlannerFooter={shortlistFooter}
+        searchParams={{ country: "portugal", source: "planner", planner: "true", ...(tripId ? { tripId } : {}), returnTo }}
+      />;
+    }
     return <article key={course.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
       <div className="flex flex-wrap items-start justify-between gap-3"><div><Link href={courseHref} onClick={() => rememberCourseReturnTo(course.id, returnTo)} className="text-lg font-bold text-slate-900 hover:text-emerald-800">{course.course_name}</Link><p className="mt-1 text-sm text-slate-600">{[course.town, course.region].filter(Boolean).join(", ")} · {course.distance != null ? `${course.distance.toFixed(1)} km` : "Distance unavailable"}</p><p className="mt-2 text-sm text-slate-600">{course.price_range || "Price band unavailable"}{course.holes ? ` · ${course.holes} holes` : ""}{course.course_type ? ` · ${course.course_type}` : ""}</p></div>
       {shortlisted ? <div className="flex items-center gap-2" aria-label={`Votes for ${course.course_name}`}><button type="button" aria-pressed={votes[course.id] === "up"} onClick={() => void vote(course.id, "up")} className={`rounded-full border px-3 py-2 font-semibold ${votes[course.id] === "up" ? "bg-emerald-800 text-white" : "border-emerald-300 text-emerald-900"}`}>👍 {summary[course.id]?.up || 0}</button><button type="button" aria-pressed={votes[course.id] === "down"} onClick={() => void vote(course.id, "down")} className={`rounded-full border px-3 py-2 font-semibold ${votes[course.id] === "down" ? "bg-rose-700 text-white" : "border-rose-200 text-rose-800"}`}>👎 {summary[course.id]?.down || 0}</button>{(ownerToken || legacyOwnerId) && <button type="button" onClick={() => void removeCourse(course.id)} className="rounded-full border border-slate-300 px-3 py-2 text-sm">Remove</button>}</div> : <CourseCard id={course.id} country={country} course_name={course.course_name} town={course.town || ""} region={course.region || ""} holes={course.holes ?? undefined} independent_guest_days={course.independent_guest_days || undefined} season={course.season || undefined} price_range={course.price_range || undefined} course_type={course.course_type || undefined} course_image={course.course_image || undefined} distance={course.distance || undefined} latitude={course.latitude || undefined} longitude={course.longitude || undefined} max_handicap={course.max_handicap || undefined} searchParams={{ country: country.toLowerCase(), source: "planner", planner: "true", ...(tripId ? { tripId } : {}), returnTo }} />}</div>
@@ -403,6 +460,6 @@ export default function PlannerV2({ country: initialCountry, courses }: { countr
     <div className="rounded-3xl bg-white p-5 shadow-sm"><div className="flex flex-wrap items-start justify-between gap-3"><div><h2 className="text-xl font-bold">Discover nearby courses</h2><p className="mt-1 text-sm text-slate-600">Add any course in {country}; straight-line distance is shown from {trip.base_location}.</p></div><button type="button" aria-pressed={view === "map"} onClick={() => setView((current) => current === "map" ? "list" : "map")} className={`rounded-full border px-4 py-2 text-sm font-semibold ${view === "map" ? "bg-emerald-800 text-white" : "border-emerald-800 text-emerald-800"}`}>{view === "map" ? "Hide map" : "Show map"}</button></div>
     <div className="mt-4 grid gap-3 sm:grid-cols-2"><label className="text-sm font-semibold">Search<input className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Course, town or region" /></label><label className="text-sm font-semibold">Course type<select className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={courseType} onChange={(e) => setCourseType(e.target.value)}><option value="">Any type</option>{types.map((type) => <option key={type}>{type}</option>)}</select></label><label className="text-sm font-semibold">Area<select className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={region} onChange={(e) => setRegion(e.target.value)}><option value="">All areas</option>{regions.map((item) => <option key={item}>{item}</option>)}</select></label><label className="text-sm font-semibold">Holes<select className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={holes} onChange={(e) => setHoles(e.target.value)}><option value="">Any</option>{holeCounts.map((count) => <option key={count} value={count}>{count} holes</option>)}</select></label><label className="text-sm font-semibold">Visitor access<select className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={access} onChange={(e) => setAccess(e.target.value)}><option value="">Any access</option>{accessOptions.map((item) => <option key={item} value={item}>{item === "Weekend" ? "Weekends" : item === "Everyday" ? "Every day" : item}</option>)}</select></label><label className="text-sm font-semibold">Distance<select className="mt-1 block w-full rounded-xl border border-slate-300 p-2.5" value={radius} onChange={(e) => setRadius(e.target.value)}><option value="">Any distance</option>{[10, 25, 50, 75, 100, 150].map((km) => <option key={km} value={km}>Within {km} km</option>)}</select></label></div>
     <fieldset className="mt-4"><legend className="text-sm font-semibold">Price bands <span className="font-normal text-slate-500">(choose more than one)</span></legend><div className="mt-2 flex flex-wrap gap-2">{priceBands.map((band) => <label key={band} className="flex cursor-pointer items-center gap-2 rounded-full border border-slate-200 px-3 py-2 text-sm"><input type="checkbox" checked={prices.includes(band)} onChange={() => setPrices((current) => current.includes(band) ? current.filter((p) => p !== band) : [...current, band])} />{displayBand(country, band)}</label>)}</div></fieldset>
-    <p className="mt-4 text-sm text-slate-600">{filtered.length} courses · distance from base is straight-line distance.</p><div className="mt-3">{view === "map" && <div className="mb-5"><CourseMap courses={[...tripCourses, ...filtered.filter((c) => !tripCourses.some((tripCourse) => tripCourse.id === c.id))]} highlightedCourseIds={tripCourses.map((course) => course.id)} onAddCourse={(courseId) => void addCourseToTrip(courseId)} initialCenter={coordinates || presets[country].center} /></div>}<div className="grid gap-3">{filtered.slice(0, 80).map((c) => <div key={c.id}>{renderCourse(c, false)}</div>)}</div>{filtered.length > 80 && <p className="mt-3 text-sm text-slate-500">Refine the filters to narrow these results.</p>}</div>
+    <p className="mt-4 text-sm text-slate-600">{filtered.length} courses · distance from base is straight-line distance.</p><div className="mt-3">{view === "map" && <div className="mb-5"><CourseMap courses={[...tripCourses, ...filtered.filter((c) => !tripCourses.some((tripCourse) => tripCourse.id === c.id) && (country !== "Portugal" || !isPortugalCourseClosed(c.season)))]} highlightedCourseIds={tripCourses.map((course) => course.id)} onAddCourse={(courseId) => void addCourseToTrip(courseId)} initialCenter={coordinates || presets[country].center} /></div>}<div className="grid gap-3">{filtered.slice(0, 80).map((c) => <div key={c.id}>{renderCourse(c, false)}</div>)}</div>{filtered.length > 80 && <p className="mt-3 text-sm text-slate-500">Refine the filters to narrow these results.</p>}</div>
     </div></section><footer className="mt-7 text-xs text-slate-500">Invited guests can add courses and vote. Only the organiser can remove shortlisted courses. Equal vote totals remain tied.</footer></div></main>;
 }
