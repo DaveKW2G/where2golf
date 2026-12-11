@@ -79,9 +79,16 @@ export const corkTariffs: Record<number, CourseTariff> = {
       { label: "Weekend · Fri–Sun", amount: 30, weekdays: [5, 6, 0], tier: "2026" },
     ],
   },
-  109: { source: "https://www.castlemartyrresort.ie/golf/green-fees/", booking: "https://www.castlemartyrresort.ie/book-a-tee-time/", rates: [
-    { label: "International visitor", amount: 180, tier: "2026" },
-  ] },
+  109: {
+    source: "https://www.castlemartyrresort.ie/book-a-tee-time/",
+    booking: "https://www.castlemartyrresort.ie/book-a-tee-time/",
+    rates: [
+      // Public Pay & Play, 18 holes. Observed across Jan/Feb/Mar, including Mar 31.
+      { label: "Winter Pay & Play", amount: 80, from: "2027-01-01", to: "2027-03-31", tier: "published" },
+      // Apr 1 transition verified; same rate observed on weekday and weekend through June.
+      { label: "Warm-season Pay & Play", amount: 180, from: "2027-04-01", to: "2027-06-30", tier: "published" },
+    ],
+  },
   143: {
     source: "https://bandongolfclub.com/green-fees/",
     booking: "https://visitors.brsgolf.com/bandon",
@@ -230,10 +237,12 @@ export const corkTariffs: Record<number, CourseTariff> = {
   },
   211: {
     source: "https://glengarriffgolfclub.com/visitors/",
+    booking: "https://visitors.brsgolf.com/glengarriffgc",
     rates: [],
     publishedBands: { year: 2026, note: "Summer dates not listed by the club.", rows: [
       { label: "Summer · 9 holes", amount: 30 },
       { label: "Summer · 18 holes", amount: 40 },
+      { label: "December booking band · 9 holes", amount: 25 },
     ] },
   },
   148: {
@@ -366,8 +375,9 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
       context = "9 holes. Summer: Apr–Sep. Winter: Oct–Mar.";
       break;
     case 211:
-      amounts = [p(0), p(0), undefined, undefined];
-      context = "9 holes. Summer dates not listed by the club.";
+      amounts = [p(0), p(0), p(2), p(2)];
+      observedWinter = true;
+      context = "9 holes. The club doesn’t list exact season dates.";
       break;
     case 149: case 185:
       amounts = [undefined, undefined, short?.amount, undefined];
@@ -389,10 +399,12 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
       context = "The club publishes a starting band only; no seasonal tariff confirmed.";
       break;
     case 184:
-      context = "The club lists separate visitor categories. Check which rate applies before booking.";
+      amounts = same(p(0), p(1));
+      context = "Standard visitor bands; no seasonal split listed. The club lists a separate overseas / non-Golf Ireland rate.";
       break;
     case 109:
-      context = "The club lists a separate international visitor rate. Check eligibility before booking.";
+      amounts = [r(1), r(1), r(0), r(0)];
+      context = "18-hole Pay & Play. Winter band checked Jan–Mar 2027; summer band checked Apr–Jun 2027. Later months not confirmed.";
       break;
   }
   const fallback = corkWeekendGuide(guide);
