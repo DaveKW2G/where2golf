@@ -20,6 +20,7 @@ type CourseTariff = {
   closed?: readonly [string, string]; rates: Rate[];
   observed?: { standard: number; late: number; checked: string };
   shortWinterRound?: { holes: number; amount: number; monthLabel: string };
+  publishedBands?: { rows: { label: string; amount: number }[]; note: string };
 };
 const fotaObserved = { standard: 180, late: 95, checked: "2026-12-11" };
 const weekday = [1, 2, 3, 4, 5];
@@ -135,7 +136,59 @@ export const corkTariffs: Record<number, CourseTariff> = {
   208: { source: "https://clonakiltygolfclub.ie/green-fees/", rates: [
     { label: "Adult visitor", amount: 30, tier: "2026" },
   ] },
-  148: { source: "https://www.blarneygolfclub.ie/course-guide", booking: "https://www.blarneygolfclub.ie/book-a-tee-time", par: 70, rates: [] },
+  181: {
+    source: "https://www.muskerrygolfclub.com/green-fees.html",
+    booking: "https://www.muskerrygolfclub.com/book-now.html",
+    rates: [],
+    publishedBands: { note: "2026/27 club tariff. The club doesn’t list the summer and winter dates.", rows: [
+      { label: "Winter · midweek", amount: 48 },
+      { label: "Winter · weekend", amount: 58 },
+      { label: "Summer · midweek", amount: 63 },
+      { label: "Summer · weekend", amount: 78 },
+      { label: "Shortened winter round · 12 or 14 holes", amount: 32 },
+    ] },
+  },
+  184: {
+    source: "https://fermoygolfclub.ie/green-fees/",
+    booking: "https://www.brsgolf.com/fermoy/visitor_home.php",
+    rates: [],
+    publishedBands: { note: "Indicative 2026 pricing. The club lists a separate non-Golf Ireland rate; check which applies when booking.", rows: [
+      { label: "Visitor weekdays", amount: 30 },
+      { label: "Visitor weekends", amount: 40 },
+      { label: "Overseas / non-Golf Ireland", amount: 80 },
+      { label: "9 holes", amount: 20 },
+    ] },
+  },
+  209: {
+    source: "https://www.donerailegolfclub.com/visitors",
+    rates: [],
+    publishedBands: { note: "The club quotes 18 holes, playing the 9-hole course twice. No separate 9-hole rate.", rows: [
+      { label: "Visitor · 18 holes", amount: 30 },
+    ] },
+  },
+  211: {
+    source: "https://glengarriffgolfclub.com/visitors/",
+    rates: [],
+    publishedBands: { note: "Indicative summer 2026 pricing. The club doesn’t list exact season dates.", rows: [
+      { label: "Summer · 9 holes", amount: 30 },
+      { label: "Summer · 18 holes", amount: 40 },
+    ] },
+  },
+  148: {
+    source: "https://www.blarneygolfclub.ie/visitors",
+    booking: "https://www.blarneygolfclub.ie/book-a-tee-time",
+    par: 70,
+    rates: [
+      { label: "Summer weekdays", amount: 50, weekdays: weekday, from: "2026-03-20", to: "2026-09-20", tier: "published" },
+      { label: "Summer weekends", amount: 55, weekdays: weekend, from: "2026-03-20", to: "2026-09-20", tier: "published" },
+    ],
+    publishedBands: { note: "Indicative 2026 pricing. The published summer window was 20 March to 20 September.", rows: [
+      { label: "Summer weekdays", amount: 50 },
+      { label: "Summer weekends", amount: 55 },
+      { label: "Weekday twilight · after 6 pm", amount: 40 },
+      { label: "Weekend twilight · after 6 pm", amount: 45 },
+    ] },
+  },
 };
 
 export function corkBand(amount: number) {
