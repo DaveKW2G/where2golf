@@ -6,7 +6,7 @@ import { travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
-function getPlannerHref(countryParam: string | null, tripId: string) {
+function getPlannerHref(countryParam: string | null, tripId: string, month: string) {
   const isSwitzerland = countryParam === 'Switzerland'
   const isPortugal = countryParam === 'Portugal'
   const basePath = isSwitzerland
@@ -15,11 +15,10 @@ function getPlannerHref(countryParam: string | null, tripId: string) {
       ? '/portugal/planner'
       : '/ireland/planner'
 
-  if (tripId && tripId !== 'undefined' && tripId !== 'null') {
-    return `${basePath}?tripId=${encodeURIComponent(tripId)}`
-  }
-
-  return basePath
+  const params = new URLSearchParams()
+  if (tripId && tripId !== 'undefined' && tripId !== 'null') params.set('tripId', tripId)
+  if (isPortugal && month) params.set('travelMonth', month)
+  return `${basePath}${params.size ? `?${params}` : ''}`
 }
 
 function FiltersPageContent() {
@@ -64,7 +63,7 @@ function FiltersPageContent() {
 
   const backHref = useMemo(() => {
     if (isPlannerMode) {
-      return getPlannerHref(countryParam, tripId)
+      return getPlannerHref(countryParam, tripId, month)
     }
 
     if (isIreland) return '/ireland'

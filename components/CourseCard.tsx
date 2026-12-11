@@ -116,14 +116,12 @@ function getPlannerBasePath(countryValue: string) {
   return '/ireland/planner'
 }
 
-function getPlannerHref(countryValue: string, tripId?: string | null) {
+function getPlannerHref(countryValue: string, tripId?: string | null, month?: string) {
   const basePath = getPlannerBasePath(countryValue)
-
-  if (isValidTripId(tripId || null)) {
-    return `${basePath}?tripId=${encodeURIComponent(tripId!)}`
-  }
-
-  return basePath
+  const params = new URLSearchParams()
+  if (isValidTripId(tripId || null)) params.set('tripId', tripId!)
+  if (countryValue === 'portugal' && month) params.set('travelMonth', month)
+  return `${basePath}${params.size ? `?${params}` : ''}`
 }
 
 function getAccessLabel(access?: string, useVisitorTerminology?: boolean) {
@@ -219,7 +217,7 @@ export default function CourseCard({
   const isPlannerMode = getSingleParam(searchParams?.planner) === 'true'
   const urlTripId = getSingleParam(searchParams?.tripId)
   const activeTripIdForLink = urlTripId || storedTripIdState
-  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink)
+  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month)
 
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
