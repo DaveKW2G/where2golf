@@ -43,7 +43,11 @@ for (const id of [149,185]) for(const date of ["2026-12-16","2027-04-15"]) {
 }
 assert.equal(corkBandDisplay(148,"2026-04-04",false).band,"€€");
 assert.equal(corkBandDisplay(148,"2027-04-17",false).band,"€€");
-assert.equal(corkBandDisplay(148,"2027-04-17",false).note,"2026 rates.");
+assert.equal(corkBandDisplay(148,"2027-04-17",false).note,"");
+assert.equal(corkBandDisplay(148,"2027-03-24",false).note,"2026 rates.");
+assert.equal(corkBandDisplay(148,"2027-07-14",false).band,"€€");
+assert.deepEqual(corkRateCard(148,"€").cells.map(c=>c.band),["€€","€€","€","€"]);
+assert.deepEqual(corkRateCard(183,"€").cells.map(c=>c.band),[undefined,"€","€","€"]);
 assert.equal(corkBandDisplay(148,"2027-10-17",false).band,undefined);
 assert.equal(corkBandDisplay(148,"2028-04-17",false).band,undefined);
 assert.equal(corkTariffs[183].publishedBands?.year,2026);

@@ -250,8 +250,11 @@ export const corkTariffs: Record<number, CourseTariff> = {
     booking: "https://www.blarneygolfclub.ie/book-a-tee-time",
     par: 70,
     rates: [
-      { label: "Summer weekdays", amount: 50, weekdays: weekday, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
-      { label: "Summer weekends", amount: 55, weekdays: weekend, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
+      // Official BRS 18-hole weekday/weekend pricing checked across April–October 2027.
+      { label: "Summer weekdays", amount: 55, weekdays: weekday, from: "2027-04-01", to: "2027-10-16", tier: "published" },
+      { label: "Summer weekends", amount: 60, weekdays: weekend, from: "2027-04-01", to: "2027-10-16", tier: "published" },
+      { label: "Summer weekdays (2026)", amount: 50, weekdays: weekday, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
+      { label: "Summer weekends (2026)", amount: 55, weekdays: weekend, from: "2026-03-20", to: "2026-09-20", tier: "2026" },
     ],
     publishedBands: { year: 2026, note: "Summer · 20 March to 20 September.", rows: [
       { label: "Summer weekdays", amount: 50 },
@@ -367,8 +370,9 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
       context = "Winter tariff: Jan–Feb. Standard peak tariff: Mon–Thu and Fri–Sun.";
       break;
     case 148:
-      amounts = [r(0), r(1), undefined, undefined];
-      context = "Summer: 20 Mar–20 Sep.";
+      amounts = [r(0), r(1), 35, 40];
+      observedWinter = true;
+      context = "Summer 18-hole bands checked April–October 2027. December winter bookings were for 13 holes.";
       break;
     case 210:
       amounts = [r(0), r(0), r(1), r(1)];
@@ -396,7 +400,9 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
       context = "Rate is for 18 holes, playing the 9-hole course twice. No separate 9-hole rate.";
       break;
     case 183:
-      context = "The club publishes a starting band only; no seasonal tariff confirmed.";
+      amounts = [undefined, undefined, 27.5, 40];
+      observedWinter = true;
+      context = "Winter starting bands shown with the 18-hole filter. Check the course setup when booking.";
       break;
     case 184:
       amounts = same(p(0), p(1));
@@ -420,7 +426,7 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
   const legacyDiscount = stored && /^Save up to \d{1,2}%$/i.test(stored) ? `${stored} (existing guide; check with the club).` : undefined;
   return {
     cells, context, observedWinter,
-    has2026: tariff?.publishedBands?.year === 2026 || (!!tariff?.rates.length && tariff.rates.every(rate => rate.tier === "2026")),
+    has2026: (tariff?.publishedBands?.year === 2026 && id !== 148) || (!!tariff?.rates.length && tariff.rates.every(rate => rate.tier === "2026")),
     hasGuide: cells.some(cell => cell.isGuide),
     discount: publishedDiscount ?? legacyDiscount,
   };
@@ -432,7 +438,7 @@ export function corkTwilight(id: number): { band?: string; detail: string; href?
     case 104: // The direct booking system shows a lower rate on selected late slots.
       return { band: corkBand(tariff.observed!.late), detail: "Selected late tee times; start time varies." };
     case 148: // Blarney publishes different twilight euro prices, both in the same band.
-      return { band: corkBand(tariff.publishedBands!.rows[2].amount), detail: "Summer, after 6 pm." };
+      return { band: corkBand(tariff.publishedBands!.rows[2].amount), detail: "Summer, after 6 pm · 2026 rates." };
     case 180:
       return { band: corkBand(tariff.publishedBands!.rows[2].amount), detail: "After 6:30 pm." };
     case 182:
