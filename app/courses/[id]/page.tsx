@@ -233,7 +233,6 @@ export async function generateMetadata({
   const country = data.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
-  const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   const usesVisitorLanguage = isIreland || isPortugal;
   const regionName = regionNames[data.region] || data.region;
   const canonicalUrl = `${siteUrl}/courses/${data.id}`;
@@ -711,6 +710,7 @@ export default async function CoursePage({
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
     const { data: enriched } = await supabase.rpc("get_portugal_course_profile_v11", { p_course_id: course.id });
