@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalTee } from "@/lib/portugal-course-summary";
 import { portugalFeeStatus, portugalHeadlineFees, portugal2026GuideFees, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
 type Props = { profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
-type Tee = { tee: string; gender: string; routing: string; holes: number; distance: number; par: number; slope: number | null; rating: number | null };
+type Tee = PortugalTee;
 type Fee = PortugalFee;
 export type Profile = { artworkUrl: string | null; bookingUrl: string | null; tees: readonly Tee[]; amenities: readonly string[]; fees: readonly Fee[] };
 
@@ -13,13 +14,10 @@ const colors: Record<string,string> = {white:"#fff",yellow:"#f7cf35",red:"#c83c3
 const label = (v: string) => v.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
 const missing = "N/A";
 
-const tiles:Record<number,[number,number]>={489:[14,34],490:[323,34],491:[629,34],492:[935,34],486:[1239,34],487:[14,522],474:[323,522],475:[629,522],485:[935,522],467:[1239,522]};
-const newArtworkIds = [445,446,447,448,449,450,451,452,453,454,455,456,457,458,459,460,461,462,463,464,465,466,468,469,470,471,472,473,476,477,478,479,480,481,482,483,484,488,493,494];
 const frames:Record<string,string>={"Parkland":"#174c35","Links":"#c3a86e","Heathland":"#805c45","Alpine":"#68869b","Links-style":"#9b9068","Heathland / Parkland":"#805c45","Parkland / Links":"#9b9068"};
 const groups:Record<string,string[]>={Practice:["driving_range","putting_green","chipping_area","practice_bunker"],Clubhouse:["clubhouse","restaurant","bar","pro_shop"],Equipment:["buggy_hire","trolley_hire","club_hire","electric_trolley"],"Other services":["golf_lessons","locker_rooms","accommodation","golf_academy"]};
 const icons:Record<string,string>={driving_range:"M5 19V5l12 4-12 4M3 19h8",putting_green:"M3 19q9-5 18 0M12 18V3l8 3-8 3",chipping_area:"M3 17q8-11 17 0M3 20h18",practice_bunker:"M3 14q9-7 18 0v5H3z",clubhouse:"M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7",restaurant:"M5 3v7m4-7v7M3 3v5q0 3 4 3v10M17 3q-4 4-4 10h4v8M17 3v10",bar:"M5 3h14l-7 10zM12 13v7m-5 0h10",pro_shop:"M4 8h16l-2 13H6zM9 8V5a3 3 0 0 1 6 0v3",buggy_hire:"M3 16V9h13l5 7v3H3zM6 9V5h10v4M16 9v7",trolley_hire:"M4 3h3l6 12 6 2M8 7l7-2 4 10-6 2",club_hire:"M7 9l2 12h8l2-12zM9 9L6 3H3m10 6V3h3m0 6 4-5h2"};
 function Icon({name}:{name:string}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-emerald-700"><path d={icons[name]||"M4 12l5 5L20 6"}/></svg>}
-function score(t:Tee|undefined){if(!t||t.slope==null||t.rating==null||t.par==null)return null;const h=t.holes===9?9:18;const e=(h*t.slope/113+t.rating-t.par-h)*(18/t.holes);return e<-4?1:e<-1?2:e<2?3:e<5?4:5}
 const descriptions=["Forgiving","Moderate","Balanced","Challenging","Very challenging"];
 const feeLabels:Record<string,string>={high_season:"High season",mid_season:"Mid season",low_season:"Low season",premium_season:"Premium season",twilight:"Twilight",standard_visitor:"Standard visitor",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
 export default function PortugalCourseProfile(p:Props){
@@ -33,12 +31,9 @@ export default function PortugalCourseProfile(p:Props){
  const rows=selected.length?selected:routeTees.filter(t=>t.gender==="unspecified");
  const active=rows.find(t=>t.tee===selectedTee)||rows[0];
  const par=active?.par??routeTees[0]?.par;
- const rating=score(active);
- const tile=tiles[p.id];
- const newArtworkIndex=newArtworkIds.indexOf(p.id);
- const newTile=newArtworkIndex>=0&&profile?.artworkUrl?.includes('/course-art/portugal-batch-') ? [(newArtworkIndex%2)*768,(Math.floor(newArtworkIndex/2)%2)*512] : null;
- const standaloneArtwork=p.id===492?"/course-art/laguna-v2.webp":null;
- const hasArtwork=Boolean(standaloneArtwork||((tile||newTile)&&profile?.artworkUrl));
+ const rating=portugalCourseDifficulty(active);
+ const artwork=portugalCourseArtwork(p.id,profile?.artworkUrl);
+ const hasArtwork=Boolean(artwork);
  const type=p.id===492?"Links-style":p.type||"N/A";
  const cats=["high_season","mid_season","low_season","twilight"];
  if(profile?.fees.some(f=>f.category==="premium_season"))cats.unshift("premium_season");
@@ -59,7 +54,10 @@ export default function PortugalCourseProfile(p:Props){
  <section className="grid gap-5 border-b border-slate-200 px-4 py-4 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:px-7 lg:py-6">
  <div className="flex flex-col self-stretch rounded-xl bg-[#f4e8c5] p-1.5 shadow-sm" style={{border:"3px solid "+(frames[type]||"#c8b783")}}>
  <div className="relative isolate aspect-[1.55] flex-1 overflow-hidden rounded-lg lg:aspect-auto lg:min-h-[280px] bg-[#557a53]">
- {standaloneArtwork?<img src={standaloneArtwork} alt={p.name+" original course illustration"} width={1152} height={768} className="absolute inset-0 h-full w-full object-cover" />:newTile&&profile?.artworkUrl?<svg viewBox={`${newTile[0]} ${newTile[1]} 768 512`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={p.name+" original course illustration"} className="absolute inset-0 h-full w-full"><image href={profile.artworkUrl} width="1536" height="1024"/></svg>:tile&&profile?.artworkUrl?<svg viewBox={`${tile[0]} ${tile[1]+106} 280 250`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={p.name+" original course illustration"} className="absolute inset-0 h-full w-full"><image href={profile.artworkUrl} width="1536" height="1024"/></svg>:<svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative regional illustration"><rect width="400" height="260" fill="#bbcbb0"/><circle cx="320" cy="50" r="34" fill="#e5b35e"/><path d="M0 130Q100 30 200 130T400 110V260H0Z" fill="#72946a"/><path d="M0 180Q110 70 240 180T400 140V260H0Z" fill="#286047"/><path d="M100 260Q200 160 170 120Q275 165 230 220L280 260Z" fill="#acbd75"/><path d="M225 220v-64l32 10-32 10" stroke="#f4e8c5" fill="#c4573f"/></svg>}
+ {artwork ? artwork.crop
+   ? <svg viewBox={`${artwork.crop.x} ${artwork.crop.y} ${artwork.crop.width} ${artwork.crop.height}`} preserveAspectRatio="xMidYMid slice" role="img" aria-label={p.name+" original course illustration"} className="absolute inset-0 h-full w-full"><image href={artwork.url} width={artwork.width} height={artwork.height}/></svg>
+   : <img src={artwork.url} alt={p.name+" original course illustration"} width={artwork.width} height={artwork.height} className="absolute inset-0 h-full w-full object-cover" />
+ :<svg className="absolute inset-0 h-full w-full" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Decorative regional illustration"><rect width="400" height="260" fill="#bbcbb0"/><circle cx="320" cy="50" r="34" fill="#e5b35e"/><path d="M0 130Q100 30 200 130T400 110V260H0Z" fill="#72946a"/><path d="M0 180Q110 70 240 180T400 140V260H0Z" fill="#286047"/><path d="M100 260Q200 160 170 120Q275 165 230 220L280 260Z" fill="#acbd75"/><path d="M225 220v-64l32 10-32 10" stroke="#f4e8c5" fill="#c4573f"/></svg>}
  <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-transparent to-black/75"/>
  <div className="absolute left-3 right-3 top-3 text-[#fff4d8] drop-shadow"><div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider"><span aria-label="Portugal" className="inline-flex h-5 w-7 overflow-hidden rounded-sm border border-white/60"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>Algarve collection · {p.town}</div><h1 className="mt-1 font-serif text-2xl font-bold leading-tight sm:text-3xl">{p.name}</h1></div>
  <div className="absolute bottom-2 left-2 right-2 flex items-center justify-between gap-1 rounded-md border border-white/30 bg-[#17382be8] px-2 py-2 text-[10px] font-semibold text-[#fff4d8] sm:text-xs">

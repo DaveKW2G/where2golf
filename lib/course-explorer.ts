@@ -1,3 +1,5 @@
+import type { PortugalCourseSummary } from './portugal-course-summary'
+
 export const priceBands = [
   { value: '€', name: 'Great Value', range: '€50 or less', description: 'Value golf at the lowest visitor price band.' },
   { value: '€€', name: 'Value', range: 'From €50 to €100', description: 'More visitor options within a modest budget.' },
@@ -11,6 +13,7 @@ export type Course = {
   season?: string | null; price_range?: string | null; course_image?: string | null;
   handicap_required?: string | boolean | null; max_handicap?: number | null;
   latitude?: number | null; longitude?: number | null; course_type?: string | null;
+  portugalSummary?: PortugalCourseSummary;
 }
 export type Filters = { price: string; courseType: string; holes: string; county: string; when: string; search: string; radius: string }
 export function hasCoordinates(course: Course) {

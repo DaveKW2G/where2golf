@@ -3,6 +3,8 @@
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
+import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
+import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
 import { useEffect, useMemo, useState } from 'react'
 import { rememberCourseReturnTo } from '@/lib/course-navigation'
 
@@ -25,6 +27,8 @@ interface CourseCardProps {
   userLat?: number | null
   userLng?: number | null
   searchParams?: Record<string, string | string[] | undefined>
+  portugalSearch?: boolean
+  portugalSummary?: PortugalCourseSummary
 }
 
 type PlannerCourse = {
@@ -180,6 +184,8 @@ export default function CourseCard({
   longitude,
   max_handicap,
   searchParams,
+  portugalSearch = false,
+  portugalSummary,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
@@ -340,6 +346,60 @@ export default function CourseCard({
     } finally {
       setIsSavingToPlanner(false)
     }
+  }
+
+  if (isPortugal && portugalSearch) {
+    const facts = [
+      holes ? `${holes} holes` : null,
+      portugalSummary?.par ? `Par ${portugalSummary.par}` : null,
+      course_type,
+    ].filter(Boolean).join(" · ")
+    const difficulty = portugalSummary?.difficulty
+    const action = "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg px-2 py-2 text-center text-xs font-semibold no-underline sm:px-3"
+    const secondary = `${action} border border-emerald-900/10 bg-[#f4f7f1] text-emerald-900 hover:bg-emerald-50`
+    const primary = `${action} bg-emerald-900 text-white hover:bg-emerald-800`
+    return (
+      <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+        <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
+          <PortugalSearchCardArt artwork={portugalSummary?.artwork} fallback={course_image} />
+          <div className="space-y-1 px-3 py-3 sm:px-4">
+            <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
+            <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
+            {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
+            <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
+              {!portugalClosed && price_range && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{price_range}</span>}
+              {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
+              {difficulty != null && (
+                <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
+                  <span aria-hidden="true" className="inline-flex gap-0.5">
+                    {[1,2,3,4,5].map(level => <span key={level} className={`h-2 w-[3px] rounded-sm ${level <= difficulty ? 'bg-emerald-700' : 'bg-slate-300'}`} />)}
+                  </span>
+                  Difficulty {difficulty}/5
+                </span>
+              )}
+              {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
+              {!portugalClosed && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
+            </div>
+          </div>
+        </Link>
+        <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
+          {!portugalClosed && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
+          <div className="grid grid-cols-2 gap-2">
+            {isPlannerMode && !portugalClosed ? (
+              <Link href={plannerHref} className={secondary}>Back to Planner</Link>
+            ) : (
+              <Link href={href} onClick={handleCourseClick} className={secondary}>View Course <span aria-hidden="true">↗</span></Link>
+            )}
+            {!portugalClosed && (isPlannerMode || hasActiveTrip ? (
+              <button type="button" onClick={handleAddToPlanner} disabled={isSavingToPlanner} className={`${isAddedToPlanner ? secondary : primary} disabled:opacity-70`}>
+                {isSavingToPlanner ? 'Adding...' : isAddedToPlanner ? 'Added to Trip' : 'Add to Trip'}
+              </button>
+            ) : <Link href={plannerHref} className={primary}><span aria-hidden="true">+</span> Plan Trip</Link>)}
+          </div>
+          {plannerSaveError && <p className="mt-2 text-center text-xs text-red-600">{plannerSaveError}</p>}
+        </div>
+      </article>
+    )
   }
 
   const cardContent = (

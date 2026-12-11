@@ -1,3 +1,5 @@
+import { getPortugalSearchSummaries } from '@/lib/portugal-search-data'
+import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
 import type { Metadata } from "next"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
@@ -303,6 +305,10 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
 
   let sortedCourses = courses ? [...courses] : []
 
+  if (selectedCountry === "portugal" && (params.today === "true" || params.guestPlay || params.price || isPlannerMode)) {
+    sortedCourses = sortedCourses.filter(course => !isPortugalCourseClosed(course.season))
+  }
+
   if (params.handicap === "N/A") {
     sortedCourses = sortedCourses.filter(
       (course: any) => course.handicap_required === false
@@ -348,6 +354,10 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
       return (a.distance ?? 9999) - (b.distance ?? 9999)
     })
   }
+
+  const portugalSummaries = selectedCountry === "portugal"
+    ? await getPortugalSearchSummaries(sortedCourses)
+    : {}
 
   const mapHref = (() => {
     const urlParams = new URLSearchParams()
@@ -438,11 +448,13 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
           </div>
         )}
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`grid gap-5 sm:grid-cols-2 ${selectedCountry === "portugal" ? "" : "lg:grid-cols-3"}`}>
           {sortedCourses.map((course: any) => (
             <CourseCard
               key={course.id}
               {...course}
+              portugalSearch={selectedCountry === "portugal"}
+              portugalSummary={portugalSummaries[course.id]}
               userLat={userLat}
               userLng={userLng}
               searchParams={{
