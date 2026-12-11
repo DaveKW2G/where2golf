@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalTee } from "@/lib/portugal-course-summary";
-import { portugalFeeStatus, portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalObservedBandFees, portugalBandLabel, isPortugal2026Fee, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
+import { portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalObservedBandFees, portugalBandLabel, isPortugal2026Fee, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
 type Props = { profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
@@ -51,7 +51,7 @@ export default function PortugalCourseProfile(p:Props){
  const hasSeasonBands=feeRows.some(row=>row.bands&&/^(low|mid|high|premium)_season$/.test(row.k));
  const headlineRows=feeRows.filter(row=>row.bands&&(!hasSeasonBands||row.k!=="standard_visitor"));
  const only2026=headlineRows.length>0&&headlineRows.every(row=>row.fees.every(isPortugal2026Fee));
- const tariffRows=feeRows.flatMap(({k,all})=>all.filter(f=>f.kind!=="legacy_official_booking_sample").map(f=>({k,f})));
+
  const known=profile?.amenities??[];
  const listed=Object.values(groups).flat();
  const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
@@ -83,34 +83,24 @@ export default function PortugalCourseProfile(p:Props){
  <p className="mt-2 text-xs text-slate-500">{active?label(active.tee)+" tees · "+(active.gender==="unspecified"?"Unspecified":label(active.gender)+" ratings")+" · ":""}Select a tee to change the indicative GPG difficulty. Championship designation: N/A.</p>{!rows.length&&<p className="text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
 
  </div></section>
- <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-lg font-semibold text-slate-900">Green fees</h2>{p.closed ? <p className="mt-2 text-sm text-slate-600">No visitor green fees while the course is closed.</p> : <>
- {headlineRows.length>0&&<div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:flex lg:gap-0">
+ <section className="border-b border-slate-200 px-4 py-4 lg:px-7">
+ <h2 className="text-lg font-semibold text-slate-900">Green fees</h2>
+ {p.closed ? <p className="mt-2 text-sm text-slate-600">No visitor green fees while the course is closed.</p> : headlineRows.length ? <>
+ <ul className="mt-3 grid gap-2 rounded-xl border border-emerald-100 bg-emerald-50/60 p-2.5 sm:grid-cols-2">
  {headlineRows.map(({k,bands,fees,online})=>{
-   const dates=[...new Set(fees.map(f=>f.months).filter(Boolean))].join(" · ");
-   const partner=fees.length>0&&fees.every(f=>f.kind==="partner_reference");
-   return <div key={k} className="min-w-0 flex-1 rounded-lg bg-slate-50 p-3 lg:rounded-none lg:border-l lg:border-slate-200 lg:bg-transparent lg:px-4 lg:py-1 first:border-l-0">
-   <span className="block text-sm font-semibold text-slate-800">{feeLabels[k]||label(k)}</span>
-   {!online&&dates&&<span className="mt-1 block text-xs leading-relaxed text-slate-600">{dates}</span>}
-   <strong className="mt-1 block text-xl font-bold text-emerald-800">{bands}</strong>
-   {partner&&<span className="block text-xs text-slate-600">Partner guidance</span>}
-   {fees.some(f=>portugalFeeStatus(f,p.priceDate)==="Undated")&&<span className="block text-xs text-slate-600">Validity dates not published</span>}
-   </div>;
- })}
- </div>}
- {headlineRows.length===0&&<p className="mt-2 text-sm text-slate-600">Check with the club for green fees for your dates.</p>}
- {headlineRows.length>0&&<p className="mt-2 text-sm text-slate-600">{only2026?"Indicative 2026 pricing. ":"Indicative price bands. "}Confirm the band for your dates with the course.</p>}
- {tariffRows.length>0&&<details className="mt-2 text-xs text-slate-500">
- <summary className="cursor-pointer">Tariff dates and sources, including historical guidance</summary>
- <ul className="mt-2 space-y-1">
- {tariffRows.map(({k,f},i)=>{
-   const status=portugalFeeStatus(f,p.priceDate);
-   const source=f.kind==="partner_reference"?"Partner guidance":"Published tariff";
-   return <li key={k+i}>{feeLabels[k]||label(k)}: {f.band}{f.holes?" · "+f.holes+" holes":""} · {status} · {source}{f.months?" · "+f.months:""}{f.from?" · From "+f.from:""}{f.to?" · Valid to "+f.to:""}</li>;
+   const dates=online?"":[...new Set(fees.map(f=>f.months).filter(Boolean))].join(" · ");
+   const partner=fees.every(f=>f.kind==="partner_reference");
+   return <li key={k} className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2.5 text-sm text-slate-800">
+     <span><span className="block font-semibold">{feeLabels[k]||label(k)}</span>
+       {(dates||partner)&&<span className="block pt-0.5 text-xs leading-snug text-slate-600">{dates}{dates&&partner?" · ":""}{partner?"Partner guidance":""}</span>}
+     </span>
+     <strong className="shrink-0 whitespace-nowrap text-base font-bold text-emerald-800">{bands}</strong>
+   </li>;
  })}
  </ul>
- <p className="mt-2">These are planning bands. Confirm the price for your travel dates before booking.</p>
- </details>}
- </>}</section>
+ {only2026&&<p className="mt-2 text-xs text-slate-600">Indicative 2026 pricing.</p>}
+ </> : <p className="mt-2 text-sm text-slate-600">Price band unavailable. Check with the club.</p>}
+ </section>
  <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">{Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>{items.filter(a=>known.includes(a)).length?items.filter(a=>known.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-center gap-2 text-sm text-slate-700"><Icon name={a}/>{label(a)}</div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}</div></section>
  </>;
 }
