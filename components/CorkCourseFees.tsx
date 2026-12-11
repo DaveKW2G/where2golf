@@ -14,7 +14,13 @@ export default function CorkCourseFees({ id, guideBand }: { id: number; guideBan
       <h2 id="cork-green-fees" className="text-xl font-bold text-emerald-950">Green fee bands</h2>
       <Link href={corkGuideHref} className="text-xs font-semibold text-emerald-800 underline">What do the price bands mean?</Link>
     </div>
-    {tariff?.observed ? <>
+    {tariff?.shortWinterRound ? <>
+      <div className="rounded-xl border border-emerald-900/10 bg-white">
+        <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Shortened winter round · {tariff.shortWinterRound.holes} holes</span><strong className="text-emerald-900">{corkBand(tariff.shortWinterRound.amount)}</strong></div>
+      </div>
+      <p className="mt-2 text-xs text-slate-500">Seen on the booking site in {tariff.shortWinterRound.monthLabel}. Full 18-hole rates aren’t verified.</p>
+      <a href={tariff.source} className="mt-3 inline-block text-xs font-semibold text-emerald-800 underline">Check your date on the club’s booking site</a>
+    </> : tariff?.observed ? <>
       <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-emerald-900/10 bg-white">
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Standard visitor · 18 holes</span><strong className="text-emerald-900">{corkBand(tariff.observed.standard)}</strong></div>
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Selected late tee times · 18 holes</span><strong className="text-emerald-900">{corkBand(tariff.observed.late)}</strong></div>

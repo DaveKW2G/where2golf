@@ -33,4 +33,12 @@ assert.equal(corkBandDisplay(143, "2027-04-15", false).band, "€€€");
 assert.equal(corkBandDisplay(143, "2027-04-17", true).band, "€€");
 assert.equal(corkBandDisplay(143, "2028-04-15", false).band, undefined);
 assert.equal(matchCorkRate(176,"2027-05-03",false).rates[0].amount,45);
+assert.equal(corkTariffs[149].shortWinterRound?.holes, 12);
+assert.equal(corkTariffs[185].shortWinterRound?.holes, 14);
+assert.equal(corkBand(corkTariffs[149].shortWinterRound!.amount), "€");
+assert.equal(corkBand(corkTariffs[185].shortWinterRound!.amount), "€");
+for (const id of [149,185]) for(const date of ["2026-12-16","2027-04-15"]) {
+  assert.deepEqual(matchCorkRate(id,date,false).rates,[]);
+  assert.equal(corkBandDisplay(id,date,false).band,undefined);
+}
 console.log("Cork price-band, visitor-date and membership checks passed.");

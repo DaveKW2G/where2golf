@@ -19,6 +19,7 @@ type CourseTariff = {
   source: string; booking?: string; par?: number;
   closed?: readonly [string, string]; rates: Rate[];
   observed?: { standard: number; late: number; checked: string };
+  shortWinterRound?: { holes: number; amount: number; monthLabel: string };
 };
 const fotaObserved = { standard: 180, late: 95, checked: "2026-12-11" };
 const weekday = [1, 2, 3, 4, 5];
@@ -87,6 +88,20 @@ export const corkTariffs: Record<number, CourseTariff> = {
       { label: "Visitor · 18 holes · 2027", amount: 125, from: "2027-01-01", to: "2027-12-31", tier: "published" },
       { label: "Golf Ireland member · 18 holes · 2027", amount: 70, from: "2027-01-01", to: "2027-12-31", member: true, tier: "published" },
     ],
+  },
+  149: {
+    source: "https://visitors.brsgolf.com/cobh",
+    booking: "https://visitors.brsgolf.com/cobh",
+    rates: [],
+    // The December tee sheet specified only 12 holes in play.
+    shortWinterRound: { holes: 12, amount: 30, monthLabel: "December 2026" },
+  },
+  185: {
+    source: "https://app.flightline.golf/16/clubbooking",
+    booking: "https://app.flightline.golf/16/clubbooking",
+    rates: [],
+    // The club's visitor booking notice specified a 14-hole winter setup.
+    shortWinterRound: { holes: 14, amount: 25, monthLabel: "December 2026" },
   },
   176: {
     source: "https://charlevillegolf.com/course-information/",
