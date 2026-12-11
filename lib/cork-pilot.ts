@@ -136,6 +136,58 @@ export const corkTariffs: Record<number, CourseTariff> = {
   208: { source: "https://clonakiltygolfclub.ie/green-fees/", rates: [
     { label: "Adult visitor", amount: 30, tier: "2026" },
   ] },
+  180: {
+    source: "https://www.eastcorkgc.ie/green-fee-rates",
+    booking: "https://visitors.brsgolf.com/eastcork",
+    rates: [],
+    publishedBands: { note: "The club’s published tariff does not specify a year. Confirm availability and prices when booking.", rows: [
+      { label: "18 holes · weekdays", amount: 35 },
+      { label: "18 holes · weekends", amount: 50 },
+      { label: "18 holes · after 6:30 pm", amount: 20 },
+    ] },
+  },
+  189: {
+    source: "https://visitors.brsgolf.com/kanturk",
+    booking: "https://visitors.brsgolf.com/kanturk",
+    rates: [],
+    publishedBands: { note: "Starting band seen for midweek and weekend tee times in December 2026. Other dates aren’t verified.", sourceLabel: "Check your date on the club’s booking site", rows: [
+      { label: "December visitor band", amount: 40 },
+    ] },
+  },
+  110: {
+    source: "https://visitors.brsgolf.com/leevalleygolf#/course/1",
+    booking: "https://visitors.brsgolf.com/leevalleygolf#/course/1",
+    par: 72,
+    rates: [],
+    publishedBands: { note: "Starting band seen on midweek and weekend tee times in December 2026. Other dates aren’t verified.", sourceLabel: "Check your date on the club’s booking site", rows: [
+      { label: "December visitor band", amount: 50 },
+    ] },
+  },
+  183: {
+    source: "https://www.mallowgolfclub.net/green-fees",
+    booking: "https://www.mallowgolfclub.net/visitor-bookings",
+    par: 72,
+    rates: [],
+    publishedBands: { note: "Indicative 2026 pricing. The club hasn’t published its 2027 tariff yet.", rows: [
+      { label: "18 holes · published starting band", amount: 25 },
+    ] },
+  },
+  286: {
+    source: "https://visitors.brsgolf.com/raffeencreek#/course/1",
+    booking: "https://visitors.brsgolf.com/raffeencreek#/course/1",
+    rates: [],
+    publishedBands: { note: "Starting band seen for 9-hole bookings in December 2026. Other dates aren’t verified.", sourceLabel: "Check your date on the club’s booking site", rows: [
+      { label: "December visitor band · 9 holes", amount: 20 },
+    ] },
+  },
+  187: {
+    source: "https://visitors.brsgolf.com/skibbereen#/course/1",
+    booking: "https://visitors.brsgolf.com/skibbereen#/course/1",
+    rates: [],
+    publishedBands: { note: "Starting band seen for 18-hole weekday and weekend tee times in December 2026. Other dates aren’t verified.", sourceLabel: "Check your date on the club’s booking site", rows: [
+      { label: "December visitor band · 18 holes", amount: 30 },
+    ] },
+  },
   181: {
     source: "https://www.muskerrygolfclub.com/green-fees.html",
     booking: "https://www.muskerrygolfclub.com/book-now.html",

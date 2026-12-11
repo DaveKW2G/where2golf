@@ -47,4 +47,10 @@ for(const id of [181,184,186,209,211]) {
   assert.ok(corkTariffs[id].publishedBands?.rows.length);
   assert.deepEqual(matchCorkRate(id,"2027-04-15",false).rates,[]);
 }
+for (const id of [180,189,110,183,286,187]) {
+  const tariff = corkTariffs[id];
+  assert.ok(tariff.publishedBands?.rows.length);
+  assert.ok(tariff.booking?.startsWith("https://"));
+  assert.equal(corkBandDisplay(id, "2027-04-15", false).band, undefined);
+}
 console.log("Cork price-band, visitor-date and membership checks passed.");
