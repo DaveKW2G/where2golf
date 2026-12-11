@@ -10,6 +10,8 @@ import Breadcrumbs, {
 } from "@/components/Breadcrumbs";
 import CourseCTAButtons from "@/components/CourseCTAButtons";
 import CourseAddToTripButton from "@/components/CourseAddToTripButton";
+import PortugalCourseProfile from "@/components/PortugalCourseProfile";
+import type { Profile } from "@/components/PortugalCourseProfile";
 
 type CoursePageProps = {
   params: Promise<{
@@ -707,6 +709,11 @@ export default async function CoursePage({
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  let portugalProfile: Profile | null = null;
+  if (isPortugal) {
+    const { data: enriched } = await supabase.rpc("get_portugal_course_profile_v11", { p_course_id: course.id });
+    portugalProfile = enriched as Profile | null;
+  }
   const usesVisitorLanguage = isIreland || isPortugal;
   const regionName = regionNames[course.region] || course.region;
   const courseBreadcrumbs = isIreland
@@ -923,6 +930,15 @@ export default async function CoursePage({
         )}
 
         <article className="overflow-hidden rounded-[30px] bg-white shadow-sm ring-1 ring-slate-200/60">
+          {isPortugal ? (
+            <>
+              <div className="px-5 pt-5 lg:px-8">
+                <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
+              </div>
+              <PortugalCourseProfile profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={accessLabel} season={course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
+            </>
+          ) : (
+            <>
           <div className="relative h-60 w-full overflow-hidden bg-slate-200 sm:h-72 lg:h-[420px]">
             {course.course_image ? (
               <img
@@ -973,7 +989,13 @@ export default async function CoursePage({
             </div>
           </div>
 
+
+            </>
+          )}
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
+            {!isPortugal && (
+              <>
+
             <div className="border-b border-slate-200 px-5 pb-5 pt-5 lg:col-span-2 lg:px-8 lg:py-6">
               <div className="lg:hidden">
                 <h1 className="text-[22px] font-bold text-slate-900">
@@ -1085,6 +1107,9 @@ export default async function CoursePage({
               </div>
             </div>
 
+
+              </>
+            )}
             <div className="grid min-w-0 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <aside className="order-1 border-b border-slate-200 px-5 py-5 lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:px-6 lg:py-6">
                 <div className="lg:sticky lg:top-6">
@@ -1214,7 +1239,7 @@ export default async function CoursePage({
                     </h2>
 
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
-                      {course.notes}
+                      {isPortugal && portugalProfile ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
                   </section>
                 )}
