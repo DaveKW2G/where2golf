@@ -1,6 +1,7 @@
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import type { Course } from '@/lib/course-explorer'
+import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 export const getAlgarveCourses = cache(async () => {
   const supabase = await createClient()
@@ -17,7 +18,9 @@ export const getAlgarveCourses = cache(async () => {
 
     if (error || !data) return { courses: [] as Course[], error: true }
 
-    courses.push(...data)
+    courses.push(...data.map(course => isPortugalCourseClosed(course.season)
+      ? { ...course, independent_guest_days: PORTUGAL_CLOSED_LABEL, price_range: null }
+      : course))
 
     if (data.length < 300) break
   }

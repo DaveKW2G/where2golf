@@ -12,6 +12,7 @@ import CourseCTAButtons from "@/components/CourseCTAButtons";
 import CourseAddToTripButton from "@/components/CourseAddToTripButton";
 import PortugalCourseProfile from "@/components/PortugalCourseProfile";
 import type { Profile } from "@/components/PortugalCourseProfile";
+import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from "@/lib/portugal-visitor-info";
 
 type CoursePageProps = {
   params: Promise<{
@@ -232,6 +233,7 @@ export async function generateMetadata({
   const country = data.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   const usesVisitorLanguage = isIreland || isPortugal;
   const regionName = regionNames[data.region] || data.region;
   const canonicalUrl = `${siteUrl}/courses/${data.id}`;
@@ -776,7 +778,7 @@ export default async function CoursePage({
     let nearbyCourseQuery = supabase
       .from("courses")
       .select(
-        "id, course_name, country, town, region, holes, independent_guest_days, price_range, course_type, course_image, handicap_required, max_handicap, latitude, longitude",
+        "id, course_name, country, town, region, holes, independent_guest_days, season, price_range, course_type, course_image, handicap_required, max_handicap, latitude, longitude",
       )
       .neq("id", course.id)
       .not("latitude", "is", null)
@@ -794,6 +796,7 @@ export default async function CoursePage({
     const { data: nearbyCourseData } = await nearbyCourseQuery;
 
     nearbyCourses = (nearbyCourseData || [])
+      .filter(nearbyCourse => !isPortugal || !isPortugalCourseClosed(nearbyCourse.season))
       .map((nearbyCourse) => {
         const latitude = Number(nearbyCourse.latitude);
         const longitude = Number(nearbyCourse.longitude);
@@ -935,7 +938,7 @@ export default async function CoursePage({
               <div className="px-5 pt-5 lg:px-8">
                 <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
               </div>
-              <PortugalCourseProfile profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={accessLabel} season={course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
+              <PortugalCourseProfile closed={portugalClosed} priceDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={portugalClosed ? PORTUGAL_CLOSED_LABEL : accessLabel} season={portugalClosed ? "" : course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
             </>
           ) : (
             <>
@@ -1113,7 +1116,7 @@ export default async function CoursePage({
             <div className="grid min-w-0 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <aside className="order-1 border-b border-slate-200 px-5 py-5 lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:px-6 lg:py-6">
                 <div className="lg:sticky lg:top-6">
-                  {isIreland || isPortugal ? (
+                  {isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
                       country={isPortugal ? "Portugal" : "Ireland"}
                       course={{
@@ -1408,7 +1411,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal ? portugalProfile?.bookingUrl : null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : null}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
         directionsUrl={directionsUrl}

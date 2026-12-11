@@ -1,5 +1,7 @@
 'use client'
 
+import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
+
 import Link from 'next/link'
 import { useEffect, useMemo, useState } from 'react'
 import { rememberCourseReturnTo } from '@/lib/course-navigation'
@@ -169,6 +171,7 @@ export default function CourseCard({
   region,
   holes,
   independent_guest_days,
+  season,
   price_range,
   course_type,
   course_image,
@@ -198,6 +201,7 @@ export default function CourseCard({
   const countryValue = getCountryFromParams(country, searchParams)
   const isIreland = countryValue === 'ireland'
   const isPortugal = countryValue === 'portugal'
+  const portugalClosed = isPortugal && isPortugalCourseClosed(season)
   const isSwitzerland = countryValue === 'switzerland'
   const isPlannerCountry = isIreland || isSwitzerland || isPortugal
   const plannerStorageKeys = getPlannerStorageKeys(countryValue)
@@ -206,7 +210,7 @@ export default function CourseCard({
   const activeTripIdForLink = urlTripId || storedTripIdState
   const plannerHref = getPlannerHref(countryValue, activeTripIdForLink)
 
-  const accessLabel = getAccessLabel(independent_guest_days, isIreland || isPortugal)
+  const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
   const plannerCourse: PlannerCourse = useMemo(
     () => ({
@@ -366,7 +370,7 @@ export default function CourseCard({
           </p>
         )}
 
-        {getSingleParam(searchParams?.today) === 'true' &&
+        {!portugalClosed && getSingleParam(searchParams?.today) === 'true' &&
           isLikelyOpenToday(independent_guest_days) && (
             <div className="mt-2">
               <span className="rounded-full bg-green-600 px-3 py-1 text-[12px] font-semibold text-white">
@@ -384,7 +388,7 @@ export default function CourseCard({
                 </span>
               )}
 
-              {price_range && (
+              {!portugalClosed && price_range && (
                 <span className="rounded-full bg-yellow-100 px-3 py-1 text-[12px] font-bold text-yellow-800">
                   {price_range}
                 </span>
@@ -434,7 +438,7 @@ export default function CourseCard({
         {cardContent}
       </Link>
 
-      {isPlannerMode ? (
+      {portugalClosed ? null : isPlannerMode ? (
         <div className="border-t border-slate-100 p-4">
           <button
             type="button"
