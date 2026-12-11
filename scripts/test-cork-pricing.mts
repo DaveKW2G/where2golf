@@ -25,6 +25,8 @@ assert.deepEqual(matchCorkRate(182,"2027-04-15",false).rates.map(r=>r.amount),[2
 assert.equal(corkSummaryBand(104, "€€€€"), "€€€");
 assert.equal(corkBand(corkTariffs[104].observed!.late), "€€");
 assert.equal(corkSummaryBand(111, "€€"), "€€");
-assert.equal(corkBandDisplay(104, "2027-04-15", false).band, undefined);
-assert.deepEqual(matchCorkRate(104,"2027-04-15",false).rates,[]);
+assert.equal(corkBandDisplay(104, "2027-04-15", false).band, "€€€");
+assert.match(corkBandDisplay(104, "2027-04-15", false).note, /Indicative/);
+assert.deepEqual(matchCorkRate(104, "2027-04-15", false).rates.map(r => r.amount), [180]);
+assert.equal(corkBandDisplay(104, "2027-05-01", false).band, undefined);
 console.log("Cork price-band, visitor-date and membership checks passed.");

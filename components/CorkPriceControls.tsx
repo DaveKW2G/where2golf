@@ -17,6 +17,6 @@ export default function CorkPriceControls({ day, member, onDay, onMember }: {
         <option value="visitor">Show visitor rates</option><option value="member">Show member rates where available</option>
       </select>
     </label>
-    <p className="text-xs leading-5 text-emerald-950 sm:col-span-2">Date and membership pricing is available for verified Cork tariffs. Check the club for bank-holiday prices and availability. <Link className="font-semibold underline" href={corkGuideHref}>What do the price bands mean?</Link></p>
+    <p className="text-xs leading-5 text-emerald-950 sm:col-span-2">Date and membership pricing is available for selected Cork courses. Estimates are marked as indicative. Check the club for bank-holiday prices and availability. <Link className="font-semibold underline" href={corkGuideHref}>What do the price bands mean?</Link></p>
   </div>;
 }

@@ -19,7 +19,7 @@ export default function CorkCourseFees({ id, guideBand }: { id: number; guideBan
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Standard visitor · 18 holes</span><strong className="text-emerald-900">{corkBand(tariff.observed.standard)}</strong></div>
         <div className="grid grid-cols-[1fr_auto] items-center gap-2 px-3 py-2 text-sm"><span>Selected late tee times · 18 holes</span><strong className="text-emerald-900">{corkBand(tariff.observed.late)}</strong></div>
       </div>
-      <p className="mt-2 text-xs text-slate-500">Indicative Deerpark bands. Late prices vary by date and availability.</p>
+      <p className="mt-2 text-xs text-slate-500">Indicative Deerpark bands. April uses the standard band as an estimate; Fota hasn’t confirmed its April rate. Late prices vary by date and availability.</p>
       <a href={tariff.source} className="mt-3 inline-block text-xs font-semibold text-emerald-800 underline">Check your date on Fota’s booking site</a>
     </> : tariff?.rates.length ? <>
       <div className="divide-y divide-slate-100 overflow-hidden rounded-xl border border-emerald-900/10 bg-white">

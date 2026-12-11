@@ -13,13 +13,14 @@ type Rate = {
   months?: number[];
   member?: boolean;
   publicHoliday?: boolean;
-  tier?: "2026" | "undated" | "published";
+  tier?: "2026" | "undated" | "published" | "estimate";
 };
 type CourseTariff = {
   source: string; booking?: string; par?: number;
   closed?: readonly [string, string]; rates: Rate[];
   observed?: { standard: number; late: number; checked: string };
 };
+const fotaObserved = { standard: 180, late: 95, checked: "2026-12-11" };
 const weekday = [1, 2, 3, 4, 5];
 const weekend = [6, 0];
 // Republic of Ireland public holidays for the editions covered by the pilot.
@@ -41,10 +42,11 @@ export const corkTariffs: Record<number, CourseTariff> = {
   104: {
     source: "https://www.chronogolf.com/club/17624/widget?medium=widget&source=club",
     booking: "https://www.fotaisland.ie/online-golf-booking/",
-    rates: [],
-    // 18-hole Deerpark Public tee sheet: Dec 2026 and Jan 2027 dates.
-    // These are indicative bands, not date rules or planner estimates.
-    observed: { standard: 180, late: 95, checked: "2026-12-11" },
+    // April estimate uses the observed 18-hole standard rate, not the late offer.
+    rates: [
+      { label: "April standard estimate", amount: fotaObserved.standard, from: "2027-04-01", to: "2027-04-30", tier: "estimate" },
+    ],
+    observed: fotaObserved,
   },
   111: {
     source: "https://www.kinsalegolf.ie/visitors",
@@ -144,5 +146,5 @@ export function corkBandDisplay(id: number, date: string, member: boolean) {
   const { rates, closed } = matchCorkRate(id, date, member);
   const bands = [...new Set(rates.map(rate => corkBand(rate.amount)))].sort((a, b) => a.length - b.length);
   const band = bands.length > 1 ? `${bands[0]}–${bands.at(-1)}` : bands[0];
-  return { band, bands, closed, note: closed ? "Closed on selected date" : !band ? "Price band unavailable for this date" : rates.some(r => r.tier === "2026") ? "Indicative 2026 pricing." : rates.some(r => r.tier === "undated") ? "Club rate; tariff year not stated." : "" };
+  return { band, bands, closed, note: closed ? "Closed on selected date" : !band ? "Price band unavailable for this date" : rates.some(r => r.tier === "estimate") ? "Indicative · April rate not confirmed." : rates.some(r => r.tier === "2026") ? "Indicative 2026 pricing." : rates.some(r => r.tier === "undated") ? "Club rate; tariff year not stated." : "" };
 }
