@@ -47,7 +47,7 @@ assert.equal(corkBandDisplay(148,"2027-04-17",false).note,"");
 assert.equal(corkBandDisplay(148,"2027-03-24",false).note,"2026 rates.");
 assert.equal(corkBandDisplay(148,"2027-07-14",false).band,"€€");
 assert.deepEqual(corkRateCard(148,"€").cells.map(c=>c.band),["€€","€€","€","€"]);
-assert.deepEqual(corkRateCard(183,"€").cells.map(c=>c.band),[undefined,"€","€","€"]);
+assert.deepEqual(corkRateCard(183,"€").cells.map(c=>c.band),["€","€","€","€"]);
 assert.equal(corkBandDisplay(148,"2027-10-17",false).band,undefined);
 assert.equal(corkBandDisplay(148,"2028-04-17",false).band,undefined);
 assert.equal(corkTariffs[183].publishedBands?.year,2026);
@@ -73,10 +73,11 @@ for (const id of [180,189,110,183,286,187]) {
 const muskerry = corkRateCard(181, "€€");
 assert.deepEqual(muskerry.cells.map(c=>c.band),["€€","€€","€","€€"]);
 const cobh = corkRateCard(149, "€");
-assert.deepEqual(cobh.cells.map(c=>c.band),[undefined,"€","€","€"]);
-assert.deepEqual(cobh.cells.map(c=>c.isGuide),[false,true,false,false]);
+assert.deepEqual(cobh.cells.map(c=>c.band),["€","€","€","€"]);
+assert.deepEqual(cobh.cells.map(c=>c.isGuide),[false,false,false,false]);
+assert.equal(cobh.archivedSummer,true);
 const lee = corkRateCard(110, "€€");
-assert.deepEqual(lee.cells.map(c=>c.band),[undefined,"€€","€","€"]);
+assert.deepEqual(lee.cells.map(c=>c.band),["€€","€€","€","€"]);
 assert.equal(corkRateCard(143, "€€€", "Save up to 40%").discount,"€55 off the visitor rate.");
 assert.equal(corkRateCard(184, "€", "Save up to 60%").discount,"Save up to 60% (existing guide; check with the club).");
 assert.equal(corkSelectedBand(110,"2027-04-14",false,"€€").band,undefined);
@@ -100,4 +101,12 @@ assert.equal(corkBandDisplay(109,"2027-06-12",false).band,"€€€");
 assert.equal(corkBandDisplay(109,"2027-07-14",false).band,undefined);
 assert.deepEqual(corkRateCard(211,"€").cells.map(c=>c.band),["€","€","€","€"]);
 assert.deepEqual(corkRateCard(184,"€").cells.map(c=>c.band),["€","€","€","€"]);
+for (const id of [110,149,183,185,186,187,189]) {
+  const historical = corkRateCard(id,"€").archivedSummer;
+  assert.equal(historical,true);
+  assert.equal(corkBandDisplay(id,"2027-07-14",false).band,undefined);
+}
+assert.deepEqual(corkRateCard(186,"€").cells.map(c=>c.band),["€€","€€","€€","€€"]);
+assert.deepEqual(corkRateCard(286,"€").cells.map(c=>c.band),["€","€","€","€"]);
+assert.equal(corkRateCard(104,"€€€").cells[0].band,undefined);
 console.log("Cork price-band, visitor-date and membership checks passed.");

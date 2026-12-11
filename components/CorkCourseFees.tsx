@@ -26,7 +26,7 @@ export default function CorkCourseFees({ id, guideBand, discount }: { id: number
       <span><strong>Twilight</strong> <span className="text-xs text-slate-600">{twilight.href ? <a href={twilight.href} className="underline">{twilight.detail}</a> : twilight.detail}</span></span>
       {twilight.band && <strong className="text-emerald-900">{twilight.band}</strong>}
     </div>
-    {card.has2026 && <p className="mt-2 text-xs text-slate-500">{cork2026Label}</p>}
+    {card.archivedSummer ? <p className="mt-2 text-xs text-slate-500">2026 rates (summer guide).</p> : card.has2026 && <p className="mt-2 text-xs text-slate-500">{cork2026Label}</p>}
     {card.observedWinter && <p className="mt-2 text-xs text-slate-500">Winter booking rates checked in December 2026.</p>}
     {card.hasGuide && <p className="mt-2 text-xs text-slate-500">† Existing weekend guide band. Not a confirmed seasonal rate.</p>}
     {card.context && <p className="mt-2 text-xs text-slate-600">{card.context}</p>}

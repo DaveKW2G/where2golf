@@ -339,6 +339,7 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
   let amounts: FourCells = [undefined, undefined, undefined, undefined];
   let context = "";
   let observedWinter = false;
+  let archivedSummer = false;
   switch (id) {
     case 103:
       amounts = [r(0), r(0), "Closed", "Closed"];
@@ -386,23 +387,42 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
     case 149: case 185:
       amounts = [undefined, undefined, short?.amount, undefined];
       observedWinter = true;
-      // Cobh: €25 weekday and €30 weekend on the same 12-hole layout.
-      if (id === 149) amounts = [undefined, undefined, 25, short?.amount];
-      context = `The observed winter rate was for ${short?.holes} holes. Full-round rates haven’t been verified.`;
+      // Winter uses the shorter layout; summer uses the separate 18-hole record from the 2026 GPG audit.
+      amounts = id === 149 ? [40, 50, 25, short?.amount] : [35, 45, short?.amount, undefined];
+      archivedSummer = true;
+      context = `Summer guide is for 18 holes. The observed December bookings were for ${short?.holes} holes.`;
       break;
-    case 110: case 186: case 187: case 189: case 286:
-      amounts = [undefined, undefined, p(0), p(0)];
+    case 110: case 186: case 187: case 189: {
+      // The October 2026 GPG audit links to earlier visitor-rate evidence.
+      // Keep that evidence separate from 2027 quotes and from dated planner calculations.
+      const savedSummer = ({
+        110: [55, 75],  // Weekday / weekend, both independently cross-checked.
+        186: [60, 60],  // General seasonal rate; the non-Golf Ireland €100 price is in the same band.
+        187: [45, 45],  // Published high-summer midweek and weekend rate.
+        189: [40, 40],  // October audit plus the directory weekday/weekend rates.
+      } as Record<number, [number, number]>)[id];
+      amounts = [...savedSummer, p(0), p(0)];
       observedWinter = true;
-      context = id === 286 ? "December visitor bookings for 9 holes." : "Winter starting band seen on midweek and weekend bookings.";
+      archivedSummer = true;
+      context = "Summer uses the existing 2026 audit. Winter rates were seen on direct bookings.";
+      break;
+    }
+    case 286:
+      // The club's undated general price is €30 both weekdays and weekends.
+      // The booking engine independently shows the nine-hole winter band.
+      amounts = [30, 30, p(0), p(0)];
+      observedWinter = true;
+      context = "Summer uses the club’s undated weekday/weekend tariff. December bookings were for nine holes.";
       break;
     case 209:
       amounts = same(p(0));
       context = "Rate is for 18 holes, playing the 9-hole course twice. No separate 9-hole rate.";
       break;
     case 183:
-      amounts = [undefined, undefined, 27.5, 40];
+      amounts = [25, 35, 27.5, 40];
       observedWinter = true;
-      context = "Winter starting bands shown with the 18-hole filter. Check the course setup when booking.";
+      archivedSummer = true;
+      context = "Summer uses the existing 2026 audit. Winter bookings were shown with the 18-hole filter; check the course setup.";
       break;
     case 184:
       amounts = same(p(0), p(1));
@@ -420,12 +440,12 @@ export function corkRateCard(id: number, guide?: string | null, savedDiscount?: 
     const isGuide = value === undefined && index % 2 === 1 && !!fallback;
     return { label, band: typeof value === "number" ? corkBand(value) : value || (isGuide ? fallback : undefined), isGuide };
   });
-  const publishedDiscount = ({108: "€80 off (2026 rates).", 111: "€20 off the visitor rate.", 143: "€55 off the visitor rate.", 186: "December off-season offer: up to 50% off."} as Record<number, string>)[id];
+  const publishedDiscount = ({108: "€80 off (2026 rates).", 111: "€20 off the visitor rate.", 143: "€55 off the visitor rate.", 186: "2026 summer guide: up to 55% off non-Golf Ireland rates. December offer: up to 50% off."} as Record<number, string>)[id];
   const stored = savedDiscount?.trim();
   // Only surface existing discount text when it explicitly gives a saving, not vague notes.
   const legacyDiscount = stored && /^Save up to \d{1,2}%$/i.test(stored) ? `${stored} (existing guide; check with the club).` : undefined;
   return {
-    cells, context, observedWinter,
+    cells, context, observedWinter, archivedSummer,
     has2026: (tariff?.publishedBands?.year === 2026 && id !== 148) || (!!tariff?.rates.length && tariff.rates.every(rate => rate.tier === "2026")),
     hasGuide: cells.some(cell => cell.isGuide),
     discount: publishedDiscount ?? legacyDiscount,
