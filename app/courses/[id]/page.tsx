@@ -11,7 +11,7 @@ import Breadcrumbs, {
 import CourseCTAButtons from "@/components/CourseCTAButtons";
 import CourseAddToTripButton from "@/components/CourseAddToTripButton";
 import PortugalCourseProfile from "@/components/PortugalCourseProfile";
-import { portugalProfiles } from "@/lib/portugalCourseProfiles";
+import type { Profile } from "@/components/PortugalCourseProfile";
 
 type CoursePageProps = {
   params: Promise<{
@@ -709,6 +709,11 @@ export default async function CoursePage({
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  let portugalProfile: Profile | null = null;
+  if (isPortugal) {
+    const { data: enriched } = await supabase.rpc("get_portugal_course_profile_v11", { p_course_id: course.id });
+    portugalProfile = enriched as Profile | null;
+  }
   const usesVisitorLanguage = isIreland || isPortugal;
   const regionName = regionNames[course.region] || course.region;
   const courseBreadcrumbs = isIreland
@@ -930,7 +935,7 @@ export default async function CoursePage({
               <div className="px-5 pt-5 lg:px-8">
                 <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
               </div>
-              <PortugalCourseProfile key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={accessLabel} season={course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
+              <PortugalCourseProfile profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={accessLabel} season={course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
             </>
           ) : (
             <>
@@ -1234,7 +1239,7 @@ export default async function CoursePage({
                     </h2>
 
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
-                      {isPortugal && String(course.id) in portugalProfiles ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
+                      {isPortugal && portugalProfile ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
                   </section>
                 )}
