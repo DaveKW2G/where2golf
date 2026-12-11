@@ -1,3 +1,6 @@
+import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
+import { travelMonth } from '@/lib/portugal-travel-month'
+import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
 import { createClient } from '../../lib/supabase/server'
 import CourseMapLoader from '../../components/CourseMapLoader'
 
@@ -66,6 +69,7 @@ export default async function MapPage({
   const supabase = await createClient()
 
   const selectedCountry = normaliseCountry(params.country || params.source)
+  const month = selectedCountry === 'portugal' ? travelMonth(params.travelMonth) : ''
 
   let userLat = params.lat ? Number(params.lat) : null
   let userLng = params.lng ? Number(params.lng) : null
@@ -146,7 +150,7 @@ export default async function MapPage({
     query = query.eq('handicap_required', false)
   }
 
-  if (params.price) query = query.eq('price_range', params.price)
+  if (params.price && !month) query = query.eq('price_range', params.price)
 
   const { data: courses } = await query
 
@@ -194,6 +198,12 @@ export default async function MapPage({
         (c: any) => c.distance != null && c.distance <= radius
       )
     }
+  }
+
+  if (month && params.price) {
+    filteredCourses = (await getPortugalSearchPrices(filteredCourses, [month])).filter(course =>
+      !isPortugalCourseClosed(course.season) && course.portugalPrices?.[month]?.bands.includes(params.price)
+    )
   }
 
   return (

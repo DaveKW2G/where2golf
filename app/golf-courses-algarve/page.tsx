@@ -4,6 +4,7 @@ import GolfTripPlannerAside from '@/components/GolfTripPlannerAside'
 import { getAlgarveCourses } from '@/lib/portugal-courses'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 
 const siteUrl = 'https://guestplaygolf.com'
 const algarveCenter: [number, number] = [37.1, -8.15]
@@ -11,7 +12,7 @@ const algarveCenter: [number, number] = [37.1, -8.15]
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: 'Golf Courses in the Algarve | Green Fees, Maps & Visitor Golf',
-  description: 'Explore Algarve golf courses, visitor access and price guidance from the latest published tariffs, including clearly labelled 2025 fallbacks where required.',
+  description: 'Explore Algarve golf courses, visitor access and price guidance from the latest published tariffs, with seasonal price bands for your travel month.',
   alternates: { canonical: '/golf-courses-algarve' },
   openGraph: {
     title: 'Golf Courses in the Algarve | Green Fees, Maps & Visitor Golf',
@@ -22,9 +23,10 @@ export const metadata: Metadata = {
   },
 }
 
-export default async function AlgarveGolfPage() {
+export default async function AlgarveGolfPage({ searchParams }: { searchParams: Promise<{ travelMonth?: string }> }) {
   const { courses, error } = await getAlgarveCourses()
   const courseCount = courses.length
+  const month = travelMonth((await searchParams).travelMonth)
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
@@ -69,7 +71,7 @@ export default async function AlgarveGolfPage() {
               It also works well when golf is only part of the holiday. Golfers can build a shared course shortlist while partners, friends and families enjoy a relaxed Algarve getaway. Use the course list below to compare verified details; full notes and official links are available on each course page.
             </p>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              The price symbols are planning bands based on the latest published adult visitor information available. We use 2026 prices where available; any preserved 2025 tariff, partner rate, event price or stay-and-play package is identified clearly in the course notes. These are not live quotes, so confirm the selected tee-time price before booking.
+              The price symbols are planning bands based on the latest published adult visitor information available. Pick your travel month to compare seasonal bands. Older prices are labelled when used as a guide. These are not live quotes, so confirm the selected tee-time price before booking.
             </p>
 
             <div className="mt-6 grid gap-3 sm:grid-cols-3">
@@ -104,7 +106,8 @@ export default async function AlgarveGolfPage() {
             countryName="Portugal"
             countryQuery="portugal"
             regionLabel="Area"
-            pricingNotice="Bands use the latest published adult visitor information available. Where a normal 2026 tariff was not published, the course notes identify the preserved 2025 tariff or other published fallback used. Confirm the live total before booking."
+            travelOptions={travelMonths()}
+            initialTravelMonth={month}
           />
         </section>
       </section>

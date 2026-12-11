@@ -1,7 +1,8 @@
 import { cache } from 'react'
 import { createClient } from '@/lib/supabase/server'
 import type { Course } from '@/lib/course-explorer'
-import { getPortugalSearchSummaries } from '@/lib/portugal-search-data'
+import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
+import { travelMonths } from '@/lib/portugal-travel-month'
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 export const getAlgarveCourses = cache(async () => {
@@ -26,6 +27,5 @@ export const getAlgarveCourses = cache(async () => {
     if (data.length < 300) break
   }
 
-  const summaries = await getPortugalSearchSummaries(courses)
-  return { courses: courses.map(c => ({ ...c, portugalSummary: summaries[c.id] })), error: false }
+  return { courses: await getPortugalSearchPrices(courses, travelMonths()), error: false }
 })

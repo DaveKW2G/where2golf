@@ -1,6 +1,8 @@
 'use client'
 
 import Link from 'next/link'
+import PortugalTravelMonth from '@/components/PortugalTravelMonth'
+import { travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 
@@ -35,6 +37,7 @@ function FiltersPageContent() {
 
   const [where, setWhere] = useState('')
   const [tripId, setTripId] = useState('')
+  const [month, setMonth] = useState(travelMonth(searchParams.get('travelMonth')))
   const [radius, setRadius] = useState('')
   const [courseType, setCourseType] = useState('')
   const [guestPlay, setGuestPlay] = useState('')
@@ -51,6 +54,12 @@ function FiltersPageContent() {
 
     if (urlWhere) setWhere(urlWhere)
     if (urlTripId) setTripId(urlTripId)
+    setRadius(params.get('radius') || '')
+    setCourseType(params.get('courseType') || '')
+    setGuestPlay(params.get('guestPlay') || '')
+    setHoles(params.get('holes') || '')
+    setHandicap(params.get('handicap') || '')
+    setPrice(params.get('price') || '')
   }, [])
 
   const backHref = useMemo(() => {
@@ -60,10 +69,10 @@ function FiltersPageContent() {
 
     if (isIreland) return '/ireland'
     if (isSwitzerland) return '/switzerland'
-    if (isPortugal) return '/golf-courses-algarve'
+    if (isPortugal) return `/golf-courses-algarve${month ? `?travelMonth=${month}` : ''}`
 
     return '/'
-  }, [countryParam, isIreland, isPlannerMode, isPortugal, isSwitzerland, tripId])
+  }, [countryParam, isIreland, isPlannerMode, isPortugal, isSwitzerland, tripId, month])
 
   function toggle(value: string, current: string, setter: (v: string) => void) {
     setter(current === value ? '' : value)
@@ -88,6 +97,7 @@ function FiltersPageContent() {
     if (holes) params.set('holes', holes)
     if (!isIreland && handicap) params.set('handicap', handicap)
     if (price) params.set('price', price)
+    if (isPortugal && month) params.set('travelMonth', month)
 
     router.push(`/results?${params.toString()}`)
   }
@@ -100,6 +110,7 @@ function FiltersPageContent() {
     setHoles('')
     setHandicap('')
     setPrice('')
+    setMonth('')
   }
 
   function Chip({
@@ -295,6 +306,11 @@ function FiltersPageContent() {
             </div>
           </section>
         )}
+
+        {isPortugal && <section className="rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100">
+          <PortugalTravelMonth months={travelMonths()} value={month} onChange={setMonth} />
+          <p className="mt-2 text-xs text-emerald-950">Show green-fee bands for your travel month.</p>
+        </section>}
 
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-6">
           <h2 className="mb-3 text-sm font-semibold text-slate-700">

@@ -1,9 +1,11 @@
-import { getPortugalSearchSummaries } from '@/lib/portugal-search-data'
+import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
 import type { Metadata } from "next"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/server"
 import CourseCard from "@/components/CourseCard"
+import PortugalTravelResults from "@/components/PortugalTravelResults"
+import { travelMonth, travelMonths } from "@/lib/portugal-travel-month"
 
 export const metadata: Metadata = {
   title: "Golf Course Results | GuestPlayGolf",
@@ -30,6 +32,7 @@ type ResultsPageProps = {
     today?: string
     radius?: string
     price?: string
+    travelMonth?: string
     source?: string
     courseType?: string
     planner?: string
@@ -114,14 +117,13 @@ function getPlannerBaseHref(country?: string | null) {
   return "/ireland/planner"
 }
 
-function getPlannerHref(country?: string | null, tripId?: string) {
+function getPlannerHref(country?: string | null, tripId?: string, month = "") {
   const baseHref = getPlannerBaseHref(country)
 
-  if (tripId && tripId !== "undefined" && tripId !== "null") {
-    return `${baseHref}?tripId=${encodeURIComponent(tripId)}`
-  }
-
-  return baseHref
+  const query = new URLSearchParams()
+  if (tripId && tripId !== "undefined" && tripId !== "null") query.set("tripId", tripId)
+  if (country === "portugal" && month) query.set("travelMonth", month)
+  return `${baseHref}${query.size ? `?${query}` : ""}`
 }
 
 function buildFiltersHref(params: Awaited<ResultsPageProps["searchParams"]>) {
@@ -138,6 +140,7 @@ function buildFiltersHref(params: Awaited<ResultsPageProps["searchParams"]>) {
   if (params.holes) filterParams.set("holes", params.holes)
   if (params.handicap) filterParams.set("handicap", params.handicap)
   if (params.price) filterParams.set("price", params.price)
+  if (travelMonth(params.travelMonth)) filterParams.set("travelMonth", params.travelMonth!)
 
   const queryString = filterParams.toString()
 
@@ -152,7 +155,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
   const selectedCountryDisplay = displayCountry(selectedCountry)
   const isPlannerMode = params.source === "planner" || params.planner === "true"
 
-  const plannerHref = getPlannerHref(selectedCountry, params.tripId)
+  const month = selectedCountry === "portugal" ? travelMonth(params.travelMonth) : ""
+  const plannerHref = getPlannerHref(selectedCountry, params.tripId, month)
 
   let userLat = params.lat ? Number(params.lat) : null
   let userLng = params.lng ? Number(params.lng) : null
@@ -198,7 +202,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
         params.guestPlay ||
         params.holes ||
         params.handicap ||
-        params.price
+        params.price ||
+        month
     )
 
   const backHref = isPlannerMode
@@ -281,7 +286,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     query = query.eq("handicap_required", false)
   }
 
-  if (params.price) query = query.eq("price_range", params.price)
+  if (params.price && !month) query = query.eq("price_range", params.price)
 
   // Load every match before applying the distance and handicap filters below.
   // A stable order keeps courses from being skipped across database pages.
@@ -357,9 +362,17 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     })
   }
 
-  const portugalSummaries = await getPortugalSearchSummaries(
-    sortedCourses.filter(course => course.country?.trim().toLowerCase() === "portugal")
+  const portugalCourses = await getPortugalSearchPrices(
+    sortedCourses.filter(course => course.country?.trim().toLowerCase() === "portugal"),
+    month ? [month] : []
   )
+  const portugalById = new Map(portugalCourses.map(course => [course.id, course]))
+  if (month && params.price) {
+    sortedCourses = sortedCourses.filter(course => portugalById.get(course.id)?.portugalPrices?.[month]?.bands.includes(params.price!))
+  }
+  const resultsQuery = new URLSearchParams()
+  Object.entries(params).forEach(([key, value]) => { if (typeof value === "string" && value) resultsQuery.set(key, value) })
+  if (selectedCountryDisplay) resultsQuery.set("country", selectedCountryDisplay)
 
   const mapHref = (() => {
     const urlParams = new URLSearchParams()
@@ -421,6 +434,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
 
       <div className="mx-auto max-w-[1180px] px-5 py-7">
         {error && <p>Error loading courses</p>}
+        {selectedCountry === "portugal" && <PortugalTravelResults months={travelMonths()} value={month} query={resultsQuery.toString()} />}
+        {!error && sortedCourses.length === 0 && selectedCountry === "portugal" && <p className="mb-4 text-sm text-slate-600">No courses match these filters. Try another month or price band.</p>}
 
         {!isPlannerMode && selectedCountry === "ireland" && (
           <div className="mb-6 rounded-3xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 p-5 text-white shadow-sm">
@@ -455,7 +470,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
             <CourseCard
               key={course.id}
               {...course}
-              portugalSummary={portugalSummaries[course.id]}
+              portugalSummary={portugalById.get(course.id)?.portugalSummary}
+              portugalTravel={month ? {month, price: portugalById.get(course.id)?.portugalPrices?.[month]} : undefined}
               userLat={userLat}
               userLng={userLng}
               searchParams={{
