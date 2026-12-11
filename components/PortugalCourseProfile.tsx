@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { portugalFeeStatus, portugalHeadlineFees, type PortugalFee } from "@/lib/portugal-visitor-info";
+import { portugalFeeStatus, portugalHeadlineFees, portugal2026GuideFees, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
 type Props = { profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
@@ -43,9 +43,12 @@ export default function PortugalCourseProfile(p:Props){
  const cats=["high_season","mid_season","low_season","twilight"];
  if(profile?.fees.some(f=>f.category==="premium_season"))cats.unshift("premium_season");
  for(const k of ["weekday","weekend","off_season","standard_visitor"])if(profile?.fees.some(f=>f.category===k&&f.band)||(!profile&&k==="standard_visitor"))cats.push(k);
+ const show2026Guide=usesPortugal2026FeeGuide(profile?.fees??[]);
  const feeRows=cats.map(k=>{
    const all=profile?.fees.filter(f=>f.category===k&&f.band)||[];
-   const fees=portugalHeadlineFees(all,p.priceDate,active?.holes??p.holes);
+   const holes=active?.holes??p.holes;
+   const current=portugalHeadlineFees(all,p.priceDate,holes);
+   const fees=current.length||!show2026Guide?current:portugal2026GuideFees(all,holes);
    return {k,all,fees,bands:[...new Set(fees.map(f=>f.band))].join(" / ")||missing};
  });
  const known=profile?.amenities??[];
@@ -82,6 +85,7 @@ export default function PortugalCourseProfile(p:Props){
    </div>;
  })}
  </div>
+ {show2026Guide&&feeRows.some(row=>row.fees.length>0)&&<p className="mt-2 text-sm text-slate-600">Indicative 2026 pricing. Confirm the green fee for your dates with the course.</p>}
  <details className="mt-2 text-xs text-slate-500">
  <summary className="cursor-pointer">Tariff dates and sources, including historical guidance</summary>
  <ul className="mt-2 space-y-1">

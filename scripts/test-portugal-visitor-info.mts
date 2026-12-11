@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 // @ts-expect-error Node’s type-stripping runner requires the explicit extension.
-import { isPortugalCourseClosed, portugalFeeStatus, portugalHeadlineFees, type PortugalFee } from "../lib/portugal-visitor-info.ts";
+import { isPortugalCourseClosed, portugalFeeStatus, portugalHeadlineFees, isPortugal2026Fee, usesPortugal2026FeeGuide, portugal2026GuideFees, type PortugalFee } from "../lib/portugal-visitor-info.ts";
 
 const date = "2026-12-11";
 const reference: PortugalFee = { category: "standard_visitor", band: "€€€", holes: 18, from: "2026-11-01", to: "2027-12-31", kind: "partner_reference", months: null };
@@ -22,4 +22,20 @@ assert.deepEqual(portugalHeadlineFees([nine], date, 18), []);
 assert.equal(isPortugalCourseClosed("Temporarily closed"), true);
 assert.equal(isPortugalCourseClosed("Year-round"), false);
 assert.equal(isPortugalCourseClosed(null), false);
-console.log("13 Portugal visitor-info assertions passed");
+
+const bookingSample = {...undated, kind: "legacy_official_booking_sample"};
+const older = {...expired, from: "2025-01-01", to: "2025-11-30"};
+const spans2027 = {...current, to: "2027-01-31"};
+assert.equal(isPortugal2026Fee(bookingSample), true);
+assert.equal(isPortugal2026Fee(older), false);
+assert.equal(isPortugal2026Fee(undated), false);
+assert.equal(usesPortugal2026FeeGuide([expired, older]), true);
+assert.equal(usesPortugal2026FeeGuide([bookingSample]), true);
+assert.equal(usesPortugal2026FeeGuide([expired, future]), false);
+assert.equal(usesPortugal2026FeeGuide([expired, spans2027]), false);
+assert.equal(usesPortugal2026FeeGuide([bookingSample, undated]), false);
+assert.equal(usesPortugal2026FeeGuide([older]), false);
+assert.equal(usesPortugal2026FeeGuide([]), false);
+assert.deepEqual(portugal2026GuideFees([bookingSample, older], 18), [bookingSample]);
+assert.deepEqual(portugal2026GuideFees([bookingSample, older], 9), []);
+console.log("25 Portugal visitor-info assertions passed");
