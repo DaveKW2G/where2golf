@@ -1,17 +1,23 @@
 "use client";
 
 import { useState } from "react";
-import { portugalProfiles } from "@/lib/portugalCourseProfiles";
 
-type Props = { id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
+
+type Props = { profile?: Profile | null; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
 type Tee = { tee: string; gender: string; routing: string; holes: number; distance: number; par: number; slope: number | null; rating: number | null };
-type Fee = { category: string; band: string | null; label: string; holes: number | null; from: string | null; to: string | null; kind: string | null; months: string | null };
-type Profile = { bookingUrl: string | null; tees: readonly Tee[]; amenities: readonly string[]; fees: readonly Fee[] };
-const profiles = portugalProfiles as unknown as Record<number, Profile>;
+type Fee = { category: string; band: string | null; holes: number | null; from: string | null; to: string | null; kind: string | null; months: string | null };
+export type Profile = { artworkUrl: string | null; bookingUrl: string | null; tees: readonly Tee[]; amenities: readonly string[]; fees: readonly Fee[] };
+
 const colors: Record<string,string> = {white:"#fff",yellow:"#f7cf35",red:"#c83c3c",black:"#242424",blue:"#3978b8",gold:"#bd963c",green:"#498a53",purple:"#8753a1"};
 const label = (v: string) => v.replaceAll("_"," ").replace(/^./, c=>c.toUpperCase());
 const missing = "N/A";
-function Artwork() {
+const tiles: Record<number, [number,number,number,number]> = {489:[4,25,303,473],490:[313,25,300,473],491:[619,25,300,473],492:[925,25,299,473],486:[1229,25,303,473],487:[4,512,303,491],474:[313,512,300,491],475:[619,512,300,491],485:[925,512,299,491],467:[1229,512,303,491]};
+function Artwork({id,name,url}:{id:number;name:string;url?:string|null}) {
+  const tile=tiles[id];
+  if(tile && url) {
+    const [x,y,w,h]=tile;
+    return <div role="img" aria-label={name+" original illustrated course sticker"} className="mx-auto w-full max-w-[330px] self-start rounded-xl" style={{aspectRatio:w+"/"+h,backgroundImage:'url("'+url+'")',backgroundSize:(1536/w*100)+"% "+(1024/h*100)+"%",backgroundPosition:(x/(1536-w)*100)+"% "+(y/(1024-h)*100)+"%",backgroundRepeat:"no-repeat"}}/>;
+  }
   return <div className="relative mx-auto w-full max-w-[330px] overflow-hidden rounded-xl border-4 border-[#cbbd91] bg-[#eee5ce]">
     <svg viewBox="0 0 300 420" role="img" aria-label="Decorative Algarve golf illustration, not a depiction of the actual course" className="block w-full">
       <rect width="300" height="420" fill="#eee5ce"/><rect x="12" y="12" width="276" height="396" rx="8" fill="#e1cf9d" stroke="#69806a" strokeWidth="2"/>
@@ -29,7 +35,7 @@ function Artwork() {
   </div>;
 }
 export default function PortugalCourseProfile(p: Props) {
- const profile=profiles[p.id];
+ const profile=p.profile;
  const tees=profile?.tees||[];
  const routes=[...new Set(tees.map(t=>t.routing))];
  const [routing,setRouting]=useState(routes[0]??"");
@@ -41,7 +47,7 @@ export default function PortugalCourseProfile(p: Props) {
  if(profile?.fees.some(f=>f.category==="standard_visitor")||!profile) cats.push("standard_visitor");
  return <>
  <section className="grid gap-6 border-b border-slate-200 px-5 py-5 lg:grid-cols-[minmax(0,0.38fr)_minmax(0,0.62fr)] lg:px-8 lg:py-7">
- <Artwork/>
+ <Artwork id={p.id} name={p.name} url={profile?.artworkUrl}/>
  <div className="min-w-0">
  <p className="text-xs font-bold uppercase tracking-widest text-emerald-800">Portugal · Algarve</p>
  <h1 className="mt-2 text-3xl font-bold leading-tight text-slate-900 lg:text-4xl">{p.name}</h1>
