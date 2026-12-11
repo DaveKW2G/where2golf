@@ -29,4 +29,8 @@ assert.equal(corkBandDisplay(104, "2027-04-15", false).band, "€€€");
 assert.match(corkBandDisplay(104, "2027-04-15", false).note, /Indicative/);
 assert.deepEqual(matchCorkRate(104, "2027-04-15", false).rates.map(r => r.amount), [180]);
 assert.equal(corkBandDisplay(104, "2027-05-01", false).band, undefined);
+assert.equal(corkBandDisplay(143, "2027-04-15", false).band, "€€€");
+assert.equal(corkBandDisplay(143, "2027-04-17", true).band, "€€");
+assert.equal(corkBandDisplay(143, "2028-04-15", false).band, undefined);
+assert.equal(matchCorkRate(176,"2027-05-03",false).rates[0].amount,45);
 console.log("Cork price-band, visitor-date and membership checks passed.");

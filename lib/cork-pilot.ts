@@ -79,6 +79,24 @@ export const corkTariffs: Record<number, CourseTariff> = {
   109: { source: "https://www.castlemartyrresort.ie/golf/green-fees/", booking: "https://www.castlemartyrresort.ie/book-a-tee-time/", rates: [
     { label: "International visitor", amount: 180, tier: "2026" },
   ] },
+  143: {
+    source: "https://bandongolfclub.com/green-fees/",
+    booking: "https://visitors.brsgolf.com/bandon",
+    par: 71,
+    rates: [
+      { label: "Visitor · 18 holes · 2027", amount: 125, from: "2027-01-01", to: "2027-12-31", tier: "published" },
+      { label: "Golf Ireland member · 18 holes · 2027", amount: 70, from: "2027-01-01", to: "2027-12-31", member: true, tier: "published" },
+    ],
+  },
+  176: {
+    source: "https://charlevillegolf.com/course-information/",
+    booking: "https://charlevillegolf.com/bookings/",
+    par: 71,
+    rates: [
+      { label: "Visitor weekdays", amount: 35, weekdays: weekday, publicHoliday: false, tier: "undated" },
+      { label: "Visitor weekends and holidays", amount: 45, weekdays: weekend, publicHoliday: true, tier: "undated" },
+    ],
+  },
   142: { source: "https://macroomgolfclub.com/visitors/green-fees/", rates: [
     { label: "18 holes · Mon–Fri", amount: 40, weekdays: weekday, tier: "undated" },
     { label: "18 holes · Sat–Sun", amount: 50, weekdays: weekend, tier: "undated" },
