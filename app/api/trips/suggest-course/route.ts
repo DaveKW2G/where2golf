@@ -1,3 +1,4 @@
+import { canonicalCourseId } from "@/lib/course-aliases";
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
@@ -30,7 +31,7 @@ export async function POST(request: Request) {
     const supabase = await createClient()
     const body = await request.json()
     const tripId = String(body.trip_id || '').trim()
-    const courseId = Number(body.course_id)
+    const courseId = canonicalCourseId(Number(body.course_id))
     const participantId = String(body.participant_id || '').trim().slice(0, 400)
     const participantName = cleanFirstName(body.participant_name)
 

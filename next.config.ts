@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { courseAliasRedirects } from "./lib/course-aliases";
 
 const nextConfig: NextConfig = {
   async redirects() {
@@ -14,6 +15,7 @@ const nextConfig: NextConfig = {
         destination: "https://guestplaygolf.com/:path*",
         permanent: true,
       },
+      ...courseAliasRedirects,
     ];
   },
 };

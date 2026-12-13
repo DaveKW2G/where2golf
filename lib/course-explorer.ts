@@ -1,3 +1,4 @@
+import { courseIdForAliasSearch } from "@/lib/course-aliases"
 import type { PortugalCourseSummary } from './portugal-course-summary'
 import type { TravelPriceCalendar } from './portugal-travel-month'
 
@@ -38,7 +39,7 @@ export function matchesWhen(access: string | null | undefined, when: string) {
 export function filterCourses(courses: Course[], filters: Filters, origin: [number, number] | null, sort: string, month = "") {
   const same = (a: string | null | undefined, b: string) => !b || a?.trim().toLowerCase() === b.toLowerCase()
   const query = filters.search.trim().toLowerCase()
-  const result = courses.filter(c => (!filters.price || (month ? c.portugalPrices?.[month]?.bands.includes(filters.price) : same(c.price_range, filters.price))) && same(c.course_type, filters.courseType) && same(c.region, filters.county) && (!filters.holes || String(c.holes) === filters.holes) && matchesWhen(c.independent_guest_days, filters.when) && (!query || [c.course_name,c.town,c.region].join(' ').toLowerCase().includes(query)) && (!filters.radius || !origin || distanceKm(c, origin) <= Number(filters.radius)))
+  const result = courses.filter(c => (!filters.price || (month ? c.portugalPrices?.[month]?.bands.includes(filters.price) : same(c.price_range, filters.price))) && same(c.course_type, filters.courseType) && same(c.region, filters.county) && (!filters.holes || String(c.holes) === filters.holes) && matchesWhen(c.independent_guest_days, filters.when) && (!query || [c.course_name,c.town,c.region].join(' ').toLowerCase().includes(query) || courseIdForAliasSearch(query) === c.id) && (!filters.radius || !origin || distanceKm(c, origin) <= Number(filters.radius)))
   const band = (c: Course) => priceBands.findIndex(b => b.value === (month ? c.portugalPrices?.[month]?.bands[0] : c.price_range?.trim()))
   return result.sort((a,b) => {
     if (sort === 'distance' && origin) { const difference = distanceKm(a,origin) - distanceKm(b,origin); if (!Number.isNaN(difference) && difference !== 0) return difference }

@@ -1,3 +1,4 @@
+import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
 import type { Metadata } from "next"
@@ -247,13 +248,17 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     .select(
       "id, country, course_name, town, region, holes, independent_guest_days, season, price_range, course_image, latitude, longitude, handicap_required, max_handicap, search_text, course_type"
     )
+    .not("id", "in", courseAliasFilter)
 
   if (selectedCountry) {
     query = query.ilike("country", selectedCountry)
   }
 
   if (params.search) {
-    query = query.ilike("search_text", `%${params.search.toLowerCase()}%`)
+    const aliasCourseId = courseIdForAliasSearch(params.search)
+    query = aliasCourseId === null
+      ? query.ilike("search_text", `%${params.search.toLowerCase()}%`)
+      : query.eq("id", aliasCourseId)
   }
 
   if (params.today === "true") {

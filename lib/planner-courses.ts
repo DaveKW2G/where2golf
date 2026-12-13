@@ -1,3 +1,4 @@
+import { courseAliasFilter } from "@/lib/course-aliases";
 import { createClient } from "@/lib/supabase/server";
 import type { Course } from "@/lib/course-explorer";
 
@@ -8,6 +9,7 @@ export async function getPlannerCourses(country: "Ireland" | "Switzerland" | "Po
     const { data, error } = await supabase
       .from("courses")
       .select("id, country, course_name, town, region, holes, independent_guest_days, season, price_range, course_image, handicap_required, max_handicap, latitude, longitude, course_type")
+      .not("id", "in", courseAliasFilter)
       .eq("country", country)
       .order("course_name", { ascending: true })
       .range(offset, offset + 299);

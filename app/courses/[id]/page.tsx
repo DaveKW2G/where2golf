@@ -1,3 +1,4 @@
+import { courseAliasFilter } from "@/lib/course-aliases";
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import Script from "next/script";
@@ -793,6 +794,7 @@ export default async function CoursePage({
       .select(
         "id, course_name, country, town, region, holes, independent_guest_days, season, price_range, course_type, course_image, handicap_required, max_handicap, latitude, longitude",
       )
+      .not("id", "in", courseAliasFilter)
       .neq("id", course.id)
       .not("latitude", "is", null)
       .not("longitude", "is", null)

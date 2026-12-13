@@ -1,3 +1,4 @@
+import { courseAliasFilter } from "@/lib/course-aliases";
 import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 import {
@@ -146,6 +147,7 @@ export async function POST(request: Request) {
       .select(
         "id, course_name, town, region, holes, independent_guest_days, price_range, course_type, course_image, latitude, longitude, max_handicap, season_start_month, season_end_month",
       )
+      .not("id", "in", courseAliasFilter)
       .eq("country", "Ireland")
       .order("course_name", { ascending: true })
       .range(0, 499);

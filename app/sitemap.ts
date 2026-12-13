@@ -1,3 +1,4 @@
+import { courseAliasFilter } from "@/lib/course-aliases";
 import type { MetadataRoute } from 'next'
 import { createClient } from '@/lib/supabase/server'
 import publicPages from './sitemap-pages.json'
@@ -19,6 +20,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const { data, error } = await supabase
       .from('courses')
       .select('id, updated_at')
+      .not("id", "in", courseAliasFilter)
       .order('id', { ascending: true })
       .range(offset, offset + pageSize - 1)
     if (error || !data) throw new Error('Unable to load courses for sitemap')
