@@ -1,3 +1,10 @@
+import Image from "next/image";
+
+const courseIllustrations: Record<number, { src: string; alt: string; position: string }> = {
+  99: { src: "/course-art/ireland-doonbeg-v1.webp", alt: "Illustration of Doonbeg’s links with dunes and a sweeping Atlantic beach", position: "center 48%" },
+  103: { src: "/course-art/ireland-old-head-v1.webp", alt: "Illustration of Old Head Golf Links with its cliffs and lighthouse", position: "center 35%" },
+};
+
 function Tree({ x, y, height, color }: { x: number; y: number; height: number; color: string }) {
   return <g transform={`translate(${x} ${y}) scale(${height / 60})`}>
     <path d="M-2 2v-35h4V2z" fill="#534d36" />
@@ -6,13 +13,22 @@ function Tree({ x, y, height, color }: { x: number; y: number; height: number; c
 }
 
 export default function IrelandCourseArt({ id, type, large = false, fill = false }: { id: number; type?: string | null; large?: boolean; fill?: boolean }) {
-  const headland = id === 103 || Boolean(type?.toLowerCase().includes("links"));
+  const frame = `relative w-full overflow-hidden bg-emerald-50 ${fill ? "h-full" : large ? "aspect-[2.4] sm:aspect-[3.1]" : "aspect-[3.1]"}`;
+  const illustration = courseIllustrations[id];
+  if (illustration) {
+    return <div className={frame}>
+      <Image src={illustration.src} alt={illustration.alt} fill
+        sizes={fill ? "(max-width: 1280px) 100vw, 1280px" : "(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 400px"}
+        loading={fill ? "eager" : "lazy"} className="object-cover" style={{ objectPosition: illustration.position }} />
+    </div>;
+  }
+  const headland = Boolean(type?.toLowerCase().includes("links"));
   const heath = type?.toLowerCase() === "heathland";
   const harbour = [108, 104, 149, 182, 157].includes(id);
   const variation = id % 23;
   const trees = heath ? [28, 90, 510, 572, 620] : [21, 54, 98, 134, 497, 528, 573, 612];
   const sky = headland ? "#b6dce2" : heath ? "#e5ded2" : "#c2dae0";
-  return <div className={`w-full overflow-hidden bg-emerald-50 ${fill ? "h-full" : large ? "aspect-[2.4] sm:aspect-[3.1]" : "aspect-[3.1]"}`}>
+  return <div className={frame}>
     <svg aria-hidden="true" viewBox="0 0 640 220" preserveAspectRatio="xMidYMid slice" className="h-full w-full">
       <rect width="640" height="220" fill={sky} />
       <circle cx={445 + variation * 3} cy="51" r="24" fill="#f3dea0" />
@@ -23,7 +39,6 @@ export default function IrelandCourseArt({ id, type, large = false, fill = false
         <path d="M0 132c119 8 159-30 227-28 43 2 62 13 119 11 67-4 144-17 172-10-18 17-44 27-85 30-41 4-88 38-141 48-40 7-65 19-82 37H0Z" fill="#636954" />
         <path d="M0 127c103 13 155-28 226-28 41 2 67 15 118 13 57-3 142-18 173-9-23 13-58 20-91 22-33 3-76 25-132 40-78 20-117 32-150 55H0Z" fill="#62964f" />
         <path d="M38 220c49-41 150-55 208-74 35-11 71-27 122-23-51 8-82 27-124 41-69 21-105 43-128 56Z" fill="#a9c46f" />
-        {id === 103 && <path d="M481 104l3-23h7l4 24m-12-24 6-7 5 7z" fill="#f7efdb" stroke="#426269" strokeWidth="1.5" />}
         <path d="M452 117v-25l15 5-15 5" fill="#f4e3a9" stroke="#f6eee0" strokeWidth="1.5" />
         <path d="M124 196q25-9 62-4-10 15-48 18zM281 147q17-9 43-7-16 13-43 7z" fill="#e1c98b" />
       </> : <>
