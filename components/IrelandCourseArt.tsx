@@ -8,6 +8,12 @@ const courseIllustrations: Record<number, { src: string; alt: string; position: 
   204: { src: "/course-art/ireland-waterville-v1.webp", alt: "Illustration of Waterville Golf Links between Atlantic surf and a tidal inlet", position: "center 45%" },
   199: { src: "/course-art/ireland-dingle-v1.webp", alt: "Illustration of Dingle Golf Links at Ceann Sibéal with dunes and the hills of the Dingle Peninsula", position: "center 44%" },
   192: { src: "/course-art/ireland-rosapenna-sandy-hills-v1.webp", alt: "Illustration of Rosapenna’s Sandy Hills Links with a fairway between steep dunes", position: "center 47%" },
+  95: { src: "/course-art/ireland-ballybunion-old-v1.webp", alt: "Illustration of Ballybunion’s Old Course with links dunes looking across the Shannon Estuary", position: "center 45%" },
+  190: { src: "/course-art/ireland-rosapenna-old-tom-morris-v1.webp", alt: "Illustration of Rosapenna’s Old Tom Morris Links with a low coastal fairway and bay", position: "center 45%" },
+  191: { src: "/course-art/ireland-rosapenna-st-patricks-v1.webp", alt: "Illustration of Rosapenna’s St Patrick’s Links with an open fairway, sandy hollows and Atlantic views", position: "center 46%" },
+  202: { src: "/course-art/ireland-bundoran-v1.webp", alt: "Illustration of Bundoran’s links with a green on its rocky Atlantic headland", position: "center 46%" },
+  206: { src: "/course-art/ireland-donegal-murvagh-v1.webp", alt: "Illustration of Donegal Golf Club at Murvagh with rounded dunes and a wide links fairway", position: "center 43%" },
+  205: { src: "/course-art/ireland-strandhill-v1.webp", alt: "Illustration of Strandhill Golf Club with Knocknarea and its summit cairn beyond the links", position: "center 36%" },
 };
 
 function Tree({ x, y, height, color }: { x: number; y: number; height: number; color: string }) {
