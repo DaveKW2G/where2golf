@@ -1,3 +1,4 @@
+import { rosslareOldFacilities, rosslareOldBooking } from "@/lib/rosslare-old-visitor";
 import { rcdAmenities, rcdEnquiry } from "@/lib/royal-county-down-visitor";
 import { doonbegAmenities, doonbegBooking } from "@/lib/doonbeg-visitor";
 import { irelandCourseCollection } from "@/lib/ireland-course-collection";
@@ -904,7 +905,8 @@ export default async function CoursePage({
   const oldHead = isIreland && course.id === 103;
   const doonbeg = isIreland && course.id === 99;
   const rcd = course.id === 112 && irelandCollection?.jurisdiction === "northern-ireland";
-  const visitorPilot = doonbeg || rcd;
+  const rosslareOld = isIreland && course.id === 201 && Boolean(irelandCollection);
+  const visitorPilot = doonbeg || rcd || rosslareOld;
   const accessLabel = closure
     ? doonbeg && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
     : oldHead ? "Seasonal visitor access"
@@ -1055,6 +1057,13 @@ export default async function CoursePage({
               <p className="font-semibold text-emerald-950">Championship Links · 2027 visitor requests: 19 April to 15 October.</p>
               <p className="mt-1 text-slate-700">Limited visitor times on Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>
             </div>}
+          {rosslareOld && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
+              <p className="font-semibold text-emerald-950">The Old Course · 18-hole championship links.</p>
+              <p className="mt-1 text-slate-700">Handicap limit: men 28, women 36, or an equivalent standard of play if you do not have an official handicap.</p>
+              <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Visitor requirements</summary>
+                <p className="mt-2">Pay online when booking and check in at the golf shop. Weekend rates also apply on bank holidays. Select the Old Course rather than the separate 12-hole Burrow Links when booking.</p>
+              </details>
+            </div>}
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
             {!isPortugal && (
               <>
@@ -1095,7 +1104,7 @@ export default async function CoursePage({
                       {accessLabel}
                     </span>}
 
-                    {shouldShowIrelandHandicap(course.max_handicap) && (
+                    {!rosslareOld && shouldShowIrelandHandicap(course.max_handicap) && (
                       <span className="rounded-full bg-blue-100 px-3 py-1 text-[12px] font-medium text-blue-800">
                         Max Handicap {course.max_handicap}
                       </span>
@@ -1129,12 +1138,14 @@ export default async function CoursePage({
               </Link>
             </div>
 
-            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : undefined} />}
+            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
             {doonbeg && <CourseFacilities known={doonbegAmenities}
               notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}} />}
             {rcd && <CourseFacilities known={rcdAmenities}
               notes={{warm_up_area:"Staffed warm-up area; the club arranges transport.",caddies:"At least one caddie or forecaddie per group.",forecaddies:"The club arranges one if you have not pre-booked a caddie."}} />}
             {rcd && <p className="border-b border-slate-200 px-5 py-3 text-sm text-slate-600 lg:col-span-2 lg:px-8">The club does not accommodate golf buggies.</p>}
+            {rosslareOld && <CourseFacilities known={rosslareOldFacilities}
+              notes={{driving_range:"Six covered bays; iron practice and outdoor grass areas in suitable conditions.",putting_green:"Three greens, including two by the clubhouse.",chipping_area:"Pitching practice.",available_buggy_hire:"Reserve in advance, subject to availability.",club_hire:"Rental sets from the pro shop.",golf_lessons:"PGA individual and group lessons, including indoors.",restaurant:"La Vista Café & Restaurant."}} />}
             {irelandInfo?.tees.length ? <details className="border-b border-slate-200 px-5 py-4 lg:col-span-2 lg:px-8">
               <summary className="cursor-pointer font-semibold text-emerald-900">Tee ratings and slope</summary>
               <dl className="mt-3 grid gap-2 sm:grid-cols-2">{irelandInfo.tees.map((tee,i)=><div key={i} className="rounded-xl bg-slate-50 p-3 text-sm"><dt className="font-bold">{tee.name}</dt><dd>Par {tee.par} · Course rating {tee.rating} · Slope {tee.slope}{tee.yards ? ` · ${tee.yards} yd` : ""}</dd></div>)}</dl>
@@ -1523,7 +1534,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : null}
         bookingLabel={rcd ? "Request a tee time" : undefined}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
