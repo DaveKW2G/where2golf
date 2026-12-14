@@ -1,4 +1,4 @@
-import { irelandVerifiedFeeData, irelandVerifiedFeeSections } from "@/lib/ireland-visitor-profiles";
+import { irelandVerifiedFeeData, irelandVerifiedFeeSections, irelandVerifiedStandardTariff } from "@/lib/ireland-visitor-profiles";
 import IrelandDetailMonth from "./IrelandDetailMonth";
 import { irelandMonthPrice, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { formatIrelandRateBand, matchingIrelandRates } from "@/lib/ireland-rate-filter";
@@ -42,6 +42,7 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  const selected = month ? irelandMonthPrice(id,month) : null;
  const closure = month ? irelandVisitorClosure(id,month) : null;
  const verifiedSeasons = irelandVerifiedFeeSections(id);
+ const standard = irelandVerifiedStandardTariff(id);
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const selectedDoonbegGuide = doonbegExamplesOnly ? doonbegGuide[month as keyof typeof doonbegGuide] : undefined;
@@ -55,7 +56,7 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  return <section id="ireland-course-fees" className="mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8">
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
   <div className="mt-3 max-w-xs"><IrelandDetailMonth id={id} months={travelMonths()} value={month}/></div>
-  {selected && !selectedDoonbegGuide && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
+  {selected && !selectedDoonbegGuide && !standard && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
     <h3 className="font-bold text-emerald-950">{travelMonthLabel(month)} green fees</h3>
     <dl className="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">{selected.prices.map(p=><div key={p.slot} className="min-w-0">
       <dt className="font-semibold capitalize">{p.slot}</dt>
@@ -64,7 +65,16 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
     </div>)}{selectedTwilight && <div><dt className="font-semibold">Twilight</dt><dd>{selectedTwilight}</dd><dd className="text-xs text-slate-600">Published rate</dd></div>}</dl>
     {(selected.limited || selected.dated) && <p className="mt-2 text-xs text-slate-600">Bands can vary within the month. See date details below and confirm your tee time with the club.</p>}
   </div>}
-  {data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
+  {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
+    <h3 className="font-bold text-emerald-950">{standard.year} standard visitor rate</h3>
+    <p className="mt-1 text-xs text-slate-600">{month ? `The club does not give a tariff for ${travelMonthLabel(month)}. Check the tee sheet for your date.` : "Published tariff; the club does not give season dates. Check the tee sheet for your date."}</p>
+    <dl className="mt-2 divide-y divide-emerald-50">
+      {(standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+        <dt>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
+      </div>)}
+      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
+    </dl>
+  </section> : data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
     <section className="rounded-xl border border-emerald-100 bg-white p-3">
       <h3 className="font-bold text-emerald-950">{shownDoonbegGuide.label}</h3>
       <p className="mt-1 text-xs text-slate-600">{shownDoonbegGuide.dates}{selectedDoonbegGuide ? ". These are dated examples, not a season tariff." : ""}</p>

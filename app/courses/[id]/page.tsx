@@ -893,8 +893,9 @@ export default async function CoursePage({
     verifiedVisitor ? `${course.course_name}, ${verifiedVisitor.address}` : `${course.course_name}, ${course.town}, ${course.region}, ${country}`,
   );
 
-  const directionsUrl =
-    `https://www.google.com/maps/search/?api=1&query=${directionsQuery}`;
+  const directionsUrl = verifiedVisitor?.directionsPlaceId
+    ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(verifiedVisitor.address)}&destination_place_id=${encodeURIComponent(verifiedVisitor.directionsPlaceId)}`
+    : `https://www.google.com/maps/search/?api=1&query=${directionsQuery}`;
 
   const handicapText =
     course.max_handicap != null
@@ -910,7 +911,7 @@ export default async function CoursePage({
   const rosslareOld = isIreland && course.id === 201 && Boolean(irelandCollection);
   const visitorPilot = doonbeg || rcd || rosslareOld || Boolean(verifiedVisitor);
   const accessLabel = closure
-    ? doonbeg && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
+    ? (doonbeg || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
     : verifiedVisitor ? verifiedVisitor.access
     : oldHead ? "Seasonal visitor access"
     : getAccessLabel(course.independent_guest_days, country);
@@ -1208,8 +1209,8 @@ export default async function CoursePage({
             <div className="grid min-w-0 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <aside className="order-1 border-b border-slate-200 px-5 py-5 lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:px-6 lg:py-6">
                 <div className="lg:sticky lg:top-6">
-                  {isIreland && closure?.full && irelandTravelMonth ? (
-                    <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">Closed to visitors in your selected month. Choose another month to plan a round here.</p>
+                  {isIreland && closure?.full && (irelandTravelMonth || verifiedVisitor) ? (
+                    <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">Closed to visitors {irelandTravelMonth ? "in your selected month" : "at the moment"}. Choose another month to plan a round here.</p>
                   ) : isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
                       compact={visitorPilot}
@@ -1547,7 +1548,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : verifiedVisitor?.bookingUrl ?? null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : verifiedVisitor && !closure?.full ? verifiedVisitor.bookingUrl : null}
         bookingLabel={rcd ? "Request a tee time" : verifiedVisitor?.bookingLabel}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}

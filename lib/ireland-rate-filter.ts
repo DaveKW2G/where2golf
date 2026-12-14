@@ -53,8 +53,9 @@ export function publishedIrelandRates(id: number, type: IrelandRateType, month =
  if (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return [];
  const card: FeeCard | undefined = irelandVerifiedFeeData(id)??data[String(id)];
  if (!card || card.held) return [];
- const calendarRows = irelandVerifiedCalendarRows(id)??months[String(id)]??[];
- if (month && irelandVisitorClosure(id,month)?.full) return [];
+ const verifiedCalendarRows = irelandVerifiedCalendarRows(id);
+ const calendarRows = verifiedCalendarRows??months[String(id)]??[];
+ if ((month || verifiedCalendarRows?.some(row=>row[9]==="c")) && irelandVisitorClosure(id,month)?.full) return [];
  // Match only the appropriate low-season entries against explicitly applicable
  // published calendar rows. Date observations and closures are not tariffs.
  const slots = type === "weekday" ? [0,2] : type === "weekend" ? [1,3] : [2,3];

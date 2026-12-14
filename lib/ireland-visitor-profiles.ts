@@ -14,6 +14,11 @@ type RatePeriod = {
   twilight?:DayRate; // Standing published tariff only, not a one-off cheaper tee time.
 };
 type Season = {dateLabel:string;coverageNote?:string;periods:readonly RatePeriod[]};
+type StandardTariff = {year:number;weekday:DayRate;weekend:DayRate};
+type VerifiedTariff = {source:string} & (
+  | {seasons:readonly [main:Season, off:Season];standard?:never}
+  | {standard:StandardTariff;seasons?:never}
+);
 type NamedTee = readonly [tee:string,gender:"men"|"women",yards:number|null,rating:number,slope:number,par:number];
 type Jurisdiction = "ireland" | "northern-ireland";
 export type IrelandVisitorProfile = {
@@ -33,11 +38,13 @@ export type IrelandVisitorProfile = {
   visitorTerms?:string;
   overview:string;
   address:string;
+  directionsPlaceId?:string; // Exact course place when the resort hotel is elsewhere.
   bookingUrl?:string;
   bookingLabel?:string;
+  closures?:readonly Window[]; // Sourced closed dates only; the two bounds are inclusive.
   facilities:readonly string[];
   facilityNotes:Record<string,string>;
-  pubRates?:{source:string;seasons:readonly [main:Season, off:Season]};
+  pubRates?:VerifiedTariff;
 };
 
 export function irelandVerifiedVisitorProfile(id:number, region?:string|null) {
@@ -62,8 +69,16 @@ const span = ([from,to]:Window) => [from,to].map(ymd=>displayDate.format(new Dat
 export function irelandVerifiedFeeData(id:number) {
   const profile=irelandVerifiedVisitorProfile(id);
   if (!profile?.pubRates) return null;
-  const {source,seasons}=profile.pubRates;
+  const {source,seasons,standard}=profile.pubRates;
   const currency=currencyOf(profile);
+  if (standard) {
+    // Official annual tariff, but the club did not say which months are covered.
+    // Each ordinary day type can be searched without a month. Never supply calendar/winter rows.
+    return {slots:[...days.map(day=>[{
+      date:undefined,amount:money(currency,standard[day]),band:rateBand(currency,standard[day]),
+      source,fallback:false,label:undefined,
+    }]),[],[]],examples:[],extras:[],held:false};
+  }
   const rows=(period:RatePeriod,day:Day)=> period[day]===undefined ? [] : period.windows.map(window=>({
     date:span(window), amount:money(currency,period[day]!),band:rateBand(currency,period[day]!),source,
     fallback:false,label:day==="twilight" ? "Twilight" : undefined,
@@ -77,24 +92,28 @@ export function irelandVerifiedFeeData(id:number) {
 }
 
 type CalendarDay = typeof days[number];
-export type VerifiedIrelandCalendarRow = [CalendarDay,Currency,number,number,string,string,number,number,number,"p"];
+export type VerifiedIrelandCalendarRow = [CalendarDay,Currency,number,number,string,string,number,number,number,"p"|"c"];
 export function irelandVerifiedCalendarRows(id:number) {
   const profile=irelandVerifiedVisitorProfile(id);
-  if (!profile?.pubRates) return null;
+  if (!profile) return null;
   const currency=currencyOf(profile);
-  return profile.pubRates.seasons.flatMap(season=>season.periods.flatMap(period=>period.windows.flatMap(([from,to])=>
+  const closedRows=profile.closures?.flatMap(([from,to])=>days.map(
+    (day):VerifiedIrelandCalendarRow=>[day,currency,0,0,from,to,0,0,0,"c"]))??[];
+  // An opted-in profile never silently borrows previous legacy prices/availability.
+  const publishedRows=profile.pubRates?.seasons?.flatMap(season=>season.periods.flatMap(period=>period.windows.flatMap(([from,to])=>
     days.flatMap(day=>{
       if (period[day]===undefined) return [];
       const [low,high]=rateBounds(period[day]!);
       const entry:VerifiedIrelandCalendarRow=[day,currency,low,high,from,to,Number(from.slice(0,4)),0,0,"p"];
       return [entry];
     })
-  )));
+  )))??[];
+  return [...publishedRows,...closedRows];
 }
 
 export function irelandVerifiedFeeSections(id:number) {
   const profile=irelandVerifiedVisitorProfile(id);
-  if (!profile?.pubRates) return null;
+  if (!profile?.pubRates?.seasons) return null;
   const currency=currencyOf(profile);
   return profile.pubRates.seasons.map(season=>({
     dateLabel:season.dateLabel,
@@ -108,9 +127,19 @@ export function irelandVerifiedFeeSections(id:number) {
   }));
 }
 
+export function irelandVerifiedStandardTariff(id:number) {
+  const profile=irelandVerifiedVisitorProfile(id);
+  const standard=profile?.pubRates?.standard;
+  if (!profile || !standard) return null;
+  const currency=currencyOf(profile);
+  return {year:standard.year,weekday:rateBand(currency,standard.weekday),weekend:rateBand(currency,standard.weekend)};
+}
+
 export function irelandVerifiedCompactBand(profile:IrelandVisitorProfile) {
-  const values=profile.pubRates?.seasons.flatMap(season=>season.periods.flatMap(period=>
-    days.flatMap(day=>period[day]===undefined?[]:rateBounds(period[day]!)))) ?? [];
+  const standard=profile.pubRates?.standard;
+  const values=standard ? days.flatMap(day=>rateBounds(standard[day])) :
+    profile.pubRates?.seasons.flatMap(season=>season.periods.flatMap(period=>
+      days.flatMap(day=>period[day]===undefined?[]:rateBounds(period[day]!)))) ?? [];
   if (!values.length) return null;
   const currency=currencyOf(profile);
   const lower=irelandSymbolBand(Math.min(...values),currency), upper=irelandSymbolBand(Math.max(...values),currency);
