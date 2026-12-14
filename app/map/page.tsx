@@ -1,3 +1,6 @@
+import { irelandVisitorClosure } from "@/lib/ireland-course-calendar";
+import { IrelandRateTypeFrom } from "@/lib/ireland-rate-filter";
+import { irelandSearchRate } from "@/lib/ireland-search-rate";
 import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { travelMonth } from '@/lib/portugal-travel-month'
@@ -72,6 +75,8 @@ export default async function MapPage({
   const selectedCountry = normaliseCountry(params.country || params.source)
   const month = selectedCountry === 'portugal' ? travelMonth(params.travelMonth) : ''
 
+  const irelandMonth = selectedCountry === 'ireland' ? travelMonth(params.travelMonth) : ''
+  const rateType = selectedCountry === 'ireland' ? IrelandRateTypeFrom(typeof params.rateType === "string" ? params.rateType : null) : ''
   let userLat = params.lat ? Number(params.lat) : null
   let userLng = params.lng ? Number(params.lng) : null
   const radius = params.radius ? Number(params.radius) : null
@@ -154,11 +159,16 @@ export default async function MapPage({
     query = query.eq('handicap_required', false)
   }
 
-  if (params.price && !month) query = query.eq('price_range', params.price)
+  if (params.price && !month && !rateType) query = query.eq('price_range', params.price)
 
   const { data: courses } = await query
 
   let filteredCourses = courses || []
+  if (params.today === 'true') filteredCourses = filteredCourses.filter(c=>c.country?.toLowerCase() !== 'ireland' || !irelandVisitorClosure(c.id))
+  if (rateType) filteredCourses = filteredCourses.flatMap(c=>{
+    const rate=irelandSearchRate(c.id,rateType,irelandMonth,params.price,params.rateCurrency)
+    return rate ? [{...c, matchedRate: rate.label+": "+rate.amount, travelMonth:irelandMonth}] : []
+  })
 
   if (params.handicap === 'N/A') {
     filteredCourses = filteredCourses.filter(

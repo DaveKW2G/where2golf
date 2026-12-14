@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { IrelandRateSelect } from '@/components/IrelandRateControls'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
 import { travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 import { Suspense, useEffect, useMemo, useState } from 'react'
@@ -17,7 +18,7 @@ function getPlannerHref(countryParam: string | null, tripId: string, month: stri
 
   const params = new URLSearchParams()
   if (tripId && tripId !== 'undefined' && tripId !== 'null') params.set('tripId', tripId)
-  if (isPortugal && month) params.set('travelMonth', month)
+  if ((isPortugal || countryParam === 'Ireland') && month) params.set('travelMonth', month)
   return `${basePath}${params.size ? `?${params}` : ''}`
 }
 
@@ -37,6 +38,8 @@ function FiltersPageContent() {
   const [where, setWhere] = useState('')
   const [tripId, setTripId] = useState('')
   const [month, setMonth] = useState(travelMonth(searchParams.get('travelMonth')))
+  const [rateType, setRateType] = useState(searchParams.get('rateType') || '')
+  const [rateCurrency, setRateCurrency] = useState(searchParams.get('rateCurrency') === 'GBP' ? 'GBP' : 'EUR')
   const [radius, setRadius] = useState('')
   const [courseType, setCourseType] = useState('')
   const [guestPlay, setGuestPlay] = useState('')
@@ -96,7 +99,8 @@ function FiltersPageContent() {
     if (holes) params.set('holes', holes)
     if (!isIreland && handicap) params.set('handicap', handicap)
     if (price) params.set('price', price)
-    if (isPortugal && month) params.set('travelMonth', month)
+    if ((isPortugal || isIreland) && month) params.set('travelMonth', month)
+    if (isIreland && rateType) { params.set('rateType',rateType); params.set('rateCurrency',rateCurrency) }
 
     router.push(`/results?${params.toString()}`)
   }
@@ -110,6 +114,8 @@ function FiltersPageContent() {
     setHandicap('')
     setPrice('')
     setMonth('')
+    setRateType('')
+    setRateCurrency('EUR')
   }
 
   function Chip({
@@ -306,7 +312,7 @@ function FiltersPageContent() {
           </section>
         )}
 
-        {isPortugal && <section className="rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100">
+        {(isPortugal || isIreland) && <section className="rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100">
           <PortugalTravelMonth months={travelMonths()} value={month} onChange={setMonth} />
           <p className="mt-2 text-xs text-emerald-950">Show green-fee bands for your travel month.</p>
         </section>}
@@ -316,11 +322,15 @@ function FiltersPageContent() {
             Price
           </h2>
 
+          {isIreland && <div className="mb-3 grid gap-2 sm:grid-cols-2">
+            <IrelandRateSelect value={rateType} onChange={setRateType} />
+            {rateType && <label className="text-sm font-semibold">Currency for price filter<select value={rateCurrency} onChange={e=>setRateCurrency(e.target.value)} className="mt-1 block min-h-11 w-full rounded-xl border border-slate-300 bg-white px-3"><option value="EUR">Euro (€)</option><option value="GBP">Sterling (£)</option></select></label>}
+          </div>}
           <div className="flex flex-wrap gap-2">
             {priceOptions.map((option) => (
               <Chip
                 key={option}
-                label={option}
+                label={isIreland && rateType && rateCurrency === 'GBP' ? '£'.repeat(option.length) : option}
                 value={option}
                 selected={price === option}
                 onClick={(v) => toggle(v, price, setPrice)}

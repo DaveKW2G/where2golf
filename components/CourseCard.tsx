@@ -38,6 +38,7 @@ interface CourseCardProps {
   portugalPlannerFooter?: ReactNode
   displayOnly?: boolean
   irelandTravelMonth?: string
+  irelandSelectedRate?: {label: string; amount: string; period?: string}
 }
 
 type PlannerCourse = {
@@ -196,6 +197,7 @@ export default function CourseCard({
   portugalPlannerFooter,
   displayOnly = false,
   irelandTravelMonth,
+  irelandSelectedRate,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
@@ -386,7 +388,7 @@ export default function CourseCard({
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
             {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
             <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-              {!portugalClosed && !closure?.full && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
+              {!portugalClosed && !closure?.full && !irelandSelectedRate && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
               {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed || closure ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
                 <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
@@ -400,7 +402,8 @@ export default function CourseCard({
               {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
               {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
-            {isIreland && irelandTravelMonth && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
+            {irelandSelectedRate && <p className="pt-1 text-sm font-semibold text-emerald-950">{irelandSelectedRate.label}: {irelandSelectedRate.amount}{irelandSelectedRate.period ? <span className="block text-xs font-normal text-slate-600">{irelandSelectedRate.period}</span> : null}</p>}
+            {isIreland && irelandTravelMonth && !irelandSelectedRate && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
             {!portugalClosed && portugalTravel && (
               <p className="text-xs text-slate-500">{travelPrice
                 ? [travelMonthLabel(portugalTravel.month), travelPriceNote[travelPrice.basis]].filter(Boolean).join(" · ")

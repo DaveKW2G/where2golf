@@ -1,3 +1,6 @@
+import IrelandResultRates from "@/components/IrelandRateControls";
+import { IrelandRateTypeFrom } from "@/lib/ireland-rate-filter";
+import { irelandSearchRate } from "@/lib/ireland-search-rate";
 import { irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
@@ -35,6 +38,8 @@ type ResultsPageProps = {
     radius?: string
     price?: string
     travelMonth?: string
+    rateType?: string
+    rateCurrency?: string
     source?: string
     courseType?: string
     planner?: string
@@ -142,6 +147,8 @@ function buildFiltersHref(params: Awaited<ResultsPageProps["searchParams"]>) {
   if (params.holes) filterParams.set("holes", params.holes)
   if (params.handicap) filterParams.set("handicap", params.handicap)
   if (params.price) filterParams.set("price", params.price)
+  if (params.rateType) filterParams.set("rateType", params.rateType)
+  if (params.rateCurrency) filterParams.set("rateCurrency", params.rateCurrency)
   if (travelMonth(params.travelMonth)) filterParams.set("travelMonth", params.travelMonth!)
 
   const queryString = filterParams.toString()
@@ -159,6 +166,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
 
   const month = selectedCountry === "portugal" ? travelMonth(params.travelMonth) : ""
   const irelandMonth = selectedCountry === "ireland" ? travelMonth(params.travelMonth) : ""
+  const rateType = selectedCountry === "ireland" ? IrelandRateTypeFrom(params.rateType ?? null) : ""
   const plannerHref = getPlannerHref(selectedCountry, params.tripId, month || irelandMonth)
 
   let userLat = params.lat ? Number(params.lat) : null
@@ -293,7 +301,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     query = query.eq("handicap_required", false)
   }
 
-  if (params.price && !month) query = query.eq("price_range", params.price)
+  if (params.price && !month && !rateType) query = query.eq("price_range", params.price)
 
   // Load every match before applying the distance and handicap filters below.
   // A stable order keeps courses from being skipped across database pages.
@@ -316,6 +324,13 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
   }
 
   let sortedCourses = courses ? [...courses] : []
+  const matchingRates = new Map<number, NonNullable<ReturnType<typeof irelandSearchRate>>>()
+  if (rateType) sortedCourses = sortedCourses.filter(course=>{
+    const rate=irelandSearchRate(course.id,rateType,irelandMonth,params.price,params.rateCurrency)
+    if (!rate) return false
+    matchingRates.set(course.id,rate)
+    return true
+  })
   if (params.today === "true") {
     sortedCourses = sortedCourses.filter(course =>
       course.country?.toLowerCase() !== "ireland" || !irelandVisitorClosure(course.id)
@@ -447,8 +462,9 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
       <div className="mx-auto max-w-[1180px] px-5 py-7">
         {error && <p>Error loading courses</p>}
         {(selectedCountry === "portugal" || selectedCountry === "ireland") && <PortugalTravelResults months={travelMonths()} value={month || irelandMonth} query={resultsQuery.toString()} />}
-        {irelandMonth && params.price && <p className="mb-3 text-sm text-slate-600">The price filter uses general budget bands. Cards show evidence for your selected month.</p>}
-        {!error && sortedCourses.length === 0 && selectedCountry === "portugal" && <p className="mb-4 text-sm text-slate-600">No courses match these filters. Try another month or price band.</p>}
+        {selectedCountry === "ireland" && <IrelandResultRates query={resultsQuery.toString()} />}
+        {irelandMonth && params.price && !rateType && <p className="mb-3 text-sm text-slate-600">The price filter uses general budget bands. Cards show evidence for your selected month.</p>}
+        {!error && sortedCourses.length === 0 && (selectedCountry === "portugal" || rateType) && <p className="mb-4 text-sm text-slate-600">No courses match these filters. Try another month or price band.</p>}
 
         {!isPlannerMode && selectedCountry === "ireland" && (
           <div className="mb-6 rounded-3xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-emerald-800 p-5 text-white shadow-sm">
@@ -484,6 +500,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
               key={course.id}
               {...course}
               irelandTravelMonth={irelandMonth || undefined}
+              irelandSelectedRate={matchingRates.get(course.id)}
               portugalSummary={portugalById.get(course.id)?.portugalSummary}
               portugalTravel={month ? {month, price: portugalById.get(course.id)?.portugalPrices?.[month]} : undefined}
               userLat={userLat}

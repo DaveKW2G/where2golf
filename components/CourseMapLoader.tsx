@@ -4,6 +4,8 @@ import dynamic from 'next/dynamic'
 
 type Course = {
   id: number
+  matchedRate?: string
+  travelMonth?: string
   course_name: string
   latitude: number
   longitude: number

@@ -8,6 +8,8 @@ import { rememberCourseReturnTo } from '@/lib/course-navigation'
 
 type Course = {
   id: number
+  matchedRate?: string
+  travelMonth?: string
   course_name: string
   latitude: number
   longitude: number
@@ -69,7 +71,8 @@ export default function CourseMap({ courses }: Props) {
             <br />
             {course.town}, {course.region}
             <br />
-            <a href={`/courses/${course.id}`} onClick={() => rememberCourseReturnTo(course.id)}>
+            {course.matchedRate && <p>{course.matchedRate}</p>}
+            <a href={`/courses/${course.id}${course.travelMonth ? "?travelMonth="+encodeURIComponent(course.travelMonth) : ""}`} onClick={() => rememberCourseReturnTo(course.id)}>
               View Course
             </a>
           </Popup>

@@ -1,11 +1,10 @@
 import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
-import { courseAliasFilter } from "@/lib/course-aliases";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountyCourseExplorer from "@/components/CountyCourseExplorer";
 import GolfTripPlannerAside from "@/components/GolfTripPlannerAside";
 import { priceBands } from "@/lib/course-explorer";
+import { travelMonth } from "@/lib/portugal-travel-month";
 import { getIrelandCourses } from "@/lib/ireland-courses";
-import { createClient } from "@/lib/supabase/server";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -15,19 +14,9 @@ const affordablePriceBands = priceBands.filter((band) =>
   affordablePriceValues.includes(band.value),
 );
 
-export async function generateMetadata(): Promise<Metadata> {
-  const supabase = await createClient();
-  const { count } = await supabase
-    .from("courses")
-    .select("id", { count: "exact", head: true })
-    .not("id", "in", courseAliasFilter)
-    .ilike("country", "Ireland")
-    .ilike("course_type", "%Links%")
-    .in("price_range", affordablePriceValues);
-
-  const courseCount = count ?? 0;
-  const title = `${courseCount} Affordable Links Golf Courses in Ireland | Under €100`;
-  const description = `Discover ${courseCount} value-for-money links golf courses across Ireland in the €50-or-less and €50-to-€100 visitor price bands. Compare access, locations and prices, then plan your trip.`;
+export function generateMetadata(): Metadata {
+  const title = "Affordable Links Golf in Ireland | Compare Published Visitor Rates";
+  const description = "Compare links golf in Ireland with published visitor rates up to €100 or £100. Filter by weekday, weekend, twilight or winter green fees and plan your trip.";
 
   return {
     metadataBase: new URL(siteUrl),
@@ -44,14 +33,15 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function AffordableLinksGolfIrelandPage() {
-  const { courses, error } = await getIrelandCourses();
+export default async function AffordableLinksGolfIrelandPage({searchParams}: {searchParams: Promise<Record<string, string | string[] | undefined>>}) {
+  const [{ courses, error }, params] = await Promise.all([getIrelandCourses(),searchParams]);
+  const query = new URLSearchParams();
+  for (const [k,v] of Object.entries(params)) if (typeof v === "string") query.set(k,v);
+
   const affordableLinksCourses = courses.filter(
     (course) =>
-      course.course_type?.toLowerCase().includes("links") &&
-      affordablePriceValues.includes(course.price_range?.trim() || ""),
+      course.course_type?.toLowerCase().includes("links"),
   );
-  const courseCount = affordableLinksCourses.length;
 
   return (
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
@@ -76,8 +66,8 @@ export default async function AffordableLinksGolfIrelandPage() {
           <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
           <p className="mt-4 max-w-[780px] text-[15px] leading-6 text-slate-600 lg:text-[17px] lg:leading-7">
             Ireland has far more value-for-money links golf than the famous
-            headline green fees suggest. Discover {courseCount} coastal hidden
-            gems and visitor-friendly links in our two lowest price bands.
+            headline green fees suggest. Find coastal links with published visitor rates of €100 or less in
+            the Republic of Ireland or £100 or less in Northern Ireland.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <a href="#compare-courses" className="rounded-full bg-white px-5 py-3 font-semibold text-emerald-900">
@@ -113,9 +103,10 @@ export default async function AffordableLinksGolfIrelandPage() {
               ))}
             </div>
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              The bands are a comparison guide rather than a guaranteed live
-              quote. Check current visitor tariffs before booking; Northern
-              Ireland sterling prices are represented in comparable euro bands.
+              The list includes courses with at least one qualifying published rate.
+              That does not mean every tee time costs the same. Pick a rate type
+              and a month, and check availability with the club. We show original
+              euro and sterling prices, not currency conversions.
             </p>
           </section>
 
@@ -123,7 +114,7 @@ export default async function AffordableLinksGolfIrelandPage() {
             heading="Build an affordable Irish links trip"
             description="Shortlist value links courses, arrange them into golf days and share the plan with your group."
             steps={[
-              "Compare courses in the € and €€ price bands.",
+              "Compare published rates for when you want to play.",
               "Add your favourite hidden gems to each golf day.",
               "Share the itinerary and vote as a group.",
             ]}
@@ -136,9 +127,7 @@ export default async function AffordableLinksGolfIrelandPage() {
           <div className="mb-4">
             <h2 className="text-2xl font-bold">Compare affordable links golf across Ireland</h2>
             <p className="mt-2 text-sm leading-6 text-slate-600">
-              Search {courseCount} value links courses, filter by the two
-              qualifying price bands, county, visitor access, holes or distance,
-              and switch between list and map views.
+              Find published links green fees up to €100 or £100. Filter by weekday, weekend, twilight or winter rates; a qualifying fee only applies under its stated conditions.
             </p>
           </div>
           {error ? (
@@ -148,6 +137,8 @@ export default async function AffordableLinksGolfIrelandPage() {
           ) : (
             <CountyCourseExplorer compactMobile
               courses={affordableLinksCourses}
+              initialQueryString={query.toString()}
+              initialTravelMonth={travelMonth(query.get("travelMonth"))}
               countyName="Ireland"
               source="affordable-links-golf-ireland"
               initialCenter={[53.4, -8]}

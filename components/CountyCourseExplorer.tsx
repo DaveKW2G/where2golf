@@ -6,6 +6,7 @@ import Link from 'next/link'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
 import { travelBandLabel, travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 import { filterCourses, priceBands, distanceKm, type Course, type Filters } from '@/lib/course-explorer'
+import { IrelandRateTypeFrom, irelandRateTypes, localCurrencyFrom, strictCap, matchingIrelandRates, formatIrelandRate, irelandRateBandMatch, irelandRateBandLabel } from '@/lib/ireland-rate-filter'
 export type CountyCourse = Course
 const CountyCourseMap = dynamic(() => import('@/components/CountyCourseMap'), { ssr: false, loading: () => <div className="rounded-3xl bg-white p-8">Loading map…</div> })
 const empty: Filters = { price: '', courseType: '', holes: '', county: '', when: '', search: '', radius: '' }
@@ -59,9 +60,20 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   })
   const [filters, setFilters] = useState<Filters>(initialQuery.filters)
   const [month, setMonth] = useState(initialTravelMonth)
+  const isAffordableLinks = source === 'affordable-links-golf-ireland'
+  const [rateType,setRateType] = useState(() => isIrelandExplorer ? IrelandRateTypeFrom(new URLSearchParams(initialQueryString ?? '').get('rateType')) : '')
+  const [rateCurrency,setRateCurrency] = useState(() => localCurrencyFrom(new URLSearchParams(initialQueryString ?? '').get('rateCurrency')))
+  const [rateCap,setRateCap] = useState(() => new URLSearchParams(initialQueryString ?? '').get('rateCap') || '')
+  const restoreRates = (params:URLSearchParams) => {
+    setRateType(IrelandRateTypeFrom(params.get('rateType')))
+    setRateCurrency(localCurrencyFrom(params.get('rateCurrency')))
+    setRateCap(params.get('rateCap') || '')
+  }
   useEffect(() => {
     if (!isIrelandExplorer) return
-    setMonth(travelMonth(new URLSearchParams(window.location.search).get('travelMonth')) || initialTravelMonth)
+    const params = new URLSearchParams(window.location.search)
+    setMonth(travelMonth(params.get('travelMonth')) || initialTravelMonth)
+    restoreRates(params)
     setInitialMonthLoaded(true)
   }, [initialTravelMonth, isIrelandExplorer])
   const [sort, setSort] = useState(initialQuery.sort)
@@ -112,13 +124,36 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   }
 
   function change(key: keyof Filters, value: string) { setFilters(current => ({...current, [key]: value})); setVisibleCount(24) }
-  const filtered = useMemo(() => filterCourses(courses,filters,origin,sort,isIrelandExplorer ? "" : month), [courses,filters,origin,sort,month,isIrelandExplorer])
+  const rateResults = useMemo(() => {
+    if (!isIrelandExplorer || (!rateType && !isAffordableLinks)) return null
+    const cap = strictCap(rateCap);
+    return new Map(courses.map(c => {
+      const types = rateType ? [rateType] : irelandRateTypes.map(([key])=>key)
+      const matched = types.flatMap(type=>matchingIrelandRates(c.id,type,month,cap,rateCurrency).map(r=>({...r,type})))
+      return [c.id, matched.filter(r => (!filters.price || irelandRateBandMatch(r, filters.price.length,rateCurrency)) && (!isAffordableLinks||(!r.fallback&&r.high<=100)))]
+    }))
+  }, [courses,isIrelandExplorer,rateType,month,rateCap,rateCurrency,filters.price,isAffordableLinks])
+  const filtered = useMemo(() => {
+    if (!rateResults) return filterCourses(courses,filters,origin,sort,isIrelandExplorer ? "" : month)
+    const result=filterCourses(courses.filter(c=>rateResults.get(c.id)?.length),{...filters,price:''},origin,sort==='price'?'name':sort)
+    // Never rank sterling and euro prices as if they were interchangeable.
+    if(sort==='price') result.sort((a,b)=>{
+      const ra=rateResults.get(a.id)![0], rb=rateResults.get(b.id)![0]
+      return ra.currency.localeCompare(rb.currency)||Math.min(...rateResults.get(a.id)!.map(r=>r.low))-Math.min(...rateResults.get(b.id)!.map(r=>r.low))
+    })
+    return result
+  }, [courses,filters,origin,sort,month,isIrelandExplorer,rateResults])
   const returnParams = new URLSearchParams()
   for (const [key, value] of Object.entries(filters)) {
     const isDefaultRadius = key === 'radius' && initialRadiusKm && value === String(initialRadiusKm)
     if (value && !isDefaultRadius) returnParams.set(key, value)
   }
   if (month) returnParams.set('travelMonth', month)
+  if (isIrelandExplorer && (rateType || isAffordableLinks)) {
+    if (rateType) returnParams.set('rateType',rateType)
+    if(rateCurrency==='£') returnParams.set('rateCurrency','GBP')
+    if(strictCap(rateCap)!==null) returnParams.set('rateCap',rateCap)
+  }
   const originMatchesDefault = origin && initialOrigin && origin[0] === initialOrigin[0] && origin[1] === initialOrigin[1]
   if (origin && !originMatchesDefault) { returnParams.set('lat', String(origin[0])); returnParams.set('lng', String(origin[1])) }
   if (locationLabel && locationLabel !== originName) returnParams.set('location', locationLabel)
@@ -154,6 +189,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
 
       setRestoringFromHistory(true)
       if (travelOptions || isIrelandExplorer) setMonth(travelMonth(params.get('travelMonth')))
+      if(isIrelandExplorer) restoreRates(params)
       setFilters({
         ...empty,
         search: params.get('search') || '',
@@ -188,7 +224,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const access = ['Everyday', 'Weekdays', 'Weekend', 'Limited Access', ...new Set(courses.map(c => c.independent_guest_days?.trim()).filter((x): x is string => Boolean(x) && !['Everyday','Weekdays','Weekend','Weekends','Limited','Limited Access'].includes(x!))) ]
   const holes = [...new Set(courses.map(c => c.holes).filter((x): x is number => x != null))].sort((a,b)=>a-b)
   const regionPlural = regionLabel.toLowerCase() === 'county' ? 'counties' : `${regionLabel.toLowerCase()}s`
-  function clear() { setMonth(""); setFilters({...empty, radius: initialOrigin && initialRadiusKm ? String(initialRadiusKm) : ''}); setOrigin(initialOrigin || null); setPlace(''); setLocationLabel(originName); setSelectedBase(baseLocations.some(base => base.name === originName) ? originName : ''); setLocationError(''); setSort(initialOrigin ? 'distance' : pricingFocus ? 'price' : 'name'); setVisibleCount(24) }
+  function clear() { setMonth(""); setRateType(""); setRateCurrency("€"); setRateCap(""); setFilters({...empty, radius: initialOrigin && initialRadiusKm ? String(initialRadiusKm) : ''}); setOrigin(initialOrigin || null); setPlace(''); setLocationLabel(originName); setSelectedBase(baseLocations.some(base => base.name === originName) ? originName : ''); setLocationError(''); setSort(initialOrigin ? 'distance' : pricingFocus ? 'price' : 'name'); setVisibleCount(24) }
   function located(point: [number,number], label: string, baseName = '') { setOrigin(point); setLocationLabel(label); setSelectedBase(baseName); setFilters(current => ({...current, radius: current.radius || '50'})); setSort('distance'); setLocationError(''); setVisibleCount(24); setBusy(false) }
   function chooseBase(name: string) {
     setSelectedBase(name)
@@ -228,7 +264,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const typeChoices = optionNames(types)
   const holesChoices = holes.map(x=>({value:String(x),label:`${x} holes`}))
   const accessChoices = access.map(x=>({value:x,label:x==='Weekend'?'Weekends':x==='Everyday'?'Every day':x}))
-  const activeFilters = [filters.area, filters.price, filters.courseType, filters.holes, filters.county, filters.when, filters.radius, locationLabel, sort !== 'name' && sort, view === 'map' && view].filter(Boolean).length
+  const activeFilters = [rateType, strictCap(rateCap), filters.area, filters.price, filters.courseType, filters.holes, filters.county, filters.when, filters.radius, locationLabel, sort !== 'name' && sort, view === 'map' && view].filter(Boolean).length
   const filterUsageNote = 'Weekday and weekend filters include courses with everyday visitor access. Tee times remain subject to club availability and competitions.'
 
   function distanceOptions(mobile = false) {
@@ -243,7 +279,26 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     return <button type="button" aria-pressed={view==='map'} onClick={()=>setView(current=>current==='map'?'list':'map')} className={`rounded-full border px-5 py-2.5 text-sm font-semibold ${view==='map'?'bg-emerald-800 text-white':'border-emerald-800 text-emerald-800'}`}>{view==='map'?'Hide map':'Show map'}</button>
   }
 
-  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={!isIrelandExplorer && month ? {month, price: c.portugalPrices?.[month]} : undefined} irelandTravelMonth={isIrelandExplorer && month ? month : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
+  const rateControls = (mobile = false) => isIrelandExplorer && <fieldset className="mb-3 grid gap-2 rounded-xl border border-emerald-100 bg-white p-3 sm:grid-cols-2">
+    <legend className="px-1 text-sm font-bold text-emerald-950">Green-fee filters</legend>
+    <label className="text-sm font-semibold">Rate type<select className={mobile ? `${control} min-h-11 max-md:text-base` : control} value={rateType} onChange={event=>{const next=IrelandRateTypeFrom(event.target.value);setRateType(next);if(!next&&!isAffordableLinks)setRateCap('');setVisibleCount(24)}}>
+      <option value="">{isAffordableLinks?'Any qualifying rate':'General price guide'}</option>{irelandRateTypes.map(([key,label])=><option value={key} key={key}>{label}</option>)}
+    </select></label>
+    {(rateType || isAffordableLinks) && <>
+      <label className="text-sm font-semibold">Currency for price limits<select className={control} value={rateCurrency==='£'?'GBP':'EUR'} onChange={event=>{setRateCurrency(localCurrencyFrom(event.target.value));change('price','')}}><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
+      <label className="text-sm font-semibold">Maximum price (optional)<input className={control} type="number" inputMode="decimal" min="0.01" max="9999" step="0.01" value={rateCap} onChange={event=>{setRateCap(event.target.value);setVisibleCount(24)}} /></label>
+      <p className="self-end text-xs leading-5 text-slate-600">Matches published rates{month?' for your selected month where dates are confirmed':''}. Dated booking examples and unconfirmed rates do not count towards a price limit.</p>
+    </>}
+  </fieldset>
+  const rateCardProps = (id:number) => {
+    const matches=rateResults?.get(id);
+    return matches?.length ? {irelandSelectedRate:{
+      label:irelandRateTypes.find(([value]) => value===rateType)?.[1] ?? 'Qualifying rates',
+      period: matches.every(r=>r.period && r.period===matches[0].period) ? matches[0].period : undefined,
+      amount:[...new Set(matches.map(r=>formatIrelandRate(r)+(rateType?'':(' '+(irelandRateTypes.find(([value])=>value===r.type)?.[1]??'').toLowerCase()))+(r.fallback?' (2026 rates)':'')))].join(' · ')
+    }} : {};
+  }
+  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} {...rateCardProps(c.id)} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={!isIrelandExplorer && month ? {month, price: c.portugalPrices?.[month]} : undefined} irelandTravelMonth={isIrelandExplorer && month ? month : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
   return <div>
     {compactMobile && <div className="mb-3 space-y-3 md:hidden">
       <Link href={plannerHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-900 px-4 text-sm font-semibold text-white no-underline hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
@@ -273,7 +328,8 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pb-4">
             <div className="grid gap-3">
               {(countryQuery !== 'ireland' || areaChoices.length > 1) && select('Area','area',areaChoices,true)}
-              {select('Price band','price',priceChoices,true)}
+              {rateControls(true)}
+              {select('Price band','price',(rateType || isAffordableLinks) ? availablePriceBands.map(b=>({value:b.value,label:irelandRateBandLabel(b.value.length,rateCurrency)})) : priceChoices,true)}
               {!hideCourseType && select('Course type','courseType',typeChoices,true)}
               {select('Holes','holes',holesChoices,true)}
               {select('Visitor access','when',accessChoices,true)}
@@ -285,7 +341,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
               <div>{mapControl()}</div>
             </div>
             {pricingNotice && <p className="text-xs leading-5 text-slate-600"><strong>Price guide:</strong> {pricingNotice}</p>}
-            <p className="text-xs leading-5 text-slate-600">{isIrelandExplorer ? "Price filters use the course’s general budget band. Look at each course card for your selected month." : "Price bands can vary by month and tee time."} {filterUsageNote}</p>
+            <p className="text-xs leading-5 text-slate-600">{isIrelandExplorer ? "Select a rate type to filter with published prices instead of the general budget band." : "Price bands can vary by month and tee time."} {filterUsageNote}</p>
           </div>
           <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">Matching courses: {filtered.length}</p>
           <div className="grid shrink-0 grid-cols-[auto_1fr] gap-3 border-t border-emerald-900/10 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
@@ -298,14 +354,15 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     <div className={`mb-5 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 lg:p-5 ${compactMobile ? 'hidden md:block' : ''}`}>
       {monthOptions && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
         <PortugalTravelMonth months={monthOptions} value={month} onChange={changeTravelMonth} />
-        <p className="text-xs leading-5 text-emerald-950">{isIrelandExplorer ? "Course cards show checked rates for your month where available. Price filters use general budget bands." : "Compare visitor green-fee bands for your month. Rates can change within a month and by tee time."} {month && <Link className="font-semibold underline" href={plannerHref}>Use this month in the trip planner</Link>}</p>
+        <p className="text-xs leading-5 text-emerald-950">{isIrelandExplorer ? "Choose a rate type to filter by the published price for that rate. General price guide uses indicative budget bands." : "Compare visitor green-fee bands for your month. Rates can change within a month and by tee time."} {month && <Link className="font-semibold underline" href={plannerHref}>Use this month in the trip planner</Link>}</p>
       </div>}
-      {pricingFocus && <div className="mb-5"><h2 className="text-xl font-bold text-slate-900">Choose your visitor price band</h2><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>change('price','')} aria-pressed={!filters.price} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${!filters.price?'bg-emerald-800 text-white':'border-slate-300'}`}>All prices</button>{availablePriceBands.map(b=><button key={b.value} type="button" onClick={()=>change('price',b.value)} aria-pressed={filters.price===b.value} className={`rounded-xl border px-4 py-3 text-left text-sm ${filters.price===b.value?'bg-emerald-800 text-white':'border-slate-300'}`}><strong className="block">{b.value}</strong><span className="mt-1 block text-xs">{b.range}</span></button>)}</div></div>}
+      {rateControls()}
+      {pricingFocus && <div className="mb-5"><h2 className="text-xl font-bold text-slate-900">Choose your visitor price band</h2><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>change('price','')} aria-pressed={!filters.price} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${!filters.price?'bg-emerald-800 text-white':'border-slate-300'}`}>All prices</button>{availablePriceBands.map(b=><button key={b.value} type="button" onClick={()=>change('price',b.value)} aria-pressed={filters.price===b.value} className={`rounded-xl border px-4 py-3 text-left text-sm ${filters.price===b.value?'bg-emerald-800 text-white':'border-slate-300'}`}><strong className="block">{(rateType || isAffordableLinks) ? rateCurrency.repeat(b.value.length) : b.value}</strong><span className="mt-1 block text-xs">{(rateType || isAffordableLinks) ? irelandRateBandLabel(b.value.length,rateCurrency) : b.range}</span></button>)}</div></div>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm font-semibold text-slate-700">Search courses, towns or {regionPlural}<input className={control} value={filters.search} onChange={e=>change('search',e.target.value)} placeholder="Course name or location" /></label>
         {showCounty && select(regionLabel,'county',optionNames(counties))}
         {compactMobile && filters.area && select('Area','area',areaChoices)}
-        {!pricingFocus && select('Price','price',priceChoices)}
+        {!pricingFocus && select('Price','price',(rateType || isAffordableLinks) ? availablePriceBands.map(b=>({value:b.value,label:irelandRateBandLabel(b.value.length,rateCurrency)})) : priceChoices)}
         {!hideCourseType && select('Course type','courseType',typeChoices)}
         {select('Holes','holes',holesChoices)}
         {select('When can you play?','when',accessChoices)}
@@ -317,7 +374,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       {initialRadiusKm && <p className="mt-3 text-xs leading-5 text-slate-500">This guide covers courses within {initialRadiusKm} km of {originName}. Distance filters refine this guide; for other locations, use <a className="font-semibold text-emerald-800 underline" href={`/filters?country=${encodeURIComponent(countryName)}`}>{countryName} advanced search</a>.</p>}
       <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">Showing <strong>{filtered.length}</strong> of {courses.length} golf courses in {countyName}.</p>
     </div>
-    {filtered.length===0 ? <div className="rounded-3xl bg-white p-6 text-center">No courses match these filters. Try clearing a filter.</div> : <>{view==='map' && <div className="mb-5"><CountyCourseMap courses={!isIrelandExplorer && month ? filtered.map(c => ({...c, price_range: c.portugalPrices?.[month] ? travelBandLabel(c.portugalPrices[month]) : null})) : filtered} initialCenter={initialCenter}/></div>}{groups ? <div className="space-y-8">{groups.map(group => {
+    {filtered.length===0 ? <div className="rounded-3xl bg-white p-6 text-center">{(rateType || isAffordableLinks) ? 'No confirmed published rates match. Try a different month, rate type or price limit.' : 'No courses match these filters. Try clearing a filter.'}</div> : <>{view==='map' && <div className="mb-5"><CountyCourseMap courses={!isIrelandExplorer && month ? filtered.map(c => ({...c, price_range: c.portugalPrices?.[month] ? travelBandLabel(c.portugalPrices[month]) : null})) : rateResults ? filtered.map(c=>({...c,price_range:rateCardProps(c.id).irelandSelectedRate?.amount??null})) : filtered} initialCenter={initialCenter}/></div>}{groups ? <div className="space-y-8">{groups.map(group => {
       const matches = filtered.filter(c=>group.counties.some(county=>county.toLowerCase()===c.region?.trim().toLowerCase()))
       if (!matches.length) return null
       return <section key={group.key} id={group.key} className="scroll-mt-24"><div className="mb-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-6"><p className="text-xs font-semibold text-emerald-700">{matches.length} links courses</p><h2 className="mt-1 text-xl font-bold text-slate-900">{group.name}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{group.description}</p>{group.key==='dublin-east' && <a href="/links-golf-near-dublin" className="mt-3 inline-block text-sm font-semibold text-emerald-800">Staying in Dublin? See Links Golf Near Dublin →</a>}</div>{renderCards(matches)}</section>
