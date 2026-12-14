@@ -1,3 +1,4 @@
+import { irelandVerifiedFeeData, irelandVerifiedFeeSections } from "@/lib/ireland-visitor-profiles";
 import IrelandDetailMonth from "./IrelandDetailMonth";
 import { irelandMonthPrice, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { formatIrelandRateBand, matchingIrelandRates } from "@/lib/ireland-rate-filter";
@@ -31,21 +32,22 @@ const doonbegGuide = {
 } as const;
 const doonbegMain = { label:"Main season", dates:"Booking examples in April, July and September 2027; not a season tariff.", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" };
 export function hasIrelandCoursePricing(id:number) {
- const data = rates[String(id)];
+ const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
 }
 
 export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:number;month?:string;seasonNotes?: readonly string[]}){
- const data = rates[String(id)];
+ const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  if(!data)return null;
  const selected = month ? irelandMonthPrice(id,month) : null;
  const closure = month ? irelandVisitorClosure(id,month) : null;
+ const verifiedSeasons = irelandVerifiedFeeSections(id);
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const selectedDoonbegGuide = doonbegExamplesOnly ? doonbegGuide[month as keyof typeof doonbegGuide] : undefined;
  const shownDoonbegGuide = selectedDoonbegGuide ?? doonbegMain;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
- const unassignedTwilight = twilight.filter(row=>twilightSeason(row,data.slots)===-1);
+ const unassignedTwilight = verifiedSeasons ? [] : twilight.filter(row=>twilightSeason(row,data.slots)===-1);
  const selectedTwilight = selected && !closure?.full && !data.held
    ? [...new Set(matchingIrelandRates(id,"twilight",month).map(formatIrelandRateBand))].join(" / ")
    : "";
@@ -77,6 +79,23 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
   </div> : <>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       {seasons.map((name,i)=>{
+        const verified = verifiedSeasons?.[i];
+        if (verified) {
+          return <section key={name} className="min-w-0 rounded-xl border border-emerald-100 bg-white p-3">
+            <h3 className="font-bold text-emerald-950">{name}</h3>
+            <p className="mt-1 text-xs text-slate-600">{verified.dateLabel}</p>
+            {verified.coverageNote && <p className="mt-1 text-xs text-slate-600">{verified.coverageNote}</p>}
+            <dl className="mt-2 divide-y divide-emerald-50">
+              {verified.periods.map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+                <dt className="text-slate-700">{row.label}</dt><dd className="text-right font-semibold text-emerald-950">
+                  {row.weekday===row.weekend ? row.weekday ?? null : <><span className="block">Weekday {row.weekday??"N/A"}</span><span className="block">Weekend {row.weekend??"N/A"}</span></>}
+                  {row.twilight&&<span className="block">Twilight {row.twilight}</span>}
+                </dd>
+              </div>)}
+              {!verified.periods.some(p=>p.twilight) && <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt className="text-slate-700">Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified twilight rate for this season">N/A</dd></div>}
+            </dl>
+          </section>;
+        }
         const rows: { label:string; entries:Entry[] }[] = [
           {label:"Weekday",entries:data.slots[i*2]},
           {label:"Weekend",entries:data.slots[i*2+1]},

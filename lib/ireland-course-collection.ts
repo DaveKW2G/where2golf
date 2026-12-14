@@ -1,3 +1,4 @@
+import { irelandVerifiedVisitorProfile } from "./ireland-visitor-profiles";
 import { rosslareOldHandicapTables } from "./rosslare-old-visitor";
 import { portugalCourseDifficulty, type PortugalArtwork, type PortugalTee } from "./portugal-course-summary";
 
@@ -63,6 +64,17 @@ pilots[201] = {county:"wexford",course:{
 }};
 export function irelandCourseCollection(id: number, region?: string | null) {
   const county = region?.trim().toLowerCase().replace(/^(county\s+|co\.?\s+)/, "");
+  const verified=irelandVerifiedVisitorProfile(id,region??null);
+  if (verified) {
+    const tees=verified.tees.map(([tee,gender,yards,rating,slope,par])=>({
+      tee,gender,rating,slope,par,routing:verified.routing,holes:verified.holes,distance:yards===null?null:yards*0.9144,
+    }));
+    return {
+      artwork:verified.artwork,source:verified.ratingsSource,ratingsSourceLabel:verified.ratingsSourceLabel,
+      jurisdiction:verified.jurisdiction,par:verified.par,defaultTee:verified.defaultTee,tees,
+      difficulty:portugalCourseDifficulty(tees.find(tee=>tee.gender==="men"&&tee.tee===verified.defaultTee)),
+    };
+  }
   const pilot = pilots[id];
   return pilot?.county === county ? pilot?.course ?? null : null;
 }

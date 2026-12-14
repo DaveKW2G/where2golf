@@ -1,3 +1,4 @@
+import { irelandVerifiedVisitorProfile } from "@/lib/ireland-visitor-profiles";
 import Image from "next/image";
 
 const courseIllustrations: Record<number, { src: string; alt: string; position: string }> = {
@@ -16,7 +17,11 @@ const courseIllustrations: Record<number, { src: string; alt: string; position: 
   205: { src: "/course-art/ireland-strandhill-v1.webp", alt: "Illustration of Strandhill Golf Club with Knocknarea and its summit cairn beyond the links", position: "center 36%" },
 };
 
-export function hasIrelandCourseIllustration(id:number) { return Boolean(courseIllustrations[id]); }
+function resolvedIllustration(id:number) {
+  const art=irelandVerifiedVisitorProfile(id)?.artwork;
+  return art ? {src:art.url,alt:art.alt,position:art.position} : courseIllustrations[id];
+}
+export function hasIrelandCourseIllustration(id:number) { return Boolean(resolvedIllustration(id)); }
 
 function Tree({ x, y, height, color }: { x: number; y: number; height: number; color: string }) {
   return <g transform={`translate(${x} ${y}) scale(${height / 60})`}>
@@ -27,7 +32,7 @@ function Tree({ x, y, height, color }: { x: number; y: number; height: number; c
 
 export default function IrelandCourseArt({ id, type, large = false, fill = false }: { id: number; type?: string | null; large?: boolean; fill?: boolean }) {
   const frame = `relative w-full overflow-hidden bg-emerald-50 ${fill ? "h-full" : large ? "aspect-[2.4] sm:aspect-[3.1]" : "aspect-[3.1]"}`;
-  const illustration = courseIllustrations[id];
+  const illustration = resolvedIllustration(id);
   if (illustration) {
     return <div className={frame}>
       <Image src={illustration.src} alt={illustration.alt} fill

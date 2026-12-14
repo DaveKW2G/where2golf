@@ -1,3 +1,4 @@
+import { irelandVerifiedCalendarRows } from "./ireland-visitor-profiles";
 import { doonbegClosures } from "./doonbeg-visitor";
 import { irelandBandSpan, irelandSymbolBand } from "./ireland-price-bands";
 import rows from "./ireland-course-calendar.json";
@@ -6,7 +7,7 @@ type Slot = "weekday" | "weekend";
 type Row = [Slot, "€" | "£", number, number, string, string, number, number, number, "p" | "d" | "c"];
 const data=rows as unknown as Record<string,Row[]>;
 function courseRows(id:number):Row[]{
- const listed=data[String(id)]??[];
+ const listed=irelandVerifiedCalendarRows(id)??data[String(id)]??[];
  if(id!==99) return listed;
  return [...listed,...doonbegClosures.flatMap(([from,to])=>(["weekday","weekend"] as const).map((slot):Row=>[slot,"€",0,0,from,to,0,0,0,"c"]))];
 }

@@ -1,3 +1,4 @@
+import { irelandVerifiedVisitorProfile } from "@/lib/ireland-visitor-profiles";
 import { rosslareOldFacilities, rosslareOldBooking } from "@/lib/rosslare-old-visitor";
 import { rcdAmenities, rcdEnquiry } from "@/lib/royal-county-down-visitor";
 import { doonbegAmenities, doonbegBooking } from "@/lib/doonbeg-visitor";
@@ -886,9 +887,10 @@ export default async function CoursePage({
   }
 
   const websiteUrl = getWebsiteUrl(course.website);
+  const verifiedVisitor = isIreland ? irelandVerifiedVisitorProfile(course.id,course.region) : null;
 
   const directionsQuery = encodeURIComponent(
-    `${course.course_name}, ${course.town}, ${course.region}, ${country}`,
+    verifiedVisitor ? `${course.course_name}, ${verifiedVisitor.address}` : `${course.course_name}, ${course.town}, ${course.region}, ${country}`,
   );
 
   const directionsUrl =
@@ -906,9 +908,10 @@ export default async function CoursePage({
   const doonbeg = isIreland && course.id === 99;
   const rcd = course.id === 112 && irelandCollection?.jurisdiction === "northern-ireland";
   const rosslareOld = isIreland && course.id === 201 && Boolean(irelandCollection);
-  const visitorPilot = doonbeg || rcd || rosslareOld;
+  const visitorPilot = doonbeg || rcd || rosslareOld || Boolean(verifiedVisitor);
   const accessLabel = closure
     ? doonbeg && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
+    : verifiedVisitor ? verifiedVisitor.access
     : oldHead ? "Seasonal visitor access"
     : getAccessLabel(course.independent_guest_days, country);
 
@@ -934,7 +937,7 @@ export default async function CoursePage({
         : `Guest access, handicap information and nearby Swiss golf courses for ${course.course_name} on GuestPlayGolf.`,
     address: {
       "@type": "PostalAddress",
-      streetAddress: course.full_address || undefined,
+      streetAddress: verifiedVisitor ? verifiedVisitor.address : course.full_address || undefined,
       addressLocality: course.town,
       addressRegion: regionName,
       addressCountry: isIreland ? "IE" : isPortugal ? "PT" : "CH",
@@ -1057,6 +1060,13 @@ export default async function CoursePage({
               <p className="font-semibold text-emerald-950">Championship Links · 2027 visitor requests: 19 April to 15 October.</p>
               <p className="mt-1 text-slate-700">Limited visitor times on Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>
             </div>}
+          {verifiedVisitor && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
+              <p className="font-semibold text-emerald-950">{verifiedVisitor.visitorHeading}</p>
+              <p className="mt-1 text-slate-700">{verifiedVisitor.visitorAccess}</p>
+              {verifiedVisitor.visitorTerms && <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Visitor requirements</summary>
+                <p className="mt-2">{verifiedVisitor.visitorTerms}</p>
+              </details>}
+            </div>}
           {rosslareOld && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
               <p className="font-semibold text-emerald-950">The Old Course · 18-hole championship links.</p>
               <p className="mt-1 text-slate-700">Handicap limit: men 28, women 36, or an equivalent standard of play if you do not have an official handicap.</p>
@@ -1104,7 +1114,7 @@ export default async function CoursePage({
                       {accessLabel}
                     </span>}
 
-                    {!rosslareOld && shouldShowIrelandHandicap(course.max_handicap) && (
+                    {!rosslareOld && !verifiedVisitor && shouldShowIrelandHandicap(course.max_handicap) && (
                       <span className="rounded-full bg-blue-100 px-3 py-1 text-[12px] font-medium text-blue-800">
                         Max Handicap {course.max_handicap}
                       </span>
@@ -1144,6 +1154,7 @@ export default async function CoursePage({
             {rcd && <CourseFacilities known={rcdAmenities}
               notes={{warm_up_area:"Staffed warm-up area; the club arranges transport.",caddies:"At least one caddie or forecaddie per group.",forecaddies:"The club arranges one if you have not pre-booked a caddie."}} />}
             {rcd && <p className="border-b border-slate-200 px-5 py-3 text-sm text-slate-600 lg:col-span-2 lg:px-8">The club does not accommodate golf buggies.</p>}
+            {verifiedVisitor && <CourseFacilities known={verifiedVisitor.facilities} notes={verifiedVisitor.facilityNotes} />}
             {rosslareOld && <CourseFacilities known={rosslareOldFacilities}
               notes={{driving_range:"Six covered bays; iron practice and outdoor grass areas in suitable conditions.",putting_green:"Three greens, including two by the clubhouse.",chipping_area:"Pitching practice.",available_buggy_hire:"Reserve in advance, subject to availability.",club_hire:"Rental sets from the pro shop.",golf_lessons:"PGA individual and group lessons, including indoors.",restaurant:"La Vista Café & Restaurant."}} />}
             {irelandInfo?.tees.length ? <details className="border-b border-slate-200 px-5 py-4 lg:col-span-2 lg:px-8">
@@ -1327,7 +1338,9 @@ export default async function CoursePage({
                     </h2>
 
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
-                      {oldHead
+                      {verifiedVisitor
+                        ? verifiedVisitor.overview
+                        : oldHead
                         ? course.notes.split("\n\nGPG Price Guide:")[0].replace(
                             "Visitor access is available during the playing season, with the course operating from late April through October.",
                             "The club’s published 2027 visitor season is 14 April to 31 October. The course is closed from 1 November 2026 through 13 April 2027.",
@@ -1534,8 +1547,8 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : null}
-        bookingLabel={rcd ? "Request a tee time" : undefined}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : verifiedVisitor?.bookingUrl ?? null}
+        bookingLabel={rcd ? "Request a tee time" : verifiedVisitor?.bookingLabel}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
         directionsUrl={directionsUrl}

@@ -3,6 +3,7 @@
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
+import { irelandVerifiedCompactBand, irelandVerifiedVisitorProfile } from '@/lib/ireland-visitor-profiles'
 import { irelandCourseCollection } from '@/lib/ireland-course-collection'
 import IrelandCourseArt, { hasIrelandCourseIllustration } from '@/components/IrelandCourseArt'
 import { irelandClosureDate, irelandMonthPrice, irelandVisitorClosure } from '@/lib/ireland-course-calendar'
@@ -233,8 +234,10 @@ export default function CourseCard({
   const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month || irelandTravelMonth)
 
   const closure = isIreland ? irelandVisitorClosure(id, irelandTravelMonth) : null
+  const verifiedVisitor = isIreland ? irelandVerifiedVisitorProfile(id,region??null) : null;
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL
     : closure ? (id===99 && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through))
+    : verifiedVisitor ? verifiedVisitor.access
     : isIreland && id === 103 ? "Seasonal visitor access"
     : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
@@ -373,7 +376,7 @@ export default function CourseCard({
     const collection = isIreland ? irelandCourseCollection(id, region) : null
     const travelPrice = portugalTravel?.price
     const irelandPrice = isIreland && irelandTravelMonth ? irelandMonthPrice(id, irelandTravelMonth) : null
-    const displayedBand = irelandPrice ? irelandPrice.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
+    const displayedBand = irelandPrice ? irelandPrice.band : verifiedVisitor ? irelandVerifiedCompactBand(verifiedVisitor) : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
     const facts = [
       holes ? `${holes} holes` : null,
       (portugalSummary?.par ?? collection?.par ?? irelandInfo?.par) ? `Par ${portugalSummary?.par ?? collection?.par ?? irelandInfo?.par}` : null,

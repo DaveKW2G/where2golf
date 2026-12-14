@@ -1,3 +1,4 @@
+import { irelandVerifiedFeeData, irelandVerifiedCalendarRows } from "./ireland-visitor-profiles";
 import { irelandBandLimits, irelandBandSpan } from "./ireland-price-bands";
 import fees from "./ireland-course-fees.json";
 import calendar from "./ireland-course-calendar.json";
@@ -50,9 +51,9 @@ function periodForMonth(fee: Fee, month: string) {
 }
 export function publishedIrelandRates(id: number, type: IrelandRateType, month = ""): Price[] {
  if (month && !/^\d{4}-(0[1-9]|1[0-2])$/.test(month)) return [];
- const card = data[String(id)];
+ const card: FeeCard | undefined = irelandVerifiedFeeData(id)??data[String(id)];
  if (!card || card.held) return [];
- const calendarRows = months[String(id)] ?? [];
+ const calendarRows = irelandVerifiedCalendarRows(id)??months[String(id)]??[];
  if (month && irelandVisitorClosure(id,month)?.full) return [];
  // Match only the appropriate low-season entries against explicitly applicable
  // published calendar rows. Date observations and closures are not tariffs.
