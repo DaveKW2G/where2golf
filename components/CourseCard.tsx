@@ -3,6 +3,7 @@
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
+import { irelandCourseCollection } from '@/lib/ireland-course-collection'
 import IrelandCourseArt from '@/components/IrelandCourseArt'
 import { irelandClosureDate, irelandMonthPrice, irelandVisitorClosure } from '@/lib/ireland-course-calendar'
 import { irelandCardSummary, irelandCardTone } from '@/lib/ireland-card-summary'
@@ -367,22 +368,23 @@ export default function CourseCard({
 
   if (isPortugal || isIreland) {
     const irelandInfo = isIreland ? irelandCardSummary(id) : null
+    const collection = isIreland ? irelandCourseCollection(id) : null
     const travelPrice = portugalTravel?.price
     const irelandPrice = isIreland && irelandTravelMonth ? irelandMonthPrice(id, irelandTravelMonth) : null
     const displayedBand = irelandPrice ? irelandPrice.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
     const facts = [
       holes ? `${holes} holes` : null,
-      (portugalSummary?.par ?? irelandInfo?.par) ? `Par ${portugalSummary?.par ?? irelandInfo?.par}` : null,
+      (portugalSummary?.par ?? collection?.par ?? irelandInfo?.par) ? `Par ${portugalSummary?.par ?? collection?.par ?? irelandInfo?.par}` : null,
       course_type,
     ].filter(Boolean).join(" · ")
-    const difficulty = portugalSummary?.difficulty
+    const difficulty = portugalSummary?.difficulty ?? collection?.difficulty
     const action = "inline-flex min-h-11 items-center justify-center gap-1 rounded-lg px-2 py-2 text-center text-xs font-semibold no-underline sm:px-3"
     const secondary = `${action} border border-emerald-900/10 bg-[#f4f7f1] text-emerald-900 hover:bg-emerald-50`
     const primary = `${action} bg-emerald-900 text-white hover:bg-emerald-800`
     return (
-      <article className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${isIreland ? `border-t-4 ${irelandCardTone(course_type)}` : ""}`}>
+      <article className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${isIreland && !collection ? `border-t-4 ${irelandCardTone(course_type)}` : ""}`}>
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
-          {isIreland ? <IrelandCourseArt id={id} type={course_type} /> : <PortugalSearchCardArt artwork={portugalSummary?.artwork} />}
+          {isIreland && !collection ? <IrelandCourseArt id={id} type={course_type} /> : <PortugalSearchCardArt artwork={collection?.artwork ?? portugalSummary?.artwork} />}
           <div className="space-y-1 px-3 py-3 sm:px-4">
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
@@ -391,7 +393,7 @@ export default function CourseCard({
               {!portugalClosed && !closure?.full && !irelandSelectedRate && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
               {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed || closure ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
-                <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
+                <span title={collection ? "Indicative difficulty from the men’s Gold tees" : "Indicative difficulty from the default tees"} className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
                   <span aria-hidden="true" className="inline-flex gap-0.5">
                     {[1,2,3,4,5].map(level => <span key={level} className={`h-2 w-[3px] rounded-sm ${level <= difficulty ? 'bg-emerald-700' : 'bg-slate-300'}`} />)}
                   </span>

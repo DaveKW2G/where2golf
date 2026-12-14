@@ -1,11 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalTee } from "@/lib/portugal-course-summary";
+import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalArtwork, type PortugalTee } from "@/lib/portugal-course-summary";
 import { portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalObservedBandFees, portugalBandLabel, isPortugal2026Fee, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
-type Props = { profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
+type Props = { collection?: { artwork: PortugalArtwork; source: string; defaultTee: string; par: number }; profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
 type Tee = PortugalTee;
 type Fee = PortugalFee;
 export type Profile = { artworkUrl: string | null; bookingUrl: string | null; tees: readonly Tee[]; amenities: readonly string[]; fees: readonly Fee[] };
@@ -25,14 +25,14 @@ export default function PortugalCourseProfile(p:Props){
  const [routing,setRouting]=useState(routes[0]??"");
  const [gender,setGender]=useState("men");
  const [yards,setYards]=useState(false);
- const [selectedTee,setSelectedTee]=useState("yellow");
+ const [selectedTee,setSelectedTee]=useState(p.collection?.defaultTee ?? "yellow");
  const routeTees=tees.filter(t=>t.routing===routing);
  const selected=routeTees.filter(t=>t.gender===gender);
  const rows=selected.length?selected:routeTees.filter(t=>t.gender==="unspecified");
  const active=rows.find(t=>t.tee===selectedTee)||rows[0];
- const par=active?.par??routeTees[0]?.par;
+ const par=active?.par??routeTees[0]?.par??p.collection?.par;
  const rating=portugalCourseDifficulty(active);
- const artwork=portugalCourseArtwork(p.id,profile?.artworkUrl);
+ const artwork=p.collection?.artwork ?? portugalCourseArtwork(p.id,profile?.artworkUrl);
  const hasArtwork=Boolean(artwork);
  const type=p.id===492?"Links-style":p.type||"N/A";
  const cats=["high_season","mid_season","low_season","twilight"];
@@ -40,7 +40,7 @@ export default function PortugalCourseProfile(p:Props){
  for(const k of ["weekday","weekend","off_season","standard_visitor"])if(profile?.fees.some(f=>f.category===k&&f.band)||(!profile&&k==="standard_visitor"))cats.push(k);
  const feeHoles=active?.holes??p.holes;
  const show2026Guide=usesPortugal2026FeeGuide(profile?.fees??[],feeHoles);
- const observed=portugalObservedBandFees(profile?.fees??[],p.priceDate,feeHoles);
+ const observed=p.collection ? [] : portugalObservedBandFees(profile?.fees??[],p.priceDate,feeHoles);
  const feeRows=cats.map(k=>{
    const all=profile?.fees.filter(f=>f.category===k&&f.band&&!portugalBookingSampleDate(f))||[];
    const online=observed.filter(f=>f.category===k);
@@ -61,8 +61,8 @@ export default function PortugalCourseProfile(p:Props){
  <div className="relative flex min-w-0 flex-col self-stretch">
  <header className="relative mb-2 px-1 text-emerald-950 lg:absolute lg:left-[21px] lg:right-[21px] lg:top-[21px] lg:z-10 lg:m-0 lg:p-0 lg:text-[#fff4d8] lg:drop-shadow">
    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-     <span aria-label="Portugal" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>
-     Algarve collection · {p.town}
+     {p.collection ? <span aria-label="Ireland" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="flex-1 bg-[#169b62]"/><span className="flex-1 bg-white"/><span className="flex-1 bg-[#ff883e]"/></span> : <span aria-label="Portugal" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>}
+     {p.collection ? "Irish Collection" : "Algarve collection"} · {p.town}
    </div>
    <h1 className="mt-1 break-words font-serif text-2xl font-bold leading-tight sm:text-3xl">{p.name}</h1>
  </header>
@@ -80,9 +80,10 @@ export default function PortugalCourseProfile(p:Props){
  <div className="min-w-0"><h2 className="text-xl font-semibold text-slate-900">Tees & ratings</h2><div className="mt-2 flex flex-wrap gap-2">{[...new Set([p.access,p.season,p.distance].filter(Boolean))].map(v=><span key={v} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">{v}</span>)}</div>
  {tees.length>0?<><div className="my-3 flex flex-wrap gap-2"><div className="inline-flex rounded-lg bg-slate-100 p-1">{["men","women"].map(g=><button type="button" key={g} aria-pressed={gender===g} onClick={()=>setGender(g)} className={toggle(gender===g)}>{g==="men"?"Men’s ratings":"Women’s ratings"}</button>)}</div><div className="inline-flex rounded-lg bg-slate-100 p-1">{[false,true].map(y=><button type="button" key={String(y)} aria-pressed={yards===y} onClick={()=>setYards(y)} className={toggle(yards===y)}>{y?"Yards (yd)":"Metres (m)"}</button>)}</div>{routes.length>1&&<select aria-label="Course routing" value={routing} onChange={e=>setRouting(e.target.value)} className="max-w-full rounded-lg border px-2 py-2 text-sm">{routes.map(r=><option key={r} value={r}>{r||"9-hole loop"}</option>)}</select>}</div>
  <table className="w-full text-sm tabular-nums"><thead className="text-xs uppercase text-slate-500"><tr>{["Tee",yards?"Distance (yd)":"Distance (m)","Slope","Rating"].map(t=><th key={t} className="border-b px-1 py-2 text-right first:text-left">{t}</th>)}</tr></thead><tbody>{rows.map((t,i)=><tr key={i} className={"border-b text-slate-800 "+(active===t?"bg-emerald-50":"")}><td className="py-2"><button type="button" aria-pressed={active===t} onClick={()=>setSelectedTee(t.tee)} className="font-semibold"><span className="mr-2 inline-block h-3 w-3 rounded-full border border-slate-400" style={{background:colors[t.tee]||"#ddd"}}/>{label(t.tee)}</button></td><td className="text-right">{t.distance==null?missing:Math.round(t.distance*(yards?1.0936133:1)).toLocaleString("en-IE")}</td><td className="text-right">{t.slope??missing}</td><td className="text-right">{t.rating??missing}</td></tr>)}</tbody></table>
- <p className="mt-2 text-xs text-slate-500">{active?label(active.tee)+" tees · "+(active.gender==="unspecified"?"Unspecified":label(active.gender)+" ratings")+" · ":""}Select a tee to change the indicative GPG difficulty. Championship designation: N/A.</p>{!rows.length&&<p className="text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
+ <p className="mt-2 text-xs text-slate-500">{active?label(active.tee)+" tees · "+(active.gender==="unspecified"?"Unspecified":label(active.gender)+" ratings")+" · ":""}Select a tee to change the indicative GPG difficulty. {p.collection ? <a href={p.collection.source} className="font-semibold text-emerald-800 underline">USGA tee ratings</a> : "Championship designation: N/A."}</p>{!rows.length&&<p className="text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
 
  </div></section>
+ {!p.collection && <>
  <section className="border-b border-slate-200 px-4 py-4 lg:px-7">
  <h2 className="text-lg font-semibold text-slate-900">Green fees</h2>
  {p.closed ? <p className="mt-2 text-sm text-slate-600">No visitor green fees while the course is closed.</p> : headlineRows.length ? <>
@@ -102,5 +103,6 @@ export default function PortugalCourseProfile(p:Props){
  </> : <p className="mt-2 text-sm text-slate-600">Price band unavailable. Check with the club.</p>}
  </section>
  <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">{Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>{items.filter(a=>known.includes(a)).length?items.filter(a=>known.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-center gap-2 text-sm text-slate-700"><Icon name={a}/>{label(a)}</div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}</div></section>
+ </>}
  </>;
 }

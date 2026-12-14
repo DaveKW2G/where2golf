@@ -1,3 +1,4 @@
+import { irelandCourseCollection } from "@/lib/ireland-course-collection";
 import { irelandClosureDate, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import IrelandCourseFees, { hasIrelandCoursePricing } from "@/components/IrelandCourseFees";
 import IrelandCourseArt from "@/components/IrelandCourseArt";
@@ -733,6 +734,7 @@ export default async function CoursePage({
     permanentRedirect(`/courses/${encodeURIComponent(resolvedParams.id)}${irelandTravelMonth ? `?travelMonth=${irelandTravelMonth}` : ""}`);
   }
   const irelandInfo = isIreland ? irelandCardSummary(course.id) : null;
+  const irelandCollection = isIreland ? irelandCourseCollection(course.id) : null;
   const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
@@ -972,6 +974,16 @@ export default async function CoursePage({
               </div>
               <PortugalCourseProfile closed={portugalClosed} priceDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={portugalClosed ? PORTUGAL_CLOSED_LABEL : accessLabel} season={portugalClosed ? "" : course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
             </>
+          ) : irelandCollection ? (
+            <>
+              <div className="px-5 pt-5 lg:px-8">
+                <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
+              </div>
+              <PortugalCourseProfile collection={irelandCollection} closed={false} priceDate=""
+                profile={{ artworkUrl: null, bookingUrl: null, tees: irelandCollection.tees, amenities: [], fees: [] }}
+                id={course.id} name={course.course_name} town={course.town} region={regionName}
+                holes={course.holes} access={accessLabel} season="" type={course.course_type} distance={distanceBadge} />
+            </>
           ) : (
             <>
           <div className="relative h-60 w-full overflow-hidden bg-slate-200 sm:h-72 lg:h-[420px]">
@@ -1032,7 +1044,7 @@ export default async function CoursePage({
               <>
 
             <div className="border-b border-slate-200 px-5 pb-5 pt-5 lg:col-span-2 lg:px-8 lg:py-6">
-              <div className="lg:hidden">
+              {!irelandCollection && <div className="lg:hidden">
                 <h1 className="text-[22px] font-bold text-slate-900">
                   {course.course_name}
                 </h1>
@@ -1046,12 +1058,12 @@ export default async function CoursePage({
                     {distanceBadge}
                   </p>
                 )}
-              </div>
+              </div>}
 
               <div className="flex flex-wrap gap-2 pt-2 lg:pt-0">
                 {usesVisitorLanguage ? (
                   <>
-                    {course.course_type && (
+                    {course.course_type && !irelandCollection && (
                       <span className="rounded-full bg-slate-100 px-3 py-1 text-[12px] font-semibold text-slate-700">
                         {course.course_type}
                       </span>
@@ -1063,9 +1075,9 @@ export default async function CoursePage({
                       </span>
                     )}
 
-                    <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${closure ? "bg-amber-100 text-amber-950" : "bg-emerald-100 text-emerald-800"}`}>
+                    {!irelandCollection && <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${closure ? "bg-amber-100 text-amber-950" : "bg-emerald-100 text-emerald-800"}`}>
                       {accessLabel}
-                    </span>
+                    </span>}
 
                     {shouldShowIrelandHandicap(course.max_handicap) && (
                       <span className="rounded-full bg-blue-100 px-3 py-1 text-[12px] font-medium text-blue-800">
@@ -1117,7 +1129,7 @@ export default async function CoursePage({
                       value={`${course.holes} holes`}
                     />
 
-                    {irelandInfo?.par && <DetailRow label="Par" value={String(irelandInfo.par)} />}
+                    {!irelandCollection && irelandInfo?.par && <DetailRow label="Par" value={String(irelandInfo.par)} />}
                   </>
                 ) : isPortugal ? (
                   <>
