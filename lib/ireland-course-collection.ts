@@ -39,7 +39,7 @@ for (const [id, county, jurisdiction, slug, registryId, defaultTee, par, rows] o
 ] as const) {
   const tees = ratingRows(rows, par);
   pilots[id] = { county, course: {
-    artwork: { url: `/course-art/ireland-${slug}-v1.webp`, width: 1536, height: 1024 },
+    artwork: { url: `/course-art/ireland-${slug}-${id === 112 ? "v2" : "v1"}.webp`, width: 1536, height: 1024 },
     source: `https://ncrdb.usga.org/courseTeeInfo?CourseID=${registryId}`,
     jurisdiction, par, defaultTee, tees,
     difficulty: portugalCourseDifficulty(tees.find(t => t.gender === "men" && t.tee === defaultTee)),
