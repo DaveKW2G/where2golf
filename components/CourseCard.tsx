@@ -39,7 +39,7 @@ interface CourseCardProps {
   portugalPlannerFooter?: ReactNode
   displayOnly?: boolean
   irelandTravelMonth?: string
-  irelandSelectedRate?: {label: string; amount: string; period?: string}
+  irelandSelectedRate?: {label: string; band: string; period?: string}
 }
 
 type PlannerCourse = {
@@ -404,7 +404,7 @@ export default function CourseCard({
               {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
               {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
-            {irelandSelectedRate && <p className="pt-1 text-sm font-semibold text-emerald-950">{irelandSelectedRate.label}: {irelandSelectedRate.amount}{irelandSelectedRate.period ? <span className="block text-xs font-normal text-slate-600">{irelandSelectedRate.period}</span> : null}</p>}
+            {irelandSelectedRate && <p className="pt-1 text-sm font-semibold text-emerald-950">{irelandSelectedRate.label}: {irelandSelectedRate.band}{irelandSelectedRate.period ? <span className="block text-xs font-normal text-slate-600">{irelandSelectedRate.period}</span> : null}</p>}
             {isIreland && irelandTravelMonth && !irelandSelectedRate && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
             {!portugalClosed && portugalTravel && (
               <p className="text-xs text-slate-500">{travelPrice

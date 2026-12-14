@@ -1,3 +1,4 @@
+import { irelandBandLimits, irelandBandSpan } from "./ireland-price-bands";
 import fees from "./ireland-course-fees.json";
 import calendar from "./ireland-course-calendar.json";
 
@@ -75,11 +76,10 @@ export function matchingIrelandRates(id:number,type:IrelandRateType,month="", ca
  const rates=publishedIrelandRates(id,type,month);
  return rates.filter(r=>(!r.fallback || Boolean(month && r.period)) && (cap===null || (!r.fallback&&r.currency===currency&&r.high<=cap)));
 }
-export function formatIrelandRate(rate:Price){
- const label=(n:number)=>rate.currency+n.toLocaleString("en-IE");
- return label(rate.low)+(rate.low===rate.high?"":"–"+label(rate.high));
+export function formatIrelandRateBand(rate:Price){
+ return irelandBandSpan(rate.low,rate.high,rate.currency);
 }
-const limits=[0,50,100,200,300,Infinity];
+const limits=irelandBandLimits;
 export function irelandRateBandMatch(rate:Price, band:number, currency:LocalCurrency){
  return band>0&&band<limits.length&&!rate.fallback&&rate.currency===currency&&rate.low>limits[band-1]&&rate.high<=limits[band];
 }

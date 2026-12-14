@@ -167,7 +167,7 @@ export default async function MapPage({
   if (params.today === 'true') filteredCourses = filteredCourses.filter(c=>c.country?.toLowerCase() !== 'ireland' || !irelandVisitorClosure(c.id))
   if (rateType) filteredCourses = filteredCourses.flatMap(c=>{
     const rate=irelandSearchRate(c.id,rateType,irelandMonth,params.price,params.rateCurrency)
-    return rate ? [{...c, matchedRate: rate.label+": "+rate.amount, travelMonth:irelandMonth}] : []
+    return rate ? [{...c, matchedRate: rate.label+": "+rate.band, travelMonth:irelandMonth}] : []
   })
 
   if (params.handicap === 'N/A') {
