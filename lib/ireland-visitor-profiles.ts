@@ -9,11 +9,17 @@ type Window = readonly [from:string, through:string]; // ISO dates, inclusive, v
 type RatePeriod = {
   label:string;
   windows:readonly Window[];
+  yearUnstated?:true; // A club-published season without a year does not enter the travel calendar.
   weekday?:DayRate;
   weekend?:DayRate;
   twilight?:DayRate; // Standing published tariff only, not a one-off cheaper tee time.
 };
-type Season = {dateLabel:string;coverageNote?:string;periods:readonly RatePeriod[]};
+type Season = {
+  dateLabel:string;
+  coverageNote?:string;
+  periods:readonly RatePeriod[];
+  golfIreland?:{eligibility:string} & ({rate:DayRate;byEnquiry?:never}|{rate?:never;byEnquiry:true});
+};
 type StandardTariff = {year:number;weekday:DayRate;weekend:DayRate};
 type VerifiedTariff = {source:string} & (
   | {seasons:readonly [main:Season, off:Season];standard?:never}
@@ -79,10 +85,15 @@ export function irelandVerifiedFeeData(id:number) {
       source,fallback:false,label:undefined,
     }]),[],[]],examples:[],extras:[],held:false};
   }
-  const rows=(period:RatePeriod,day:Day)=> period[day]===undefined ? [] : period.windows.map(window=>({
-    date:span(window), amount:money(currency,period[day]!),band:rateBand(currency,period[day]!),source,
-    fallback:false,label:day==="twilight" ? "Twilight" : undefined,
-  }));
+  const rows=(period:RatePeriod,day:Day)=> {
+    const rate=period[day];
+    if (rate===undefined) return [];
+    const windows=period.yearUnstated && period.windows.length===0 ? [undefined] : period.windows;
+    return windows.map(window=>({
+      date:window?span(window):undefined, amount:money(currency,rate),band:rateBand(currency,rate),source,
+      fallback:false,label:day==="twilight" ? "Twilight" : undefined,
+    }));
+  };
   return {
     slots:seasons.flatMap(season=>days.map(day=>season.periods.flatMap(period=>rows(period,day)))),
     examples:[],
@@ -118,6 +129,10 @@ export function irelandVerifiedFeeSections(id:number) {
   return profile.pubRates.seasons.map(season=>({
     dateLabel:season.dateLabel,
     coverageNote:season.coverageNote,
+    golfIreland:season.golfIreland ? {
+      band:season.golfIreland.byEnquiry ? "By enquiry" : rateBand(currency,season.golfIreland.rate),
+      eligibility:season.golfIreland.eligibility,
+    } : undefined,
     periods:season.periods.map(period=>{
       const weekday=period.weekday===undefined?null:rateBand(currency,period.weekday);
       const weekend=period.weekend===undefined?null:rateBand(currency,period.weekend);

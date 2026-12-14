@@ -73,7 +73,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       source:"https://rosapenna.ie/golf-rates/",
       seasons:[
         {dateLabel:"22 March to 31 October 2027",
-          coverageNote:"Irish-resident day visitor: €€€. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring the licence and card for verification at the golf shop.",periods:[
+          golfIreland:{rate:110,eligibility:"22 March to 31 October 2027. Irish-resident day visitor tariff. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring both for verification at the golf shop."},periods:[
           {label:"Weekday and weekend",windows:[["2027-03-22","2027-10-31"]],weekday:210,weekend:210},
         ]},
         {dateLabel:"Published winter 2026/27 only",
@@ -114,7 +114,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://rosapenna.ie/golf-rates/",
       seasons:[
-        {dateLabel:"22 March to 31 October 2027",coverageNote:"Irish-resident day visitor: €€€. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring the licence and card for verification at the golf shop.",periods:[
+        {dateLabel:"22 March to 31 October 2027",golfIreland:{rate:110,eligibility:"22 March to 31 October 2027. Irish-resident day visitor tariff. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring both for verification at the golf shop."},periods:[
           {label:"Weekday and weekend",windows:[["2027-03-22","2027-10-31"]],weekday:270,weekend:270},
         ]},
         {dateLabel:"Published winter 2026/27 only",coverageNote:"Closed for winter until 18 March 2027. The March winter tariff applies only from 19 to 21 March.",periods:[
@@ -152,7 +152,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       source:"https://rosapenna.ie/golf-rates/",
       seasons:[
         {dateLabel:"9 April to 17 October 2027",
-          coverageNote:"Irish-resident day visitor: €€€. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring the licence and card for verification at the golf shop.",periods:[
+          golfIreland:{rate:180,eligibility:"9 April to 17 October 2027. Irish-resident day visitor tariff. Each golfer needs a current Irish or Northern Irish driving licence and a current Golf Ireland/iGolf Index. Bring both for verification at the golf shop."},periods:[
           {label:"Weekday and weekend",windows:[["2027-04-09","2027-10-17"]],weekday:380,weekend:380},
         ]},
         {dateLabel:"No winter play",coverageNote:"Closed for winter through 8 April 2027; no winter tariff.",periods:[]},
@@ -207,7 +207,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     access:"Restricted visitor tee times",
     visitorHeading:"Ardglass Golf Club · 18-hole coastal links.",
     visitorAccess:"Visitor tee times start after 2pm on Saturday and 11:30am on Sunday. On weekdays, check the tee sheet for times outside reserved member slots.",
-    visitorTerms:"The pro shop handles Golf Ireland rates and eligible tee times. Bring a current membership card; photo ID may also be requested. Soft-spiked or spikeless golf shoes are required.",
+    visitorTerms:"Soft-spiked or spikeless golf shoes are required.",
     overview:"Ardglass begins beside its historic clubhouse at Castle Place and follows the rocky County Down coastline. Several opening holes play directly above the sea.",
     address:"Ardglass Golf Club, Castle Place, Ardglass, County Down, BT30 7TP, Northern Ireland",
     bookingUrl:"https://visitors.brsgolf.com/ardglass",
@@ -220,7 +220,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://ardglassgolfclub.com/green-fees/",
       seasons:[
-        {dateLabel:"April to October · 2027 tariff",coverageNote:"Same bands on weekdays and weekends. Golf Ireland rates and eligible times are by pro shop enquiry.",periods:[
+        {dateLabel:"April to October · 2027 tariff",coverageNote:"Same bands on weekdays and weekends.",golfIreland:{byEnquiry:true,eligibility:"Ask the pro shop about eligible times. Bring a current Golf Ireland membership card; photo ID may also be requested."},periods:[
           {label:"May to October",windows:[["2027-05-01","2027-10-31"]],weekday:[265,275],weekend:[265,275]},
           {label:"April",windows:[["2027-04-01","2027-04-30"]],weekday:135,weekend:135},
         ]},
@@ -342,10 +342,54 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://countysligogolfclub.ie/visitors/green-fees/",
       seasons:[
-        {dateLabel:"15 March to 15 November 2027",coverageNote:"Golf Ireland member rates are available by enquiry; the club does not publish an amount.",periods:[
+        {dateLabel:"15 March to 15 November 2027",golfIreland:{byEnquiry:true,eligibility:"The club offers Golf Ireland member rates by enquiry and does not publish a price band."},periods:[
           {label:"Weekday and weekend",windows:[["2027-03-15","2027-11-15"]],weekday:[370,395],weekend:[395,400]},
         ]},
         {dateLabel:"No published off-season fee for the Colt Links",periods:[]},
+      ],
+    },
+  },
+  206:{
+    county:"donegal",jurisdiction:"ireland",routing:"Donegal Golf Club · Murvagh",holes:18,
+    artwork:{url:"/course-art/ireland-donegal-murvagh-v1.webp",width:1536,height:1024,
+      alt:"Illustration of the links at Murvagh with rounded dunes and a wide fairway",position:"center 43%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A course ratings; club scorecard distances.",
+    defaultTee:"white",par:73,
+    tees:[
+      ["blue","men",7456,76.0,128,73],
+      ["white","men",6924,74.1,128,73],
+      ["orange","men",6767,73.2,125,73],
+      ["green","men",6498,71.7,123,73],
+      ["red","men",5792,68.4,116,72],
+      ["green","women",6498,78.7,135,74],
+      ["red","women",5792,74.0,124,73],
+    ],
+    access:"Visitor tee times",
+    visitorHeading:"Donegal Golf Club · 18-hole championship links at Murvagh.",
+    visitorAccess:"Book the 1st Tee for the full 18-hole round and check in at the golf shop. The club lists winter mats from 1 November 2026 to 31 March 2027.",
+    visitorTerms:"The club requires recognised golf attire. Caddies are separately arranged and only offered May to September; request at least 48 hours before play. The club does not publish a numerical visitor handicap limit.",
+    overview:"The links runs in outer and inner loops across the Murvagh Peninsula, with dunes, Donegal Bay and views to the Bluestack Mountains.",
+    address:"Donegal Golf Club, Murvagh, Laghey, Co Donegal, F94 H725, Ireland",
+    bookingUrl:"https://visitors.brsgolf.com/donegal#/course/1",
+    facilities:["driving_range","putting_green","chipping_area","practice_bunker","three_hole_practice_loop",
+      "clubhouse","restaurant","bar","pro_shop","locker_rooms","available_buggy_hire","trolley_hire","club_hire","caddies","golf_lessons"],
+    facilityNotes:{driving_range:"Daylight operation with a ball dispenser.",putting_green:"Dedicated nine-hole practice putting area.",
+      chipping_area:"Chipping and pitching practice.",three_hole_practice_loop:"Short par-3 warm-up holes beside the practice area.",
+      restaurant:"Murvagh Links View Restaurant.",bar:"First-floor clubhouse bar.",locker_rooms:"Separate visitor changing rooms with showers and day lockers.",
+      available_buggy_hire:"Reserve through the golf shop; buggy hire is for ages 21 and over.",trolley_hire:"Arrange with the golf shop.",
+      club_hire:"Arrange with the golf shop.",caddies:"May to September only; request at least 48 hours before play.",
+      golf_lessons:"PGA professional tuition by arrangement."},
+    pubRates:{
+      source:"https://donegalgolfclub.ie/green-fees/",
+      seasons:[
+        {dateLabel:"April to October · club tariff, year not stated",
+          golfIreland:{rate:[90,100],eligibility:"April to October, weekdays and weekends. Bring proof of Golf Ireland club membership."},periods:[
+          {label:"Weekday and weekend",windows:[],yearUnstated:true,weekday:280,weekend:280},
+        ]},
+        {dateLabel:"November to March · club tariff, year not stated",
+          coverageNote:"The club does not list a standing Golf Ireland winter rate.",periods:[
+          {label:"Weekday and weekend",windows:[],yearUnstated:true,weekday:100,weekend:100},
+        ]},
       ],
     },
   },

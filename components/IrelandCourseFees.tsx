@@ -36,12 +36,85 @@ export function hasIrelandCoursePricing(id:number) {
  return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
 }
 
+// IDs with a separately checked first-party club tariff in addition to the cached
+// legacy entry. An undated amount is guidance, never a year-specific fee.
+const checkedUndatedMemberTariffs = new Set([111,137,140,143,167,174,202,226,240,257,267,280,289,339,340,353,371,382,389]);
+
+const checkedLegacyDiscounts:Readonly<Record<number,readonly {band:string;eligibility:string}[]>> = {
+  88:[{band:"€€€",eligibility:"Club-published Golf Ireland offer. Book with golf reservations; confirm eligible dates."}],
+  89:[{band:"€€",eligibility:"Club-published Golf Ireland offer. Book with golf reservations; confirm eligible dates."}],
+  102:[{band:"€ / €€",eligibility:"2026 rates. Lower bands October to March; higher bands April to September. Confirm the price for your date."}],
+  106:[
+    {band:"€€€",eligibility:"May to September, 2027."},
+    {band:"€€",eligibility:"April and October, 2027. Monday to Friday except Tuesday; check eligible tee times."},
+  ],
+  108:[{band:"€€€",eligibility:"2026 rates. Check eligible dates and the current band with the club."}],
+  119:[{band:"€€",eligibility:"2026 rates. Weekdays and weekends or bank holidays, subject to tee-time availability."}],
+  133:[{band:"€ / €€",eligibility:"2026 rates; the club lists different bands by weekday and season. Confirm the price for your date."}],
+  144:[
+    {band:"€€",eligibility:"April to September, Monday to Saturday."},
+    {band:"€",eligibility:"March, October and November to February, Monday to Saturday. The club does not state the tariff year."},
+  ],
+  162:[{band:"€€",eligibility:"Published 2027 tariff. Bring a current Irish or Northern Irish driving licence and proof of Golf Ireland membership; check dates and times."}],
+  220:[{band:"€ / €€",eligibility:"Published from 1 September 2026: weekdays / weekends and bank holidays. Confirm availability for your date."}],
+  278:[{band:"€",eligibility:"2026 rates. Confirm eligible dates and the current band with the club."}],
+  285:[{band:"€",eligibility:"2026 rates. Confirm eligible dates and the current band with the club."}],
+  290:[{band:"By enquiry",eligibility:"The club offers Golf Ireland member packages by enquiry; no current standalone visitor band verified."}],
+  310:[{band:"€ / €€",eligibility:"2026 rates for January to May only; those periods have ended. Check the current band with the club."}],
+  316:[{band:"£",eligibility:"2026 rates for eligible Golf Ireland or Golfing Union cardholders. Confirm the current band with the club."}],
+  351:[{band:"£",eligibility:"Summer 2026 rates for eligible cardholders; no current winter member band verified."}],
+  385:[{band:"€ / €€",eligibility:"March to October 2026 rates. The club has not confirmed the discount band for 2027."}],
+  417:[{band:"€",eligibility:"2026 rates for eligible Golfing Union cardholders. Confirm the current band with the club."}],
+};
+
+function legacyGolfIrelandDiscount(id:number, data:Data|undefined) {
+ if(checkedLegacyDiscounts[id])return checkedLegacyDiscounts[id];
+ if(!data || data.held)return [];
+ const today=new Date().toISOString().slice(0,10);
+ const dates=new Map<string,Set<string>>();
+ for(const entry of data.extras) {
+   if(entry.label!=="Golf Ireland" || entry.short || entry.closed || !/^https:\/\//.test(entry.source) ||
+      /visitors\.brsgolf\.com|clubnet\.golfgraffix\.com|chronogolf\.com/i.test(entry.source))continue;
+   const displayedBand=band(entry);
+   if(!/^[€£]+(?:–[€£]+)?$/.test(displayedBand))continue;
+   const when=entry.date?.trim()??"";
+   const finish=explicitWindow(normalized(when)) ? Date.parse(when.split(/ to /i)[1]) : NaN;
+   const dateLabel=Number.isFinite(finish) && new Date(finish).toISOString().slice(0,10)>=today
+     ? when+(entry.fallback?" · 2026 rates":"")
+     : !when && !entry.fallback && checkedUndatedMemberTariffs.has(id)
+       ? id===143 || id===240 ? "Published 2027 tariff; check applicable dates." :
+         "Published club tariff; the club does not state the tariff year."
+       : null;
+   if(!dateLabel)continue;
+   if(!dates.has(dateLabel))dates.set(dateLabel,new Set());
+   dates.get(dateLabel)!.add(displayedBand);
+ }
+ return [...dates].map(([label,bands])=>({band:[...bands].sort((a,b)=>a.length-b.length).join(" / "),
+   eligibility:label.endsWith(".") ? label+" Confirm eligibility with the club." : label+". Confirm eligibility with the club."}));
+}
+
+const feeCard = "mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8";
+
+function GolfIrelandDiscount({rates}:{rates:readonly {band:string;eligibility:string}[]}) {
+ return <section aria-label="Golf Ireland discount" className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
+   <h3 className="text-sm font-bold text-emerald-950">Golf Ireland discount</h3>
+   {rates.length ? rates.map(({band,eligibility})=><div key={eligibility} className="mt-1 flex items-start justify-between gap-3 text-sm">
+     <p className="text-slate-600">{eligibility}</p><strong className="shrink-0 text-emerald-950">{band}</strong>
+   </div>) : <p className="mt-1 text-sm text-slate-600"><strong>N/A</strong> · No verified discount on file.</p>}
+ </section>;
+}
+
 export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:number;month?:string;seasonNotes?: readonly string[]}){
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
- if(!data)return null;
+ const verifiedSeasons = irelandVerifiedFeeSections(id);
+ const golfIreland = verifiedSeasons ? verifiedSeasons.flatMap(season=>season.golfIreland ? [season.golfIreland] : []) : legacyGolfIrelandDiscount(id,data);
+ if(!data)return <section id="ireland-course-fees" className={feeCard}>
+   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
+   <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>
+   <GolfIrelandDiscount rates={golfIreland}/>
+ </section>;
  const selected = month ? irelandMonthPrice(id,month) : null;
  const closure = month ? irelandVisitorClosure(id,month) : null;
- const verifiedSeasons = irelandVerifiedFeeSections(id);
  const standard = irelandVerifiedStandardTariff(id);
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
@@ -52,8 +125,8 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  const selectedTwilight = selected && !closure?.full && !data.held
    ? [...new Set(matchingIrelandRates(id,"twilight",month).map(formatIrelandRateBand))].join(" / ")
    : "";
- const otherRates = data.extras.filter(row=>row.label!=="Twilight");
- return <section id="ireland-course-fees" className="mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8">
+ const otherRates = data.extras.filter(row=>row.label!=="Twilight" && row.label!=="Golf Ireland");
+ return <section id="ireland-course-fees" className={feeCard}>
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
   <div className="mt-3 max-w-xs"><IrelandDetailMonth id={id} months={travelMonths()} value={month}/></div>
   {selected && !selectedDoonbegGuide && !standard && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
@@ -104,6 +177,7 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
               </div>)}
               {!verified.periods.some(p=>p.twilight) && <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt className="text-slate-700">Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified twilight rate for this season">N/A</dd></div>}
             </dl>
+
           </section>;
         }
         const rows: { label:string; entries:Entry[] }[] = [
@@ -140,5 +214,6 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
       </li>)}</ul>
     </div>}
   </>}
+  <GolfIrelandDiscount rates={golfIreland}/>
  </section>;
 }
