@@ -312,4 +312,41 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       ],
     },
   },
+
+  195:{
+    county:"sligo",jurisdiction:"ireland",routing:"Colt Championship Links",holes:18,
+    artwork:{url:"/course-art/ireland-county-sligo-colt-v1.webp",width:1536,height:1024,
+      alt:"Illustration of the Colt Championship Links at Rosses Point with Benbulben and the offshore lighthouse",position:"center 43%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A course handicap tables.",
+    defaultTee:"white",par:71,
+    tees:[
+      ["black","men",7157,75.9,135,71],
+      ["white","men",6574,72.6,129,71],
+      ["gold","men",6375,71.5,128,71],
+      ["green","men",null,69.8,123,71],
+      ["gold","women",6375,78.5,142,75],
+      ["green","women",null,75.6,137,74],
+    ],
+    access:"Restricted visitor tee times",
+    visitorHeading:"Colt Championship Links · 18-hole links at Rosses Point.",
+    visitorAccess:"The 2027 tariff covers 15 March to 15 November. Saturday and Sunday visitor tee times are from 1pm; check the tee sheet for weekday times.",
+    visitorTerms:"Select The Championship Links, not Bomore Nine Hole.",
+    overview:"Harry Colt’s championship links at Rosses Point plays across coastal dunes with views towards Benbulben, Knocknarea and Sligo Bay.",
+    address:"County Sligo Golf Club, Rosses Point, Sligo, F91 Y974, Ireland",
+    bookingUrl:"https://visitors.brsgolf.com/countysligo#/course/1",
+    facilities:["driving_range","putting_green","chipping_area","practice_bunker","clubhouse","restaurant","bar","pro_shop",
+      "club_hire","electric_trolley","available_buggy_hire","caddies"],
+    facilityNotes:{driving_range:"Outdoor range and six enclosed floodlit TrackMan bays.",
+      putting_green:"Two putting greens.",chipping_area:"Separate short-game practice areas.",
+      practice_bunker:"Short-game practice bunkers.",caddies:"Request at least five days in advance; subject to availability."},
+    pubRates:{
+      source:"https://countysligogolfclub.ie/visitors/green-fees/",
+      seasons:[
+        {dateLabel:"15 March to 15 November 2027",coverageNote:"Golf Ireland member rates are available by enquiry; the club does not publish an amount.",periods:[
+          {label:"Weekday and weekend",windows:[["2027-03-15","2027-11-15"]],weekday:[370,395],weekend:[395,400]},
+        ]},
+        {dateLabel:"No published off-season fee for the Colt Links",periods:[]},
+      ],
+    },
+  },
 };
