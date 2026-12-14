@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import CourseCard from "@/components/CourseCard";
+import { irelandMonthPrice } from "@/lib/ireland-course-calendar";
 import PortugalTravelMonth from "@/components/PortugalTravelMonth";
 import { travelBandLabel, travelMonth, travelMonthLabel, travelMonths } from "@/lib/portugal-travel-month";
 import type { Course } from "@/lib/course-explorer";
@@ -53,10 +54,10 @@ const activeTripKey = (country: Country) => country === "Ireland" ? "guestplaygo
 const activeCoursesKey = (country: Country) => country === "Ireland" ? "guestplaygolf_planner_courses" : `guestplaygolf_${slug(country)}_planner_courses`;
 const plannerRoute = (country: Country) => country === "Portugal" ? "/portugal/planner" : country === "Switzerland" ? "/switzerland/planner" : "/ireland/planner";
 
-const travelMonthKey = (id: string) => `guestplaygolf_portugal_travel_month_${id}`;
+const travelMonthKey = (id: string, country: Country = "Portugal") => `guestplaygolf_${country.toLowerCase()}_travel_month_${id}`;
 function tripHref(country: Country, id: string, month = "") {
   const params = new URLSearchParams({ tripId: id });
-  if (country === "Portugal" && month) params.set("travelMonth", month);
+  if (country !== "Switzerland" && month) params.set("travelMonth", month);
   return `${plannerRoute(country)}?${params}`;
 }
 
@@ -103,6 +104,8 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
   const [country, setCountry] = useState<Country>(initialCountry);
   const [month, setMonth] = useState(initialTravelMonth);
   const selectedMonth = country === "Portugal" ? month : "";
+  const irelandMonth = country === "Ireland" ? month : "";
+  const priceMonth = selectedMonth || irelandMonth;
   const [trip, setTrip] = useState<Trip | null>(null);
   const [tripName, setTripName] = useState("");
   const [golfers, setGolfers] = useState("");
@@ -145,8 +148,9 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     const storedId = window.localStorage.getItem(activeTripKey(initialCountry));
     const id = params.get("tripId") || storedId || "";
     setTripId(id);
-    if (initialCountry === "Portugal") {
-      setMonth(travelMonth(params.get("travelMonth")) || (id ? travelMonth(window.localStorage.getItem(travelMonthKey(id))) : ""));
+    if (initialCountry !== "Switzerland") {
+      const explicitMonth = params.get("travelMonth");
+      setMonth(explicitMonth === null ? (id ? travelMonth(window.localStorage.getItem(travelMonthKey(id, initialCountry))) : "") : travelMonth(explicitMonth));
     }
     setOwnerToken(id ? window.localStorage.getItem(tokenKey(initialCountry, id)) || "" : "");
     setLegacyOwnerId(window.localStorage.getItem(legacyOwnerKey(initialCountry)) || "");
@@ -165,7 +169,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     if (!plannerQueryLoaded) return;
     const params = new URLSearchParams();
     if (tripId) params.set("tripId", tripId);
-    if (selectedMonth) params.set("travelMonth", selectedMonth);
+    if (priceMonth) params.set("travelMonth", priceMonth);
     if (search) params.set("search", search);
     prices.forEach((price) => params.append("price", price));
     if (courseType) params.set("courseType", courseType);
@@ -176,10 +180,10 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     if (view === "map") params.set("view", "map");
     const query = params.toString();
     window.history.replaceState(window.history.state, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
-  }, [plannerQueryLoaded, tripId, search, prices, courseType, region, holes, access, radius, view, selectedMonth]);
+  }, [plannerQueryLoaded, tripId, search, prices, courseType, region, holes, access, radius, view, priceMonth]);
 
   useEffect(() => {
-    if (plannerQueryLoaded && tripId && country === "Portugal") window.localStorage.setItem(travelMonthKey(tripId), month);
+    if (plannerQueryLoaded && tripId && country !== "Switzerland") window.localStorage.setItem(travelMonthKey(tripId, country), month);
   }, [plannerQueryLoaded, tripId, country, month]);
 
   useEffect(() => {
@@ -234,7 +238,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
   }
 
   async function openSavedTrip(id: string, savedCountry: Country) {
-    const savedMonth = savedCountry === "Portugal" ? travelMonth(window.localStorage.getItem(travelMonthKey(id))) : "";
+    const savedMonth = savedCountry !== "Switzerland" ? travelMonth(window.localStorage.getItem(travelMonthKey(id, savedCountry))) : "";
     const destination = tripHref(savedCountry, id, savedMonth);
     if (window.location.pathname !== plannerRoute(savedCountry)) {
       window.location.assign(destination);
@@ -273,6 +277,11 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
   const leaders = boundaryScore === null ? [] : leading.filter((course, index) => index < targetCount || (summary[course.id]?.score || 0) === boundaryScore);
   const otherShortlist = leading.slice(leaders.length);
   const estimate = leaders.map((c): [number, number | null] | null => {
+    if (irelandMonth) {
+      const rate = irelandMonthPrice(c.id, irelandMonth);
+      const euroRates = rate?.prices.flatMap(p=>p.source).filter(row=>row[1]==="€") ?? [];
+      return euroRates.length ? [Math.min(...euroRates.map(r=>r[2])),Math.max(...euroRates.map(r=>r[3]||r[2]))] : null;
+    }
     if (!selectedMonth) return country === "Portugal" ? null : bandRange(c.price_range, presets[country].currency);
     if (isPortugalCourseClosed(c.season)) return null;
     const bands = c.portugalPrices?.[selectedMonth]?.bands;
@@ -281,6 +290,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     return lower && upper ? [lower[0], bands?.at(-1) === "€€€€€" ? null : upper[1]] : null;
   }).filter((range): range is [number, number | null] => Boolean(range));
   const mapPrice = (c: TripCourse): TripCourse => {
+    if (irelandMonth) return {...c,price_range:irelandMonthPrice(c.id,irelandMonth)?.band??null};
     if (!selectedMonth) return c;
     const price = isPortugalCourseClosed(c.season) ? undefined : c.portugalPrices?.[selectedMonth];
     return { ...c, price_range: price ? travelBandLabel(price) : null };
@@ -335,7 +345,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
       setTripId(data.trip_id);
       window.localStorage.setItem(tokenKey(country, data.trip_id), freshOwnerToken);
       window.localStorage.setItem(activeTripKey(country), data.trip_id);
-      const destination = tripHref(country, data.trip_id, selectedMonth);
+      const destination = tripHref(country, data.trip_id, priceMonth);
       if (window.location.pathname !== plannerRoute(country)) {
         window.location.assign(destination);
         return;
@@ -418,7 +428,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
   }
 
   async function share(mode: "whatsapp" | "email" | "copy" | "more") {
-    const url = `${window.location.origin}${tripHref(country, tripId, selectedMonth)}`;
+    const url = `${window.location.origin}${tripHref(country, tripId, priceMonth)}`;
     const message = `Join ${trip?.trip_name || `${base} Golf Trip`} on GuestPlayGolf: ${url}`;
     trackPlannerEvent("planner_share_action", {
       destination_country: country,
@@ -435,7 +445,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
   function renderCourse(course: TripCourse, shortlisted = false) {
     const returnParams = new URLSearchParams();
     if (tripId) returnParams.set("tripId", tripId);
-    if (selectedMonth) returnParams.set("travelMonth", selectedMonth);
+    if (priceMonth) returnParams.set("travelMonth", priceMonth);
     if (search) returnParams.set("search", search);
     prices.forEach((price) => returnParams.append("price", price));
     if (courseType) returnParams.set("courseType", courseType);
@@ -446,7 +456,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     if (view === "map") returnParams.set("view", "map");
     const returnTo = `${plannerRoute(country)}${returnParams.size ? `?${returnParams.toString()}` : ""}`;
     const courseHref = `/courses/${course.id}`;
-    if (country === "Portugal") {
+    if (country === "Portugal" || country === "Ireland") {
       const shortlistFooter = shortlisted ? (
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="flex flex-wrap items-center gap-2" role="group" aria-label={`Votes for ${course.course_name}`}>
@@ -474,11 +484,12 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
         longitude={course.longitude ?? undefined}
         max_handicap={course.max_handicap ?? undefined}
 
+        irelandTravelMonth={irelandMonth || undefined}
         portugalSummary={course.portugalSummary}
         portugalTravel={selectedMonth ? { month: selectedMonth, price: course.portugalPrices?.[selectedMonth] } : undefined}
 
         portugalPlannerFooter={shortlistFooter}
-        searchParams={{ country: "portugal", source: "planner", planner: "true", ...(tripId ? { tripId } : {}), returnTo }}
+        searchParams={{ country: country.toLowerCase(), source: "planner", planner: "true", ...(tripId ? { tripId } : {}), returnTo }}
       />;
     }
     return <article key={course.id} className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
@@ -488,7 +499,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     </article>;
   }
 
-  const monthPicker = country === "Portugal"
+  const monthPicker = country !== "Switzerland"
     ? <PortugalTravelMonth months={travelOptions ?? travelMonths()} value={month} onChange={setMonth} />
     : null;
 
@@ -496,7 +507,7 @@ export default function PlannerV2({ country: initialCountry, courses, travelOpti
     <form onSubmit={(event) => void createTrip(event)} className="mt-5 grid gap-4 rounded-3xl bg-white p-5 shadow-sm sm:grid-cols-2 sm:p-7"><label className="text-sm font-semibold">Destination<select className="mt-1 block w-full rounded-xl border border-slate-300 p-3" value={country} onChange={(e) => { const selected = e.target.value as Country; setCountry(selected); setParticipantId(getParticipantId(selected)); setLegacyOwnerId(window.localStorage.getItem(legacyOwnerKey(selected)) || ""); const ownerId = getPlannerUserId(selected); setPlannerUserId(ownerId); void loadSavedTrips(ownerId); setCoordinates(null); }}>{(["Ireland", "Switzerland", "Portugal"] as Country[]).map((c) => <option key={c}>{c}</option>)}</select></label><label className="text-sm font-semibold">Where are you staying?<input list="planner-bases" className="mt-1 block w-full rounded-xl border border-slate-300 p-3" value={base} onChange={(e) => { setBase(e.target.value); setCoordinates(null); }} placeholder={presets[country].bases[0]} required /><datalist id="planner-bases">{presets[country].bases.map((b) => <option key={b} value={b} />)}</datalist></label>{monthPicker}<div className="flex items-end"><button type="button" onClick={() => void locateBase()} disabled={!base.trim() || busy} className="rounded-xl border border-emerald-800 px-5 py-3 font-semibold text-emerald-900 disabled:opacity-50">{coordinates ? "Base located ✓" : "Find base"}</button></div><label className="text-sm font-semibold">How many courses do you want to play? <span className="font-normal text-slate-500">(optional)</span><input type="number" min="1" max="14" className="mt-1 block w-full rounded-xl border border-slate-300 p-3" value={target} onChange={(e) => setTarget(e.target.value)} placeholder="Choose later" /></label><div className="sm:col-span-2"><button disabled={busy} className="rounded-full bg-emerald-800 px-7 py-3 font-bold text-white disabled:opacity-50">{busy ? "Setting up…" : "Start discovering courses"}</button>{notice && <p role="alert" className="mt-3 text-sm text-rose-700">{notice}</p>}{queryTrip && <p className="mt-3 text-sm text-slate-600">Loading shared trip…</p>}</div></form>{savedTrips.length > 0 && <section className="mt-5 rounded-3xl bg-white p-5 shadow-sm"><h2 className="text-xl font-bold">Your saved trips</h2><div className="mt-3 grid gap-2 sm:grid-cols-2">{savedTrips.map((saved) => <button key={saved.trip_id} type="button" onClick={() => void openSavedTrip(saved.trip_id, tripCountry(saved.country || null, country))} className="rounded-2xl border border-slate-200 p-4 text-left hover:border-emerald-700"><span className="block font-semibold text-slate-900">{saved.trip_name}</span><span className="mt-1 block text-sm text-slate-600">{saved.base_location} · {(saved.selected_courses || []).length} courses · {saved.country || country}</span></button>)}</div></section>}</div></main>;
 
   const priceBands = country === "Switzerland" ? [...new Set(courses.map((c) => c.price_range).filter((x): x is string => Boolean(x)))].sort() : ["€", "€€", "€€€", "€€€€", "€€€€€"];
-  return <main className="min-h-screen bg-stone-100 px-4 py-6 text-slate-800"><div className="mx-auto max-w-7xl"><div className="flex items-center justify-between gap-3"><Link href={country === "Portugal" ? `/golf-courses-algarve${selectedMonth ? `?travelMonth=${selectedMonth}` : ""}` : country === "Switzerland" ? "/switzerland" : "/ireland"} className="text-sm font-semibold text-emerald-800">← Explore golf in {country}</Link><button type="button" onClick={startAnotherTrip} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Start another trip</button></div><section className="mt-4 rounded-3xl bg-emerald-950 p-5 text-white sm:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-200">My Trip</p><h1 className="mt-1 text-3xl font-bold">{trip.trip_name}</h1><p className="mt-2 text-emerald-50">Base: {trip.base_location}{trip.courses_wanted ? ` · ${trip.courses_wanted} courses wanted` : ""}</p>{ownerToken && <div className="mt-3 flex flex-wrap items-end gap-2"><label className="text-xs font-semibold text-emerald-50">Trip name<input className="mt-1 block rounded-xl border border-white/30 bg-white px-3 py-2 text-sm text-slate-900" value={tripName} onChange={(e) => setTripName(e.target.value)} /></label><label className="text-xs font-semibold text-emerald-50">Golfers (optional)<input type="number" min="1" max="32" className="mt-1 block w-24 rounded-xl border border-white/30 bg-white px-3 py-2 text-sm text-slate-900" value={golfers} onChange={(e) => setGolfers(e.target.value)} placeholder="Later" /></label><button type="button" onClick={() => void saveTripDetails()} className="rounded-xl border border-white/50 px-4 py-2 text-sm font-semibold text-white">Save details</button></div>}</div><button type="button" onClick={() => setShareOptions((open) => !open)} aria-expanded={shareOptions} className="relative rounded-full bg-white px-5 py-3 font-bold text-emerald-950">Share Trip</button>{shareOptions && <div className="absolute right-4 z-20 mt-14 grid min-w-48 gap-1 rounded-2xl bg-white p-2 text-slate-900 shadow-xl"><button type="button" onClick={() => void share("whatsapp")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">WhatsApp</button><button type="button" onClick={() => void share("email")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">Email</button><button type="button" onClick={() => void share("copy")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">Copy link</button>{typeof navigator !== "undefined" && "share" in navigator && <button type="button" onClick={() => void share("more")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">More sharing options</button>}</div>}</div><div className="mt-5 flex flex-wrap gap-3 text-sm"><span className="rounded-full bg-white/10 px-4 py-2">{tripCourses.length} shortlisted</span><span className="rounded-full bg-white/10 px-4 py-2">{Object.values(summary).reduce((n, x) => n + (x.up || 0) + (x.down || 0), 0)} votes</span><span className="rounded-full bg-white/10 px-4 py-2">Estimated green fees per golfer: {estimate.length ? `${presets[country].currency}${low}${openEndedEstimate ? "+" : `–${presets[country].currency}${high}`}` : selectedMonth ? `no bands for ${travelMonthLabel(selectedMonth)}` : country === "Portugal" ? "choose your travel month" : "add courses with price bands"}</span>{golfers && estimate.length > 0 && <span className="rounded-full bg-white/10 px-4 py-2">Group estimate: {presets[country].currency}{low * Number(golfers)}{openEndedEstimate ? "+" : `–${presets[country].currency}${high * Number(golfers)}`}</span>}</div><p className="mt-2 text-xs text-emerald-100">{selectedMonth ? `${travelMonthLabel(selectedMonth)}: ${estimate.length} of ${leaders.length} leading courses priced. Unavailable bands are excluded; actual fees depend on tee time.` : country === "Portugal" ? "Choose your travel month for a seasonal estimate." : "Illustrative price band estimate for leading courses; actual fees vary by date and availability."}</p></section>
+  return <main className="min-h-screen bg-stone-100 px-4 py-6 text-slate-800"><div className="mx-auto max-w-7xl"><div className="flex items-center justify-between gap-3"><Link href={country === "Portugal" ? `/golf-courses-algarve${selectedMonth ? `?travelMonth=${selectedMonth}` : ""}` : country === "Switzerland" ? "/switzerland" : "/ireland"} className="text-sm font-semibold text-emerald-800">← Explore golf in {country}</Link><button type="button" onClick={startAnotherTrip} className="rounded-full border border-slate-300 bg-white px-4 py-2 text-sm font-semibold">Start another trip</button></div><section className="mt-4 rounded-3xl bg-emerald-950 p-5 text-white sm:p-7"><div className="flex flex-wrap items-start justify-between gap-4"><div><p className="text-xs font-bold uppercase tracking-[.18em] text-emerald-200">My Trip</p><h1 className="mt-1 text-3xl font-bold">{trip.trip_name}</h1><p className="mt-2 text-emerald-50">Base: {trip.base_location}{trip.courses_wanted ? ` · ${trip.courses_wanted} courses wanted` : ""}</p>{ownerToken && <div className="mt-3 flex flex-wrap items-end gap-2"><label className="text-xs font-semibold text-emerald-50">Trip name<input className="mt-1 block rounded-xl border border-white/30 bg-white px-3 py-2 text-sm text-slate-900" value={tripName} onChange={(e) => setTripName(e.target.value)} /></label><label className="text-xs font-semibold text-emerald-50">Golfers (optional)<input type="number" min="1" max="32" className="mt-1 block w-24 rounded-xl border border-white/30 bg-white px-3 py-2 text-sm text-slate-900" value={golfers} onChange={(e) => setGolfers(e.target.value)} placeholder="Later" /></label><button type="button" onClick={() => void saveTripDetails()} className="rounded-xl border border-white/50 px-4 py-2 text-sm font-semibold text-white">Save details</button></div>}</div><button type="button" onClick={() => setShareOptions((open) => !open)} aria-expanded={shareOptions} className="relative rounded-full bg-white px-5 py-3 font-bold text-emerald-950">Share Trip</button>{shareOptions && <div className="absolute right-4 z-20 mt-14 grid min-w-48 gap-1 rounded-2xl bg-white p-2 text-slate-900 shadow-xl"><button type="button" onClick={() => void share("whatsapp")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">WhatsApp</button><button type="button" onClick={() => void share("email")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">Email</button><button type="button" onClick={() => void share("copy")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">Copy link</button>{typeof navigator !== "undefined" && "share" in navigator && <button type="button" onClick={() => void share("more")} className="rounded-xl px-3 py-2 text-left hover:bg-emerald-50">More sharing options</button>}</div>}</div><div className="mt-5 flex flex-wrap gap-3 text-sm"><span className="rounded-full bg-white/10 px-4 py-2">{tripCourses.length} shortlisted</span><span className="rounded-full bg-white/10 px-4 py-2">{Object.values(summary).reduce((n, x) => n + (x.up || 0) + (x.down || 0), 0)} votes</span><span className="rounded-full bg-white/10 px-4 py-2">Estimated green fees per golfer: {estimate.length ? `${presets[country].currency}${low}${openEndedEstimate ? "+" : `–${presets[country].currency}${high}`}` : priceMonth ? `no euro rates for ${travelMonthLabel(priceMonth)}` : country === "Portugal" ? "choose your travel month" : "add courses with price bands"}</span>{golfers && estimate.length > 0 && <span className="rounded-full bg-white/10 px-4 py-2">Group estimate: {presets[country].currency}{low * Number(golfers)}{openEndedEstimate ? "+" : `–${presets[country].currency}${high * Number(golfers)}`}</span>}</div><p className="mt-2 text-xs text-emerald-100">{priceMonth ? `${travelMonthLabel(priceMonth)}: ${estimate.length} of ${leaders.length} leading courses priced in euro. Sterling and unconfirmed rates are excluded from this total; check the course cards for local prices.` : country === "Portugal" ? "Choose your travel month for a seasonal estimate." : "Illustrative price band estimate for leading courses; actual fees vary by date and availability."}</p></section>
     {monthPicker && <div className="mt-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">{monthPicker}<p className="text-xs leading-5 text-emerald-950">The selected month updates search, shortlist and the estimated budget. It’s included in your share link.</p></div>}
     {notice && <p role="status" className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-950">{notice}</p>}
     <section className="mt-5 grid gap-5 lg:grid-cols-[1fr_1.2fr]"><div className="space-y-5"><div className="rounded-3xl bg-white p-5 shadow-sm"><h2 className="text-xl font-bold">Leading courses <span className="text-sm font-normal text-slate-500">(top {targetCount})</span></h2><div className="mt-4 space-y-3">{leaders.length ? leaders.map((c) => renderCourse(c, true)) : <p className="text-sm text-slate-600">No courses yet. Add options from the discovery list.</p>}</div></div>{otherShortlist.length > 0 && <div className="rounded-3xl bg-white p-5 shadow-sm"><h2 className="text-xl font-bold">Other shortlisted courses</h2><div className="mt-4 space-y-3">{otherShortlist.map((c) => renderCourse(c, true))}</div></div>}</div>

@@ -1,3 +1,4 @@
+import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
 import { courseAliasFilter } from "@/lib/course-aliases";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountyCourseExplorer from "@/components/CountyCourseExplorer";
@@ -56,7 +57,7 @@ export default async function AffordableLinksGolfIrelandPage() {
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/affordable-links-golf-ireland" />
 
-      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-9 pt-6 text-white lg:pb-12 lg:pt-8">
+      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6">
         <div className="mx-auto max-w-[480px] lg:max-w-[1120px]">
           <Link href="/links-golf-ireland" className="text-sm text-emerald-100">
             ← Links Golf in Ireland
@@ -67,7 +68,13 @@ export default async function AffordableLinksGolfIrelandPage() {
           <h1 className="mt-2 text-[28px] font-bold leading-tight sm:text-[32px] lg:text-[42px] lg:leading-[1.08]">
             Affordable Links Golf Courses in Ireland
           </h1>
-          <p className="mt-4 max-w-[780px] text-[15px] leading-6 text-emerald-50/95 lg:text-[17px] lg:leading-7">
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-[480px] space-y-6 px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+        <IrelandGuideDisclosure>
+          <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
+          <p className="mt-4 max-w-[780px] text-[15px] leading-6 text-slate-600 lg:text-[17px] lg:leading-7">
             Ireland has far more value-for-money links golf than the famous
             headline green fees suggest. Discover {courseCount} coastal hidden
             gems and visitor-friendly links in our two lowest price bands.
@@ -76,14 +83,11 @@ export default async function AffordableLinksGolfIrelandPage() {
             <a href="#compare-courses" className="rounded-full bg-white px-5 py-3 font-semibold text-emerald-900">
               Compare affordable links
             </a>
-            <Link href="/ireland/planner" className="rounded-full border border-white/30 px-5 py-3 font-semibold text-white">
+            <Link href="/ireland/planner" className="rounded-full border border-emerald-900/20 px-5 py-3 font-semibold text-emerald-950">
               Start your free golf trip planner
             </Link>
           </div>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-[480px] space-y-6 px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+          </div>
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
           <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:flex lg:h-full lg:flex-col lg:p-7">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-emerald-800">
@@ -126,6 +130,7 @@ export default async function AffordableLinksGolfIrelandPage() {
             footer="Browse the affordable links below and add your preferred options as you go."
           />
         </div>
+        </IrelandGuideDisclosure>
 
         <section id="compare-courses" className="scroll-mt-6">
           <div className="mb-4">
@@ -141,7 +146,7 @@ export default async function AffordableLinksGolfIrelandPage() {
               Unable to load affordable links courses. Please refresh the page to try again.
             </div>
           ) : (
-            <CountyCourseExplorer
+            <CountyCourseExplorer compactMobile
               courses={affordableLinksCourses}
               countyName="Ireland"
               source="affordable-links-golf-ireland"

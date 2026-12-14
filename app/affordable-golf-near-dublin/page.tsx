@@ -1,3 +1,4 @@
+import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountyCourseExplorer from "@/components/CountyCourseExplorer";
 import { distanceKm, hasCoordinates, type Course } from "@/lib/course-explorer";
@@ -88,7 +89,7 @@ export default async function AffordableGolfNearDublinPage({
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/affordable-golf-near-dublin" />
 
-      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-9 pt-6 text-white lg:pb-12 lg:pt-8">
+      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6">
         <div className="mx-auto max-w-[480px] lg:max-w-[1120px]">
           <Link href="/golf-near-dublin" className="text-sm text-emerald-100">
             ← Golf Near Dublin
@@ -99,7 +100,13 @@ export default async function AffordableGolfNearDublinPage({
           <h1 className="mt-2 text-[28px] font-bold leading-tight sm:text-[32px] lg:text-[42px] lg:leading-[1.08]">
             Affordable Golf Near Dublin
           </h1>
-          <p className="mt-4 max-w-[780px] text-[15px] leading-6 text-emerald-50/95 lg:text-[17px] lg:leading-7">
+        </div>
+      </section>
+
+      <div className="mx-auto w-full max-w-[480px] space-y-6 px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+        <IrelandGuideDisclosure>
+          <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
+          <p className="mt-4 max-w-[780px] text-[15px] leading-6 text-slate-600 lg:text-[17px] lg:leading-7">
             Compare {coursesWithinRadius.length} golf courses within {dublinRadiusKm} km of
             Dublin that fall in GPG&apos;s two lowest published visitor price
             bands, up to €100. Explore course locations, access and practical
@@ -114,15 +121,12 @@ export default async function AffordableGolfNearDublinPage({
             </a>
             <Link
               href="/golf-near-dublin"
-              className="rounded-full border border-white/30 px-5 py-3 font-semibold text-white"
+              className="rounded-full border border-emerald-900/20 px-5 py-3 font-semibold text-emerald-950"
             >
               Explore all golf near Dublin
             </Link>
           </div>
-        </div>
-      </section>
-
-      <div className="mx-auto w-full max-w-[480px] space-y-6 px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+          </div>
         <section className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-7">
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-800">
             Compare by budget and location
@@ -139,6 +143,7 @@ export default async function AffordableGolfNearDublinPage({
             the current price with the club before booking.
           </p>
         </section>
+        </IrelandGuideDisclosure>
 
         <section id="compare-courses" className="scroll-mt-6">
           <div className="mb-4">
@@ -161,7 +166,7 @@ export default async function AffordableGolfNearDublinPage({
               No courses currently match these price and distance criteria.
             </div>
           ) : (
-            <CountyCourseExplorer
+            <CountyCourseExplorer compactMobile
               courses={courses as Course[]}
               countyName="the Dublin area"
               source="affordable-golf-near-dublin"

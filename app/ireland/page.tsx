@@ -1,3 +1,4 @@
+import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -10,14 +11,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "Ireland Golf Trip Planner | Courses, Itineraries & Group Voting",
   description:
-    "Plan your Irish golf trip for free. Compare visitor-friendly golf courses, build a day-by-day itinerary, share plans and vote on where to play in Ireland.",
+    "Compare Irish golf courses by visitor access and green fees. See weekday, weekend and seasonal rates where available, then plan and share a free golf trip.",
   alternates: {
     canonical: "/ireland",
   },
   openGraph: {
     title: "Ireland Golf Trip Planner | GuestPlayGolf",
     description:
-      "Compare Irish golf courses, build a free itinerary, share your trip and vote on where to play with your group.",
+      "Compare Irish golf courses and visitor green fees, build a free itinerary and vote on where to play with your group.",
     url: `${siteUrl}/ireland`,
     siteName: "GuestPlayGolf",
     type: "website",
@@ -188,7 +189,7 @@ export default function IrelandPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/ireland" />
-      <section className="relative overflow-hidden px-5 pb-10 pt-5 text-white lg:pb-14 lg:pt-7">
+      <section className="relative overflow-hidden px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6">
         <div
           className="absolute inset-0 bg-cover bg-center"
           style={{
@@ -228,16 +229,6 @@ export default function IrelandPage() {
               Plan Your Irish Golf Trip
             </h1>
 
-            <p className="mt-5 max-w-[760px] text-[15px] leading-6 text-white/90 lg:text-[18px] lg:leading-8">
-              Compare Ireland&apos;s visitor-friendly golf courses, build a
-              day-by-day itinerary, share plans with your group and vote on
-              where to play.
-            </p>
-
-            <p className="mt-5 text-[14px] font-bold uppercase tracking-[0.15em] text-emerald-100">
-              Plan. Share. Vote. Golf.
-            </p>
-
             <div className="mt-6 flex flex-wrap gap-3">
               <Link
                 href="/ireland/planner"
@@ -254,14 +245,27 @@ export default function IrelandPage() {
               </Link>
             </div>
 
-            <p className="mt-5 text-[14px] font-medium text-white/90">
-              Golf isn&apos;t easy. Finding where to play should be.
-            </p>
+
           </div>
         </div>
       </section>
 
       <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+        <IrelandGuideDisclosure>
+          <div className="px-3">            <p className="mt-5 max-w-[760px] text-[15px] leading-6 text-slate-600 lg:text-[18px] lg:leading-8">
+              Compare visitor access and green fees across Ireland, then build a
+              day-by-day itinerary, share plans with your group and vote on
+              where to play.
+            </p>
+
+            <p className="mt-5 text-[14px] font-bold uppercase tracking-[0.15em] text-emerald-800">
+              Plan. Share. Vote. Golf.
+            </p>
+
+            <p className="mt-5 text-[14px] font-medium text-slate-600">
+              Golf isn&apos;t easy. Finding where to play should be.
+            </p></div>
+        </IrelandGuideDisclosure>
         <div id="find-courses">
           <IrelandPageClient />
         </div>
@@ -287,8 +291,8 @@ export default function IrelandPage() {
               <p className="mt-4 text-sm leading-7 text-slate-700">
                 GuestPlayGolf combines course information with a free online
                 planning tool. Compare links, parkland and heathland courses,
-                understand visitor access, review price categories and add your
-                preferred options directly to a day-by-day itinerary.
+                check visitor access and green fees, and add your preferred courses
+                to a day-by-day itinerary.
               </p>
 
               <p className="mt-4 text-sm leading-7 text-slate-700">
@@ -363,9 +367,9 @@ export default function IrelandPage() {
                   href: "/golf-in-south-east-ireland",
                   description: "Explore the Sunny South East across Carlow, Kilkenny, Tipperary, Waterford and Wexford, then plan your golf trip.",
                 }, {
-                  title: "Ireland Golf Prices",
+                  title: "Golf Green Fees in Ireland",
                   href: "/golf-green-fees-ireland",
-                  description: "Compare five visitor price bands, from Great Value to Bucket List, and find courses that fit your budget.",
+                  description: "Compare weekday, weekend and seasonal visitor rates, plus twilight and Golf Ireland rates where clubs publish them.",
                 }].map((guide) => (
                   <Link key={guide.href} href={guide.href} className="group block rounded-3xl bg-stone-50 px-5 py-5 text-slate-900 no-underline ring-1 ring-slate-200 transition hover:-translate-y-0.5 hover:bg-stone-100 hover:shadow-md">
                     <div className="text-[17px] font-semibold">{guide.title}</div>
@@ -449,9 +453,10 @@ export default function IrelandPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-600">
-                GuestPlayGolf uses simple price bands to help you compare
-                courses quickly. Exact green fees can vary by season, day, tee
-                time and booking conditions.
+                Use the budget bands to compare courses at a glance. Course pages
+                show published weekday and weekend rates for high and low season
+                where available. Twilight offers and Golf Ireland rates are
+                shown separately. Dated tee-time quotes are examples, not standing rates.
               </p>
 
               <div className="mt-5 grid gap-4 sm:grid-cols-2">

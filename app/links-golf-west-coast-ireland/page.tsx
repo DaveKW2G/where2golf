@@ -1,3 +1,4 @@
+import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
 import { courseAliasFilter } from "@/lib/course-aliases";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountyCourseExplorer from "@/components/CountyCourseExplorer";
@@ -85,7 +86,7 @@ export default async function LinksGolfWestCoastIrelandPage() {
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/links-golf-west-coast-ireland" />
 
-      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-9 pt-6 text-white lg:pb-12 lg:pt-8">
+      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6">
         <div className="mx-auto max-w-[480px] lg:max-w-[1120px]">
           <Link href="/links-golf-ireland" className="text-sm text-white/90 no-underline">
             ← Links Golf in Ireland
@@ -97,30 +98,33 @@ export default async function LinksGolfWestCoastIrelandPage() {
             <h1 className="mt-2 text-[28px] font-bold leading-tight sm:text-[32px] lg:text-[42px] lg:leading-[1.08]">
               Links Golf Courses on Ireland&apos;s West Coast
             </h1>
-            <p className="mt-4 text-[15px] leading-6 text-emerald-50/95 lg:max-w-[790px] lg:text-[17px] lg:leading-7">
+          </div>
+        </div>
+      </section>
+
+      <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+        <IrelandGuideDisclosure>
+          <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
+            <p className="mt-4 text-[15px] leading-6 text-slate-600 lg:max-w-[790px] lg:text-[17px] lg:leading-7">
               <strong>
                 Explore {courseCount} links courses from Donegal to Cork along
                 the Wild Atlantic Way—widely regarded as one of the world&apos;s
                 great coastal road trips.
               </strong>
             </p>
-            <p className="mt-3 text-[15px] leading-6 text-emerald-50/95 lg:max-w-[790px] lg:text-[17px] lg:leading-7">
+            <p className="mt-3 text-[15px] leading-6 text-slate-600 lg:max-w-[790px] lg:text-[17px] lg:leading-7">
               Compare remote hidden gems, famous championship links, visitor
               access and price bands, then turn the Atlantic coast into a golf itinerary.
             </p>
             <div className="mt-5 flex flex-wrap gap-3">
-              <span className="rounded-full bg-white/15 px-4 py-2 text-sm font-semibold backdrop-blur">
+              <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold backdrop-blur">
                 {courseCount} west-coast links courses
               </span>
-              <span className="rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur">
+              <span className="rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-950/90 backdrop-blur">
                 Donegal to Cork
               </span>
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
           <section className="min-w-0 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:flex lg:h-full lg:flex-col lg:p-7">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-emerald-800">
@@ -184,6 +188,7 @@ export default async function LinksGolfWestCoastIrelandPage() {
             ))}
           </div>
         </section>
+        </IrelandGuideDisclosure>
 
         {error && (
           <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
@@ -197,7 +202,7 @@ export default async function LinksGolfWestCoastIrelandPage() {
           </div>
         ) : (
           <div className="mt-6">
-            <CountyCourseExplorer
+            <CountyCourseExplorer compactMobile
               hideCourseType
               courses={linksCourses}
               countyName="Ireland's West Coast"

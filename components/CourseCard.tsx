@@ -3,6 +3,9 @@
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
+import IrelandCourseArt from '@/components/IrelandCourseArt'
+import { irelandMonthPrice } from '@/lib/ireland-course-calendar'
+import { irelandCardSummary, irelandCardTone } from '@/lib/ireland-card-summary'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
 import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
 import { useEffect, useMemo, useState, type ReactNode } from 'react'
@@ -33,6 +36,8 @@ interface CourseCardProps {
   portugalTravel?: { month: string; price?: TravelPrice }
 
   portugalPlannerFooter?: ReactNode
+  displayOnly?: boolean
+  irelandTravelMonth?: string
 }
 
 type PlannerCourse = {
@@ -120,7 +125,7 @@ function getPlannerHref(countryValue: string, tripId?: string | null, month?: st
   const basePath = getPlannerBasePath(countryValue)
   const params = new URLSearchParams()
   if (isValidTripId(tripId || null)) params.set('tripId', tripId!)
-  if (countryValue === 'portugal' && month) params.set('travelMonth', month)
+  if ((countryValue === 'portugal' || countryValue === 'ireland') && month) params.set('travelMonth', month)
   return `${basePath}${params.size ? `?${params}` : ''}`
 }
 
@@ -189,6 +194,8 @@ export default function CourseCard({
   portugalSummary,
   portugalTravel,
   portugalPlannerFooter,
+  displayOnly = false,
+  irelandTravelMonth,
 }: CourseCardProps) {
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
@@ -203,7 +210,8 @@ export default function CourseCard({
     if (typeof value === 'string' && value.trim()) detailParams.set(key, value)
     else if (Array.isArray(value)) value.filter(Boolean).forEach(item => detailParams.append(key, item))
   }
-  const href = `/courses/${id}`
+  const monthHref = irelandTravelMonth ? `?travelMonth=${encodeURIComponent(irelandTravelMonth)}` : ""
+  const href = `/courses/${id}${monthHref}`
   const handleCourseClick = () =>
     rememberCourseReturnTo(id, detailParams.get('returnTo') || undefined)
 
@@ -217,7 +225,7 @@ export default function CourseCard({
   const isPlannerMode = getSingleParam(searchParams?.planner) === 'true'
   const urlTripId = getSingleParam(searchParams?.tripId)
   const activeTripIdForLink = urlTripId || storedTripIdState
-  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month)
+  const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month || irelandTravelMonth)
 
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
@@ -351,12 +359,14 @@ export default function CourseCard({
     }
   }
 
-  if (isPortugal) {
+  if (isPortugal || isIreland) {
+    const irelandInfo = isIreland ? irelandCardSummary(id) : null
     const travelPrice = portugalTravel?.price
-    const displayedBand = portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
+    const irelandPrice = isIreland && irelandTravelMonth ? irelandMonthPrice(id, irelandTravelMonth) : null
+    const displayedBand = irelandPrice ? irelandPrice.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
     const facts = [
       holes ? `${holes} holes` : null,
-      portugalSummary?.par ? `Par ${portugalSummary.par}` : null,
+      (portugalSummary?.par ?? irelandInfo?.par) ? `Par ${portugalSummary?.par ?? irelandInfo?.par}` : null,
       course_type,
     ].filter(Boolean).join(" · ")
     const difficulty = portugalSummary?.difficulty
@@ -364,15 +374,15 @@ export default function CourseCard({
     const secondary = `${action} border border-emerald-900/10 bg-[#f4f7f1] text-emerald-900 hover:bg-emerald-50`
     const primary = `${action} bg-emerald-900 text-white hover:bg-emerald-800`
     return (
-      <article className="flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <article className={`flex min-w-0 flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm ${isIreland ? `border-t-4 ${irelandCardTone(course_type)}` : ""}`}>
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
-          <PortugalSearchCardArt artwork={portugalSummary?.artwork} />
+          {isIreland ? <IrelandCourseArt id={id} type={course_type} /> : <PortugalSearchCardArt artwork={portugalSummary?.artwork} />}
           <div className="space-y-1 px-3 py-3 sm:px-4">
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
             {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
             <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-              {!portugalClosed && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}</span>}
+              {!portugalClosed && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
               {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
                 <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
@@ -382,9 +392,11 @@ export default function CourseCard({
                   Difficulty {difficulty}/5
                 </span>
               )}
+              {irelandInfo?.tee && <span title={`Course slope from ${irelandInfo.tee.name} tees`} className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">Slope {irelandInfo.tee.slope}</span>}
               {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
               {!portugalClosed && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
+            {isIreland && irelandTravelMonth && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
             {!portugalClosed && portugalTravel && (
               <p className="text-xs text-slate-500">{travelPrice
                 ? [travelMonthLabel(portugalTravel.month), travelPriceNote[travelPrice.basis]].filter(Boolean).join(" · ")
@@ -392,7 +404,7 @@ export default function CourseCard({
             )}
           </div>
         </Link>
-        <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
+        {!displayOnly && <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
           {portugalPlannerFooter ?? <>
           {!portugalClosed && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
           <div className="grid grid-cols-2 gap-2">
@@ -409,7 +421,7 @@ export default function CourseCard({
           </div>
           {plannerSaveError && <p className="mt-2 text-center text-xs text-red-600">{plannerSaveError}</p>}
           </>}
-        </div>
+        </div>}
       </article>
     )
   }

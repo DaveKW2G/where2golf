@@ -21,11 +21,13 @@ type PlannerCourse = {
 type CourseAddToTripButtonProps = {
   course: PlannerCourse;
   country?: "Ireland" | "Portugal";
+  travelMonth?: string;
 };
 
 export default function CourseAddToTripButton({
   course,
   country = "Ireland",
+  travelMonth,
 }: CourseAddToTripButtonProps) {
   const isPortugal = country === "Portugal";
   const plannerCoursesKey = isPortugal
@@ -34,7 +36,7 @@ export default function CourseAddToTripButton({
   const plannerTripIdKey = isPortugal
     ? "guestplaygolf_portugal_trip_id"
     : "guestplaygolf_trip_id";
-  const plannerHref = isPortugal ? "/portugal/planner" : "/ireland/planner";
+  const plannerHref = isPortugal ? "/portugal/planner" : `/ireland/planner${travelMonth ? `?travelMonth=${encodeURIComponent(travelMonth)}` : ""}`;
   const [activeTripId, setActiveTripId] = useState("");
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false);
   const [isSaving, setIsSaving] = useState(false);

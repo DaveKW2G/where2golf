@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import CourseCard from '@/components/CourseCard'
 import Link from 'next/link'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
-import { travelBandLabel, travelMonth } from '@/lib/portugal-travel-month'
+import { travelBandLabel, travelMonth, travelMonths } from '@/lib/portugal-travel-month'
 import { filterCourses, priceBands, distanceKm, type Course, type Filters } from '@/lib/course-explorer'
 export type CountyCourse = Course
 const CountyCourseMap = dynamic(() => import('@/components/CountyCourseMap'), { ssr: false, loading: () => <div className="rounded-3xl bg-white p-8">Loading map…</div> })
@@ -35,6 +35,9 @@ type Props = {
   compactMobile?: boolean
 }
 export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "", initialQueryString, compactMobile = false }: Props) {
+  const isIrelandExplorer = countryQuery === 'ireland'
+  const monthOptions = travelOptions ?? (isIrelandExplorer ? travelMonths() : undefined)
+  const [initialMonthLoaded, setInitialMonthLoaded] = useState(!isIrelandExplorer)
   const [initialQuery] = useState(() => {
     const params = new URLSearchParams(initialQueryString ?? (typeof window === 'undefined' ? '' : window.location.search))
     const queryFilters: Filters = {
@@ -56,6 +59,11 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   })
   const [filters, setFilters] = useState<Filters>(initialQuery.filters)
   const [month, setMonth] = useState(initialTravelMonth)
+  useEffect(() => {
+    if (!isIrelandExplorer) return
+    setMonth(travelMonth(new URLSearchParams(window.location.search).get('travelMonth')) || initialTravelMonth)
+    setInitialMonthLoaded(true)
+  }, [initialTravelMonth, isIrelandExplorer])
   const [sort, setSort] = useState(initialQuery.sort)
   const [view, setView] = useState<'list' | 'map'>(initialQuery.view)
   const [origin, setOrigin] = useState<[number,number] | null>(initialQuery.origin)
@@ -72,7 +80,8 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const [sheetOpen, setSheetOpen] = useState(false)
   const changeTravelMonth = (value: string) => { setMonth(value); setVisibleCount(24) }
   const courseCountLabel = (count: number) => `${count} ${count === 1 ? 'course' : 'courses'}`
-  const plannerHref = month ? `/portugal/planner?travelMonth=${encodeURIComponent(month)}` : '/portugal/planner'
+  const plannerPath = isIrelandExplorer ? '/ireland/planner' : '/portugal/planner'
+  const plannerHref = month ? `${plannerPath}?travelMonth=${encodeURIComponent(month)}` : plannerPath
 
   useEffect(() => {
     if (!sheetOpen) return
@@ -103,7 +112,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   }
 
   function change(key: keyof Filters, value: string) { setFilters(current => ({...current, [key]: value})); setVisibleCount(24) }
-  const filtered = useMemo(() => filterCourses(courses,filters,origin,sort,month), [courses,filters,origin,sort,month])
+  const filtered = useMemo(() => filterCourses(courses,filters,origin,sort,isIrelandExplorer ? "" : month), [courses,filters,origin,sort,month,isIrelandExplorer])
   const returnParams = new URLSearchParams()
   for (const [key, value] of Object.entries(filters)) {
     const isDefaultRadius = key === 'radius' && initialRadiusKm && value === String(initialRadiusKm)
@@ -121,6 +130,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   const returnTo = `${returnPath}${returnQuery ? `?${returnQuery}` : ''}`
 
   useEffect(() => {
+    if (!initialMonthLoaded) return
     if (restoringFromHistory) {
       setRestoringFromHistory(false)
       return
@@ -131,7 +141,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       const currentHash = compactMobile ? window.location.hash : ''
       window.history.replaceState(window.history.state, '', nextUrl + currentHash)
     }
-  }, [compactMobile, returnQuery, restoringFromHistory])
+  }, [compactMobile, returnQuery, restoringFromHistory, initialMonthLoaded])
 
   useEffect(() => {
     function restoreFromUrl() {
@@ -143,7 +153,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       const restoredRadius = params.get('radius') || (initialOrigin && initialRadiusKm ? String(initialRadiusKm) : '')
 
       setRestoringFromHistory(true)
-      if (travelOptions) setMonth(travelMonth(params.get('travelMonth')))
+      if (travelOptions || isIrelandExplorer) setMonth(travelMonth(params.get('travelMonth')))
       setFilters({
         ...empty,
         search: params.get('search') || '',
@@ -233,7 +243,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     return <button type="button" aria-pressed={view==='map'} onClick={()=>setView(current=>current==='map'?'list':'map')} className={`rounded-full border px-5 py-2.5 text-sm font-semibold ${view==='map'?'bg-emerald-800 text-white':'border-emerald-800 text-emerald-800'}`}>{view==='map'?'Hide map':'Show map'}</button>
   }
 
-  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={month ? {month, price: c.portugalPrices?.[month]} : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
+  const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={!isIrelandExplorer && month ? {month, price: c.portugalPrices?.[month]} : undefined} irelandTravelMonth={isIrelandExplorer && month ? month : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
   return <div>
     {compactMobile && <div className="mb-3 space-y-3 md:hidden">
       <Link href={plannerHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-900 px-4 text-sm font-semibold text-white no-underline hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
@@ -243,9 +253,9 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
         <span className="sr-only">Search for a course or town</span>
         <input type="search" value={filters.search} onChange={(event) => change('search', event.target.value)} placeholder="Search for a course or town" className="block min-h-11 w-full rounded-xl border border-emerald-900/15 bg-white px-3 text-base text-slate-900 placeholder:text-slate-600 focus:outline-emerald-700" />
       </label>
-      <div className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)] items-center gap-2">
+      <div className={`grid items-center gap-2 ${monthOptions ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)]' : 'grid-cols-2'}`}>
         <p role="status" aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums text-emerald-950">{courseCountLabel(filtered.length)}</p>
-        {travelOptions && <PortugalTravelMonth compact months={travelOptions} value={month} onChange={changeTravelMonth} />}
+        {monthOptions && <PortugalTravelMonth compact months={monthOptions} value={month} onChange={changeTravelMonth} />}
         <button ref={filterTrigger} type="button" aria-haspopup="dialog" aria-controls={sheetId} aria-expanded={sheetOpen} onClick={showFilters} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-emerald-900/15 bg-white px-1.5 text-sm font-semibold text-emerald-950 focus-visible:outline-2 focus-visible:outline-emerald-700">
           Filters {activeFilters > 0 && <span className="rounded-full bg-emerald-100 px-1.5 text-xs" aria-label={`${activeFilters} active`}>{activeFilters}</span>}<span aria-hidden="true" className="ml-0.5">☰</span>
         </button>
@@ -262,12 +272,12 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
           </div>
           <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-5 pb-4">
             <div className="grid gap-3">
-              {select('Area','area',areaChoices,true)}
+              {(countryQuery !== 'ireland' || areaChoices.length > 1) && select('Area','area',areaChoices,true)}
               {select('Price band','price',priceChoices,true)}
               {!hideCourseType && select('Course type','courseType',typeChoices,true)}
               {select('Holes','holes',holesChoices,true)}
               {select('Visitor access','when',accessChoices,true)}
-              {filters.county && select(regionLabel,'county',optionNames(counties),true)}
+              {(filters.county || (countryQuery === 'ireland' && showCounty)) && select(regionLabel,'county',optionNames(counties),true)}
             </div>
             {distanceOptions(true)}
             <div className="grid gap-3 border-t border-slate-100 pt-3">
@@ -275,7 +285,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
               <div>{mapControl()}</div>
             </div>
             {pricingNotice && <p className="text-xs leading-5 text-slate-600"><strong>Price guide:</strong> {pricingNotice}</p>}
-            <p className="text-xs leading-5 text-slate-600">Price bands can vary by month and tee time. {filterUsageNote}</p>
+            <p className="text-xs leading-5 text-slate-600">{isIrelandExplorer ? "Price filters use the course’s general budget band. Look at each course card for your selected month." : "Price bands can vary by month and tee time."} {filterUsageNote}</p>
           </div>
           <p role="status" aria-live="polite" aria-atomic="true" className="sr-only">Matching courses: {filtered.length}</p>
           <div className="grid shrink-0 grid-cols-[auto_1fr] gap-3 border-t border-emerald-900/10 px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
@@ -286,9 +296,9 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       </dialog>
     </div>}
     <div className={`mb-5 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 lg:p-5 ${compactMobile ? 'hidden md:block' : ''}`}>
-      {travelOptions && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
-        <PortugalTravelMonth months={travelOptions} value={month} onChange={changeTravelMonth} />
-        <p className="text-xs leading-5 text-emerald-950">Compare visitor green-fee bands for your month. Rates can change within a month and by tee time. {month && <Link className="font-semibold underline" href={plannerHref}>Use this month in the trip planner</Link>}</p>
+      {monthOptions && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
+        <PortugalTravelMonth months={monthOptions} value={month} onChange={changeTravelMonth} />
+        <p className="text-xs leading-5 text-emerald-950">{isIrelandExplorer ? "Course cards show checked rates for your month where available. Price filters use general budget bands." : "Compare visitor green-fee bands for your month. Rates can change within a month and by tee time."} {month && <Link className="font-semibold underline" href={plannerHref}>Use this month in the trip planner</Link>}</p>
       </div>}
       {pricingFocus && <div className="mb-5"><h2 className="text-xl font-bold text-slate-900">Choose your visitor price band</h2><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>change('price','')} aria-pressed={!filters.price} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${!filters.price?'bg-emerald-800 text-white':'border-slate-300'}`}>All prices</button>{availablePriceBands.map(b=><button key={b.value} type="button" onClick={()=>change('price',b.value)} aria-pressed={filters.price===b.value} className={`rounded-xl border px-4 py-3 text-left text-sm ${filters.price===b.value?'bg-emerald-800 text-white':'border-slate-300'}`}><strong className="block">{b.value}</strong><span className="mt-1 block text-xs">{b.range}</span></button>)}</div></div>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
@@ -307,7 +317,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       {initialRadiusKm && <p className="mt-3 text-xs leading-5 text-slate-500">This guide covers courses within {initialRadiusKm} km of {originName}. Distance filters refine this guide; for other locations, use <a className="font-semibold text-emerald-800 underline" href={`/filters?country=${encodeURIComponent(countryName)}`}>{countryName} advanced search</a>.</p>}
       <p role="status" aria-live="polite" className="mt-4 text-sm text-slate-600">Showing <strong>{filtered.length}</strong> of {courses.length} golf courses in {countyName}.</p>
     </div>
-    {filtered.length===0 ? <div className="rounded-3xl bg-white p-6 text-center">No courses match these filters. Try clearing a filter.</div> : <>{view==='map' && <div className="mb-5"><CountyCourseMap courses={month ? filtered.map(c => ({...c, price_range: c.portugalPrices?.[month] ? travelBandLabel(c.portugalPrices[month]) : null})) : filtered} initialCenter={initialCenter}/></div>}{groups ? <div className="space-y-8">{groups.map(group => {
+    {filtered.length===0 ? <div className="rounded-3xl bg-white p-6 text-center">No courses match these filters. Try clearing a filter.</div> : <>{view==='map' && <div className="mb-5"><CountyCourseMap courses={!isIrelandExplorer && month ? filtered.map(c => ({...c, price_range: c.portugalPrices?.[month] ? travelBandLabel(c.portugalPrices[month]) : null})) : filtered} initialCenter={initialCenter}/></div>}{groups ? <div className="space-y-8">{groups.map(group => {
       const matches = filtered.filter(c=>group.counties.some(county=>county.toLowerCase()===c.region?.trim().toLowerCase()))
       if (!matches.length) return null
       return <section key={group.key} id={group.key} className="scroll-mt-24"><div className="mb-4 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-6"><p className="text-xs font-semibold text-emerald-700">{matches.length} links courses</p><h2 className="mt-1 text-xl font-bold text-slate-900">{group.name}</h2><p className="mt-2 text-sm leading-6 text-slate-600">{group.description}</p>{group.key==='dublin-east' && <a href="/links-golf-near-dublin" className="mt-3 inline-block text-sm font-semibold text-emerald-800">Staying in Dublin? See Links Golf Near Dublin →</a>}</div>{renderCards(matches)}</section>

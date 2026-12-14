@@ -1,3 +1,4 @@
+import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -82,7 +83,7 @@ export default async function GolfSouthEastIrelandPage() {
   return (
     <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/golf-in-south-east-ireland" />
-      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-9 pt-6 text-white lg:pb-12 lg:pt-8">
+      <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6">
         <div className="mx-auto max-w-[480px] lg:max-w-[1120px]">
           <Link
             href="/ireland"
@@ -99,8 +100,15 @@ export default async function GolfSouthEastIrelandPage() {
             <h1 className="mt-2 text-[28px] font-bold leading-tight sm:text-[32px] lg:text-[42px] lg:leading-[1.08]">
               Golf in Ireland’s South East
             </h1>
+          </div>
+        </div>
+      </section>
 
-            <p className="mt-4 text-[15px] leading-6 text-emerald-50/95 lg:max-w-[740px] lg:text-[17px] lg:leading-7">
+      <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
+        <IrelandGuideDisclosure>
+          <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
+
+            <p className="mt-4 text-[15px] leading-6 text-slate-600 lg:max-w-[740px] lg:text-[17px] lg:leading-7">
               Explore{" "}
               <strong>
                 {courseCount} visitor-friendly golf courses
@@ -109,32 +117,28 @@ export default async function GolfSouthEastIrelandPage() {
               pricing and course information.
             </p>
 
-            <p className="mt-3 text-[15px] leading-6 text-emerald-50/95 lg:max-w-[740px] lg:text-[17px] lg:leading-7">
+            <p className="mt-3 text-[15px] leading-6 text-slate-600 lg:max-w-[740px] lg:text-[17px] lg:leading-7">
               Filter courses by county, price, visitor days, course type or holes,
               view them on a map and add your preferred rounds
               to a free golf-trip itinerary.
             </p>
 
-            <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-200">
+            <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-800">
               Plan. Share. Vote. Play.
             </p>
 
             <div className="mt-5 flex flex-wrap gap-3">
-              <span className="inline-block rounded-full bg-white/15 px-4 py-2 text-sm font-semibold text-white backdrop-blur">
+              <span className="inline-block rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-950 backdrop-blur">
                 {courseCount} courses in Ireland’s South East
               </span>
 
               {courseTypes.length > 0 && (
-                <span className="hidden rounded-full bg-white/10 px-4 py-2 text-sm font-semibold text-white/90 backdrop-blur sm:inline-block">
+                <span className="hidden rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-950/90 backdrop-blur sm:inline-block">
                   Compare course types & prices
                 </span>
               )}
             </div>
           </div>
-        </div>
-      </section>
-
-      <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
           <section className="min-w-0 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:flex lg:h-full lg:flex-col lg:p-7">
             <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-emerald-800">
@@ -264,6 +268,7 @@ export default async function GolfSouthEastIrelandPage() {
             </div>
           </aside>
         </div>
+        </IrelandGuideDisclosure>
 
         <section className="mt-6">
           <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -297,7 +302,7 @@ export default async function GolfSouthEastIrelandPage() {
               Ireland’s South East.
             </div>
           ) : (
-            <CountyCourseExplorer
+            <CountyCourseExplorer compactMobile
               courses={courses}
               countyName="Ireland’s South East"
               source="golf-in-south-east-ireland"

@@ -123,7 +123,7 @@ function getPlannerHref(country?: string | null, tripId?: string, month = "") {
 
   const query = new URLSearchParams()
   if (tripId && tripId !== "undefined" && tripId !== "null") query.set("tripId", tripId)
-  if (country === "portugal" && month) query.set("travelMonth", month)
+  if ((country === "portugal" || country === "ireland") && month) query.set("travelMonth", month)
   return `${baseHref}${query.size ? `?${query}` : ""}`
 }
 
@@ -157,7 +157,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
   const isPlannerMode = params.source === "planner" || params.planner === "true"
 
   const month = selectedCountry === "portugal" ? travelMonth(params.travelMonth) : ""
-  const plannerHref = getPlannerHref(selectedCountry, params.tripId, month)
+  const irelandMonth = selectedCountry === "ireland" ? travelMonth(params.travelMonth) : ""
+  const plannerHref = getPlannerHref(selectedCountry, params.tripId, month || irelandMonth)
 
   let userLat = params.lat ? Number(params.lat) : null
   let userLng = params.lng ? Number(params.lng) : null
@@ -439,7 +440,8 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
 
       <div className="mx-auto max-w-[1180px] px-5 py-7">
         {error && <p>Error loading courses</p>}
-        {selectedCountry === "portugal" && <PortugalTravelResults months={travelMonths()} value={month} query={resultsQuery.toString()} />}
+        {(selectedCountry === "portugal" || selectedCountry === "ireland") && <PortugalTravelResults months={travelMonths()} value={month || irelandMonth} query={resultsQuery.toString()} />}
+        {irelandMonth && params.price && <p className="mb-3 text-sm text-slate-600">The price filter uses general budget bands. Cards show evidence for your selected month.</p>}
         {!error && sortedCourses.length === 0 && selectedCountry === "portugal" && <p className="mb-4 text-sm text-slate-600">No courses match these filters. Try another month or price band.</p>}
 
         {!isPlannerMode && selectedCountry === "ireland" && (
@@ -475,6 +477,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
             <CourseCard
               key={course.id}
               {...course}
+              irelandTravelMonth={irelandMonth || undefined}
               portugalSummary={portugalById.get(course.id)?.portugalSummary}
               portugalTravel={month ? {month, price: portugalById.get(course.id)?.portugalPrices?.[month]} : undefined}
               userLat={userLat}

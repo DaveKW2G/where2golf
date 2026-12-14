@@ -7,14 +7,14 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: "GuestPlayGolf | Find Courses & Plan Golf Trips",
   description:
-    "Find golf courses you can play as a visiting golfer or independent guest. Compare courses in Ireland, Switzerland and Portugal, then plan better golf trips with GuestPlayGolf.",
+    "Find visitor-friendly golf courses in Ireland, Switzerland and Portugal. Compare visitor access and green-fee information, then plan and share your golf trip.",
   alternates: {
     canonical: siteUrl,
   },
   openGraph: {
     title: "GuestPlayGolf | Find Courses & Plan Golf Trips",
     description:
-      "Find golf courses you can play, compare visitor access and plan better golf trips with GuestPlayGolf.",
+      "Find golf courses you can play, compare visitor access and green-fee information, and plan your golf trip.",
     url: siteUrl,
     siteName: "GuestPlayGolf",
     type: "website",

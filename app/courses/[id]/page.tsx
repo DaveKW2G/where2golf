@@ -1,3 +1,7 @@
+import IrelandCourseFees, { hasIrelandCoursePricing } from "@/components/IrelandCourseFees";
+import IrelandCourseArt from "@/components/IrelandCourseArt";
+import { irelandCardSummary } from "@/lib/ireland-card-summary";
+import { travelMonth } from "@/lib/portugal-travel-month";
 import { courseAliasFilter } from "@/lib/course-aliases";
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
@@ -253,7 +257,9 @@ export async function generateMetadata({
     : `${data.course_name} | Guest Play & Handicap | GuestPlayGolf`;
 
   const description = isIreland
-    ? `Planning to play ${data.course_name}? Find visitor access, green fees, course information and nearby golf courses. Planning a golf trip? Use GuestPlayGolf's free trip planner to share and vote with friends.`
+    ? hasIrelandCoursePricing(data.id)
+      ? `See ${data.course_name} green fees in ${regionName}, including published prices and dated tee-time quotes where available. Check access and compare nearby golf courses.`
+      : `Find visitor access, course information, green-fee guidance and nearby golf courses for ${data.course_name} in ${regionName}.`
     : isPortugal
       ? `Planning to play ${data.course_name}? Find visitor access, the latest published tariff guidance, course information and nearby Algarve golf courses.`
       : `Planning to play ${data.course_name}? Find guest play rules, handicap requirements, course information and nearby golf courses. Planning a golf trip? Use GuestPlayGolf's free trip planner to share and vote with friends.`;
@@ -681,10 +687,6 @@ export default async function CoursePage({
   const resolvedParams = await params;
   const resolvedSearchParams = searchParams ? await searchParams : {};
 
-  if (Object.keys(resolvedSearchParams).length > 0) {
-    permanentRedirect(`/courses/${encodeURIComponent(resolvedParams.id)}`);
-  }
-
   const supabase = await createClient();
 
   const { data, error } = await supabase
@@ -724,6 +726,12 @@ export default async function CoursePage({
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
+  const irelandTravelMonth = isIreland ? travelMonth(resolvedSearchParams.travelMonth) : "";
+  if (Object.keys(resolvedSearchParams).some(key => key !== "travelMonth") ||
+      (Object.hasOwn(resolvedSearchParams,"travelMonth") && !irelandTravelMonth)) {
+    permanentRedirect(`/courses/${encodeURIComponent(resolvedParams.id)}${irelandTravelMonth ? `?travelMonth=${irelandTravelMonth}` : ""}`);
+  }
+  const irelandInfo = isIreland ? irelandCardSummary(course.id) : null;
   const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
@@ -964,7 +972,7 @@ export default async function CoursePage({
           ) : (
             <>
           <div className="relative h-60 w-full overflow-hidden bg-slate-200 sm:h-72 lg:h-[420px]">
-            {course.course_image ? (
+            {isIreland ? <IrelandCourseArt id={course.id} type={course.course_type} fill /> : course.course_image ? (
               <img
                 src={course.course_image}
                 alt={`${course.course_name} golf course in ${course.town}`}
@@ -1046,7 +1054,7 @@ export default async function CoursePage({
                       </span>
                     )}
 
-                    {course.price_range && (
+                    {!isIreland && course.price_range && (
                       <span className="rounded-full bg-yellow-100 px-3 py-1 text-[12px] font-bold text-yellow-800">
                         {course.price_range}
                       </span>
@@ -1087,6 +1095,11 @@ export default async function CoursePage({
               </Link>
             </div>
 
+            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} />}
+            {irelandInfo?.tees.length ? <details className="border-b border-slate-200 px-5 py-4 lg:col-span-2 lg:px-8">
+              <summary className="cursor-pointer font-semibold text-emerald-900">Tee ratings and slope</summary>
+              <dl className="mt-3 grid gap-2 sm:grid-cols-2">{irelandInfo.tees.map((tee,i)=><div key={i} className="rounded-xl bg-slate-50 p-3 text-sm"><dt className="font-bold">{tee.name}</dt><dd>Par {tee.par} · Course rating {tee.rating} · Slope {tee.slope}{tee.yards ? ` · ${tee.yards} yd` : ""}</dd></div>)}</dl>
+            </details> : null}
             <div className="border-b border-slate-200 lg:col-span-2">
               <div className="lg:grid lg:grid-cols-3">
                 <DetailRow label="Season" value={course.season} />
@@ -1098,10 +1111,7 @@ export default async function CoursePage({
                       value={`${course.holes} holes`}
                     />
 
-                    <DetailRow
-                      label="Golf Ireland Discount"
-                      value={golfIrelandDiscountText}
-                    />
+                    {irelandInfo?.par && <DetailRow label="Par" value={String(irelandInfo.par)} />}
                   </>
                 ) : isPortugal ? (
                   <>
@@ -1140,6 +1150,7 @@ export default async function CoursePage({
                   {isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
                       country={isPortugal ? "Portugal" : "Ireland"}
+                      travelMonth={irelandTravelMonth}
                       course={{
                         id: course.id,
                         course_name: course.course_name,
@@ -1263,7 +1274,7 @@ export default async function CoursePage({
                     </h2>
 
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
-                      {isPortugal && portugalProfile ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
+                      {isIreland || (isPortugal && portugalProfile) ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
                   </section>
                 )}
@@ -1287,7 +1298,14 @@ export default async function CoursePage({
                     </p>
 
                     <div className="mt-5 grid gap-4 sm:grid-cols-2">
-                      {nearbyCourses.map((nearbyCourse) => isPortugal ? (
+                      {nearbyCourses.map((nearbyCourse) => isIreland ? (
+                        <CourseCard key={nearbyCourse.id} id={nearbyCourse.id} country="Ireland"
+                          course_name={nearbyCourse.course_name} town={nearbyCourse.town} region={nearbyCourse.region}
+                          holes={nearbyCourse.holes ?? undefined} independent_guest_days={nearbyCourse.independent_guest_days}
+                          price_range={nearbyCourse.price_range ?? undefined} course_type={nearbyCourse.course_type ?? undefined}
+                          distance={nearbyCourse.distanceKm} max_handicap={nearbyCourse.max_handicap ?? undefined}
+                          irelandTravelMonth={irelandTravelMonth} displayOnly />
+                      ) : isPortugal ? (
                         <CourseCard
                           key={nearbyCourse.id}
                           id={nearbyCourse.id}
