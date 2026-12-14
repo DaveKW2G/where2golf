@@ -436,4 +436,31 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       ],
     },
   },
+
+  121:{
+    county:"derry",jurisdiction:"northern-ireland",routing:"Portstewart Old Course",holes:18,
+    artwork:{url:"/course-art/ireland-portstewart-old-v1.webp",width:1536,height:1024,
+      alt:"Illustration of the historic Old Course at Portstewart with fairways beside its rocky shore",position:"center 43%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"Current R&A course ratings and confirmed club scorecard distance.",
+    defaultTee:"white",par:65,
+    tees:[
+      ["white","men",null,62.1,94,65],
+      ["red","men",null,60.8,89,65],
+      ["red","women",4395,63.7,99,66],
+      ["white","women",null,65.8,104,66],
+    ],
+    access:"Visitor times from 9am",
+    visitorHeading:"Portstewart Golf Club · historic Old Course on Portmore Road.",
+    visitorAccess:"Tee times from sunrise to 9am are reserved for members every day. Select Old Course, not Strand or Riverside; the Old Course has a separate entrance in Portstewart town.",
+    visitorTerms:"The club’s published standard fee is for adults; the tee sheet lists a separate junior rate, with proof of age required at check-in.",
+    overview:"The opening eight holes follow the rocky shoreline east of Portstewart; the final ten turn inland.",
+    address:"Portstewart Golf Club, Old Course, Portmore Road, Portstewart, BT55 7BE, Northern Ireland",
+    bookingUrl:"https://visitors.brsgolf.com/portstewart#/course/5",
+    facilities:["restaurant"],
+    facilityNotes:{restaurant:"Amici is beside the Old Course. Clubhouse food and drinks are separately available on Strand Road, not at the Old Course entrance."},
+    pubRates:{
+      source:"https://www.portstewartgc.co.uk/booking-and-rates/",
+      standard:{year:2027,weekday:20,weekend:25},
+    },
+  },
 };
