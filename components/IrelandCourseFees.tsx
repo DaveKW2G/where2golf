@@ -24,6 +24,12 @@ function twilightSeason(entry: Entry, slots: Entry[][]) {
   return main === off ? -1 : main ? 0 : 1;
 }
 
+const doonbegGuide = {
+  "2027-04": { label:"April 2027 booking examples", dates:"14 and 17 April · checked 11 Dec 2026", weekday:"€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" },
+  "2027-07": { label:"July 2027 booking examples", dates:"14 and 17 July · checked 14 Dec 2026", weekday:"€€€€€", weekend:"€€€€€", twilight:"N/A" },
+  "2027-09": { label:"September 2027 booking examples", dates:"8 and 11 September · checked 14 Dec 2026", weekday:"€€€€€", weekend:"€€€€€", twilight:"N/A" },
+} as const;
+const doonbegMain = { label:"Main season", dates:"Booking examples in April, July and September 2027; not a season tariff.", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" };
 export function hasIrelandCoursePricing(id:number) {
  const data = rates[String(id)];
  return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
@@ -36,6 +42,8 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  const closure = month ? irelandVisitorClosure(id,month) : null;
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
+ const selectedDoonbegGuide = doonbegExamplesOnly ? doonbegGuide[month as keyof typeof doonbegGuide] : undefined;
+ const shownDoonbegGuide = selectedDoonbegGuide ?? doonbegMain;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
  const unassignedTwilight = twilight.filter(row=>twilightSeason(row,data.slots)===-1);
  const selectedTwilight = selected && !closure?.full && !data.held
@@ -45,7 +53,7 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  return <section id="ireland-course-fees" className="mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8">
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
   <div className="mt-3 max-w-xs"><IrelandDetailMonth id={id} months={travelMonths()} value={month}/></div>
-  {selected && (!doonbegExamplesOnly || month!=="2027-04") && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
+  {selected && !selectedDoonbegGuide && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
     <h3 className="font-bold text-emerald-950">{travelMonthLabel(month)} green fees</h3>
     <dl className="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">{selected.prices.map(p=><div key={p.slot} className="min-w-0">
       <dt className="font-semibold capitalize">{p.slot}</dt>
@@ -55,14 +63,17 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
     {(selected.limited || selected.dated) && <p className="mt-2 text-xs text-slate-600">Bands can vary within the month. See date details below and confirm your tee time with the club.</p>}
   </div>}
   {data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
-    <p className="text-sm text-slate-700">No 2027 18-hole season tariff confirmed. The bands below are examples for individual dates, checked 11 Dec 2026.</p>
-    <ul className="mt-3 grid gap-2 sm:grid-cols-2">{[...data.examples].reverse().map((entry,i)=><li className="rounded-xl border border-emerald-100 bg-white p-3 text-sm" key={i}>
-      <div className="flex flex-wrap justify-between gap-2 font-semibold text-emerald-950">
-        <span>{entry.date==="14 Apr 2027" ? "Weekday · Wed 14 Apr 2027" : entry.date==="17 Apr 2027" ? "Weekend · Sat 17 Apr 2027" : entry.date}</span>
-        <span>{band(entry)}</span>
-      </div>
-    </li>)}</ul>
-    <p className="mt-2 text-sm"><strong className="text-emerald-950">Twilight:</strong> <span title={twilight.length ? undefined : "No verified twilight rate"}>{twilight.length ? displayBands(twilight) : "N/A"}</span></p>
+    <section className="rounded-xl border border-emerald-100 bg-white p-3">
+      <h3 className="font-bold text-emerald-950">{shownDoonbegGuide.label}</h3>
+      <p className="mt-1 text-xs text-slate-600">{shownDoonbegGuide.dates}{selectedDoonbegGuide ? ". These are dated examples, not a season tariff." : ""}</p>
+      <dl className="mt-2 divide-y divide-emerald-50">
+        {([["Weekday",shownDoonbegGuide.weekday],["Weekend",shownDoonbegGuide.weekend],["Twilight",shownDoonbegGuide.twilight]] as const).map(([label,guideBand])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+          <dt className="text-slate-700">{label}</dt>
+          <dd className="text-right font-semibold text-emerald-950" title={guideBand==="N/A" ? "No separately verified twilight rate" : undefined}>{guideBand}</dd>
+        </div>)}
+      </dl>
+    </section>
+    <p className="mt-2 text-sm"><strong className="text-emerald-950">Off-season:</strong> No 18-hole band verified.</p>
   </div> : <>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       {seasons.map((name,i)=>{
