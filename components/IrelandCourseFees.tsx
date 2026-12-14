@@ -1,5 +1,5 @@
 import IrelandDetailMonth from "./IrelandDetailMonth";
-import { irelandMonthPrice } from "@/lib/ireland-course-calendar";
+import { irelandMonthPrice, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { travelMonths, travelMonthLabel } from "@/lib/portugal-travel-month";
 import content from "@/lib/ireland-course-fees.json";
 type Entry = {band:string, amount:string, label?:string, date?:string, conditions?:string, source:string, short?:boolean, closed?:boolean, fallback?:boolean};
@@ -14,6 +14,7 @@ export default function IrelandCourseFees({id, month = ""}:{id:number;month?:str
 const data = rates[String(id)];
 if(!data)return null;
 const selected=month ? irelandMonthPrice(id,month) : null;
+const closure=month ? irelandVisitorClosure(id,month) : null;
 const any=data.slots.some(list=>list.length>0);
 return <section id="ireland-course-fees" className="mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8">
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
@@ -22,7 +23,7 @@ return <section id="ireland-course-fees" className="mx-5 my-5 min-w-0 rounded-3x
     <h3 className="font-bold text-emerald-950">{travelMonthLabel(month)} green fees</h3>
     <dl className="mt-2 grid grid-cols-2 gap-3 text-sm">{selected.prices.map(p=><div key={p.slot} className="min-w-0">
       <dt className="font-semibold capitalize">{p.slot}</dt>
-      <dd>{p.amount || (p.closed?"Check closure dates":"Not confirmed")}</dd>
+      <dd>{p.amount || (closure?.full?"Closed to visitors":p.closed?"Check closure dates":"Not confirmed")}</dd>
       {p.amount && <dd className="text-xs text-slate-600">{p.basis==="dated"?"Dated booking examples":p.partial||p.closed?"Published for part of the month":"Published rate"}</dd>}
     </div>)}</dl>
     {(selected.limited || selected.dated) && <p className="mt-2 text-xs text-slate-600">Prices can vary within the month. See date details below and confirm your tee time with the club.</p>}

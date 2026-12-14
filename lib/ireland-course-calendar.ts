@@ -35,3 +35,22 @@ export function irelandMonthPrice(id:number,month:string){
   dated:prices.some(p=>p.basis==="dated"),
   limited:prices.some(p=>p.closed||p.partial),closed:!available.length&&prices.some(p=>p.closed)};
 }
+
+// Both day categories must explicitly carry the same dated closure. A missing
+// tee time, a single unavailable day or an unpublished rate is not a closure.
+export function irelandVisitorClosure(id:number, month = "", today = new Date()){
+ const rows = data[String(id)] ?? [];
+ const calendarDate = () => new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).format(today);
+ const first = travelMonth(month) ? month+"-01" : calendarDate();
+ const last = travelMonth(month)
+  ? month+"-"+new Date(Date.UTC(+month.slice(0,4),+month.slice(5),0)).getUTCDate()
+  : first;
+ const closure = rows.find(row=> row[9]==="c" && row[0]==="weekday" && row[4] && row[5] &&
+   row[4]<=last && row[5]>=first &&
+   rows.some(other=>other[9]==="c"&&other[0]==="weekend"&&other[4]===row[4]&&other[5]===row[5]));
+ if(!closure)return null;
+ return {through:closure[5], full:closure[4]<=first&&closure[5]>=last};
+}
+export function irelandClosureDate(date:string){
+ return new Intl.DateTimeFormat("en-IE",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
+}

@@ -1,3 +1,4 @@
+import { irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
@@ -315,6 +316,11 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
   }
 
   let sortedCourses = courses ? [...courses] : []
+  if (params.today === "true") {
+    sortedCourses = sortedCourses.filter(course =>
+      course.country?.toLowerCase() !== "ireland" || !irelandVisitorClosure(course.id)
+    )
+  }
 
   if (params.today === "true" || params.guestPlay || params.price || isPlannerMode) {
     sortedCourses = sortedCourses.filter(course =>

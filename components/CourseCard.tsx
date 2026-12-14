@@ -4,7 +4,7 @@ import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-vi
 
 import Link from 'next/link'
 import IrelandCourseArt from '@/components/IrelandCourseArt'
-import { irelandMonthPrice } from '@/lib/ireland-course-calendar'
+import { irelandClosureDate, irelandMonthPrice, irelandVisitorClosure } from '@/lib/ireland-course-calendar'
 import { irelandCardSummary, irelandCardTone } from '@/lib/ireland-card-summary'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
 import type { PortugalCourseSummary } from '@/lib/portugal-course-summary'
@@ -227,7 +227,11 @@ export default function CourseCard({
   const activeTripIdForLink = urlTripId || storedTripIdState
   const plannerHref = getPlannerHref(countryValue, activeTripIdForLink, portugalTravel?.month || irelandTravelMonth)
 
-  const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL : getAccessLabel(independent_guest_days, isIreland || isPortugal)
+  const closure = isIreland ? irelandVisitorClosure(id, irelandTravelMonth) : null
+  const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL
+    : closure ? ("Closed through " + irelandClosureDate(closure.through))
+    : isIreland && id === 103 ? "Seasonal visitor access"
+    : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
   const plannerCourse: PlannerCourse = useMemo(
     () => ({
@@ -382,8 +386,8 @@ export default function CourseCard({
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
             {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
             <div className="flex flex-wrap items-center gap-1.5 pt-1.5">
-              {!portugalClosed && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
-              {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
+              {!portugalClosed && !closure?.full && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
+              {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed || closure ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
                 <span title="Indicative difficulty from the default tees" className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
                   <span aria-hidden="true" className="inline-flex gap-0.5">
@@ -394,9 +398,9 @@ export default function CourseCard({
               )}
               {irelandInfo?.tee && <span title={`Course slope from ${irelandInfo.tee.name} tees`} className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">Slope {irelandInfo.tee.slope}</span>}
               {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
-              {!portugalClosed && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
+              {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
-            {isIreland && irelandTravelMonth && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
+            {isIreland && irelandTravelMonth && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
             {!portugalClosed && portugalTravel && (
               <p className="text-xs text-slate-500">{travelPrice
                 ? [travelMonthLabel(portugalTravel.month), travelPriceNote[travelPrice.basis]].filter(Boolean).join(" · ")
@@ -413,7 +417,7 @@ export default function CourseCard({
             ) : (
               <Link href={href} onClick={handleCourseClick} className={secondary}>View Course <span aria-hidden="true">↗</span></Link>
             )}
-            {!portugalClosed && (isPlannerMode || hasActiveTrip ? (
+            {!portugalClosed && !(closure?.full && irelandTravelMonth) && (isPlannerMode || hasActiveTrip ? (
               <button type="button" onClick={handleAddToPlanner} disabled={isSavingToPlanner} className={`${isAddedToPlanner ? secondary : primary} disabled:opacity-70`}>
                 {isSavingToPlanner ? 'Adding...' : isAddedToPlanner ? 'Added to Trip' : 'Add to Trip'}
               </button>
@@ -454,7 +458,7 @@ export default function CourseCard({
           </p>
         )}
 
-        {!portugalClosed && getSingleParam(searchParams?.today) === 'true' &&
+        {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' &&
           isLikelyOpenToday(independent_guest_days) && (
             <div className="mt-2">
               <span className="rounded-full bg-green-600 px-3 py-1 text-[12px] font-semibold text-white">

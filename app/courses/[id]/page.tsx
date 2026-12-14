@@ -1,3 +1,4 @@
+import { irelandClosureDate, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import IrelandCourseFees, { hasIrelandCoursePricing } from "@/components/IrelandCourseFees";
 import IrelandCourseArt from "@/components/IrelandCourseArt";
 import { irelandCardSummary } from "@/lib/ireland-card-summary";
@@ -895,10 +896,12 @@ export default async function CoursePage({
         ? "Handicap Required"
         : "Handicap Not Specified";
 
-  const accessLabel = getAccessLabel(
-    course.independent_guest_days,
-    country,
-  );
+  const closure = isIreland ? irelandVisitorClosure(course.id, irelandTravelMonth) : null;
+  const oldHead = isIreland && course.id === 103;
+  const accessLabel = closure
+    ? "Closed through " + irelandClosureDate(closure.through)
+    : oldHead ? "Seasonal visitor access"
+    : getAccessLabel(course.independent_guest_days, country);
 
   const golfIrelandDiscountText =
     course.golf_ireland_discount &&
@@ -1060,7 +1063,7 @@ export default async function CoursePage({
                       </span>
                     )}
 
-                    <span className="rounded-full bg-emerald-100 px-3 py-1 text-[12px] font-medium text-emerald-800">
+                    <span className={`rounded-full px-3 py-1 text-[12px] font-medium ${closure ? "bg-amber-100 text-amber-950" : "bg-emerald-100 text-emerald-800"}`}>
                       {accessLabel}
                     </span>
 
@@ -1087,6 +1090,9 @@ export default async function CoursePage({
                 )}
               </div>
 
+              {oldHead && <p className="mt-3 text-sm text-slate-700">
+                2027 visitor season: 14 April–31 October. <a className="text-emerald-800 underline" href="https://www.oldhead.com/rates-reservations/">Club dates and rates</a>
+              </p>}
               <Link
                 href={priceGuideHref}
                 className="mt-3 inline-block text-sm font-semibold text-emerald-700 no-underline hover:text-emerald-900"
@@ -1102,7 +1108,7 @@ export default async function CoursePage({
             </details> : null}
             <div className="border-b border-slate-200 lg:col-span-2">
               <div className="lg:grid lg:grid-cols-3">
-                <DetailRow label="Season" value={course.season} />
+                <DetailRow label="Season" value={oldHead ? "14 April–31 October 2027" : course.season} />
 
                 {isIreland ? (
                   <>
@@ -1147,7 +1153,9 @@ export default async function CoursePage({
             <div className="grid min-w-0 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <aside className="order-1 border-b border-slate-200 px-5 py-5 lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:px-6 lg:py-6">
                 <div className="lg:sticky lg:top-6">
-                  {isIreland || (isPortugal && !portugalClosed) ? (
+                  {isIreland && closure?.full && irelandTravelMonth ? (
+                    <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">Closed to visitors in your selected month. Choose another month to plan a round here.</p>
+                  ) : isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
                       country={isPortugal ? "Portugal" : "Ireland"}
                       travelMonth={irelandTravelMonth}
@@ -1274,7 +1282,12 @@ export default async function CoursePage({
                     </h2>
 
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
-                      {isIreland || (isPortugal && portugalProfile) ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
+                      {oldHead
+                        ? course.notes.split("\n\nGPG Price Guide:")[0].replace(
+                            "Visitor access is available during the playing season, with the course operating from late April through October.",
+                            "The club’s published 2027 visitor season is 14 April to 31 October. The course is closed from 1 November 2026 through 13 April 2027.",
+                          )
+                        : isIreland || (isPortugal && portugalProfile) ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
                   </section>
                 )}
