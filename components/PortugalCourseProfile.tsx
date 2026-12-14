@@ -18,6 +18,17 @@ const frames:Record<string,string>={"Parkland":"#174c35","Links":"#c3a86e","Heat
 const groups:Record<string,string[]>={Practice:["driving_range","putting_green","chipping_area","practice_bunker"],Clubhouse:["clubhouse","restaurant","bar","pro_shop"],Equipment:["buggy_hire","trolley_hire","club_hire","electric_trolley"],"Other services":["golf_lessons","locker_rooms","accommodation","golf_academy"]};
 const icons:Record<string,string>={driving_range:"M5 19V5l12 4-12 4M3 19h8",putting_green:"M3 19q9-5 18 0M12 18V3l8 3-8 3",chipping_area:"M3 17q8-11 17 0M3 20h18",practice_bunker:"M3 14q9-7 18 0v5H3z",clubhouse:"M3 10l9-7 9 7M5 9v12h14V9M10 21v-7h4v7",restaurant:"M5 3v7m4-7v7M3 3v5q0 3 4 3v10M17 3q-4 4-4 10h4v8M17 3v10",bar:"M5 3h14l-7 10zM12 13v7m-5 0h10",pro_shop:"M4 8h16l-2 13H6zM9 8V5a3 3 0 0 1 6 0v3",buggy_hire:"M3 16V9h13l5 7v3H3zM6 9V5h10v4M16 9v7",trolley_hire:"M4 3h3l6 12 6 2M8 7l7-2 4 10-6 2",club_hire:"M7 9l2 12h8l2-12zM9 9L6 3H3m10 6V3h3m0 6 4-5h2"};
 function Icon({name}:{name:string}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-emerald-700"><path d={icons[name]||"M4 12l5 5L20 6"}/></svg>}
+export function CourseFacilities({ known, notes, sources }: { known: readonly string[]; notes?: Record<string,string>; sources?: { href:string; label:string }[] }) {
+ const listed=Object.values(groups).flat();
+ const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
+ const names:Record<string,string> = {caddies:"Walking caddies",forecaddies:"Forecaddies",chipping_area:"Pitching and chipping",practice_bunker:"Practice bunkers",trolley_hire:"Push/pull trolley hire",electric_trolley:"Electric trolley hire",buggy_hire:"Buggy by medical approval"};
+ return <section className="border-b border-slate-200 px-4 py-4 lg:col-span-2 lg:px-7">
+ <h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
+ {Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>
+ {items.filter(a=>known.includes(a)).length ? items.filter(a=>known.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-start gap-2 text-sm text-slate-700"><Icon name={a}/><div>{notes ? names[a]||label(a) : label(a)}{notes?.[a] && <span className="block text-xs text-slate-600">{notes[a]}</span>}</div></div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}
+ </div>{sources?.length ? <div className="mt-3 flex flex-wrap gap-3 text-xs font-semibold text-emerald-800">{sources.map(source=><a key={source.href} className="underline" href={source.href}>{source.label}</a>)}</div> : null}
+ </section>;
+}
 const descriptions=["Forgiving","Moderate","Balanced","Challenging","Very challenging"];
 const feeLabels:Record<string,string>={high_season:"High season",mid_season:"Mid season",low_season:"Low season",premium_season:"Premium season",twilight:"Twilight",standard_visitor:"Standard round",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
 export default function PortugalCourseProfile(p:Props){
@@ -52,9 +63,9 @@ export default function PortugalCourseProfile(p:Props){
  const headlineRows=feeRows.filter(row=>row.bands&&(!hasSeasonBands||row.k!=="standard_visitor"));
  const only2026=headlineRows.length>0&&headlineRows.every(row=>row.fees.every(isPortugal2026Fee));
 
- const known=profile?.amenities??[];
- const listed=Object.values(groups).flat();
- const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
+ const legacyKnown=profile?.amenities??[];
+ const legacyListed=Object.values(groups).flat();
+ const legacyFacilityGroups={...groups,"Other services":[...groups["Other services"],...legacyKnown.filter(a=>!legacyListed.includes(a))]};
  const toggle=(active:boolean)=>"rounded-md px-2.5 py-1.5 text-xs font-semibold "+(active?"bg-emerald-800 text-white":"text-slate-700");
  return <>
  <section className="grid gap-5 border-b border-slate-200 px-4 py-4 lg:grid-cols-[minmax(0,1.04fr)_minmax(0,1fr)] lg:px-7 lg:py-6">
@@ -102,7 +113,7 @@ export default function PortugalCourseProfile(p:Props){
  {only2026&&<p className="mt-2 text-xs text-slate-600">Indicative 2026 pricing.</p>}
  </> : <p className="mt-2 text-sm text-slate-600">Price band unavailable. Check with the club.</p>}
  </section>
- <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">{Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>{items.filter(a=>known.includes(a)).length?items.filter(a=>known.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-center gap-2 text-sm text-slate-700"><Icon name={a}/>{label(a)}</div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}</div></section>
+ <section className="border-b border-slate-200 px-4 py-4 lg:px-7"><h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">{Object.entries(legacyFacilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>{items.filter(a=>legacyKnown.includes(a)).length?items.filter(a=>legacyKnown.includes(a)).map(a=><div key={a} className="mt-1.5 flex items-center gap-2 text-sm text-slate-700"><Icon name={a}/>{label(a)}</div>):<p className="mt-1 text-xs text-slate-500">N/A</p>}</div>)}</div></section>
  </>}
  </>;
 }

@@ -4,7 +4,7 @@ import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-vi
 
 import Link from 'next/link'
 import { irelandCourseCollection } from '@/lib/ireland-course-collection'
-import IrelandCourseArt from '@/components/IrelandCourseArt'
+import IrelandCourseArt, { hasIrelandCourseIllustration } from '@/components/IrelandCourseArt'
 import { irelandClosureDate, irelandMonthPrice, irelandVisitorClosure } from '@/lib/ireland-course-calendar'
 import { irelandCardSummary, irelandCardTone } from '@/lib/ireland-card-summary'
 import PortugalSearchCardArt from '@/components/PortugalSearchCardArt'
@@ -38,6 +38,7 @@ interface CourseCardProps {
 
   portugalPlannerFooter?: ReactNode
   displayOnly?: boolean
+  viewOnly?: boolean
   irelandTravelMonth?: string
   irelandSelectedRate?: {label: string; band: string; period?: string}
 }
@@ -197,6 +198,7 @@ export default function CourseCard({
   portugalTravel,
   portugalPlannerFooter,
   displayOnly = false,
+  viewOnly = false,
   irelandTravelMonth,
   irelandSelectedRate,
 }: CourseCardProps) {
@@ -232,7 +234,7 @@ export default function CourseCard({
 
   const closure = isIreland ? irelandVisitorClosure(id, irelandTravelMonth) : null
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL
-    : closure ? ("Closed through " + irelandClosureDate(closure.through))
+    : closure ? (id===99 && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through))
     : isIreland && id === 103 ? "Seasonal visitor access"
     : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
@@ -386,6 +388,7 @@ export default function CourseCard({
         <Link href={href} onClick={handleCourseClick} className="block grow no-underline">
           {isIreland && !collection ? <IrelandCourseArt id={id} type={course_type} /> : <PortugalSearchCardArt artwork={collection?.artwork ?? portugalSummary?.artwork} />}
           <div className="space-y-1 px-3 py-3 sm:px-4">
+            {viewOnly && isIreland && !hasIrelandCourseIllustration(id) && <p className="text-[10px] text-slate-500">Illustrative image</p>}
             <h3 className="text-[17px] font-bold leading-tight tracking-tight text-slate-900">{course_name}</h3>
             <p className="text-sm text-slate-600">{[town, region].filter(Boolean).join(", ")}{distance != null && ` · ${distance.toFixed(1)} km`}</p>
             {facts && <p className="pt-1 text-[13px] font-semibold text-slate-700">{facts}</p>}
@@ -414,7 +417,7 @@ export default function CourseCard({
           </div>
         </Link>
         {!displayOnly && <div className="border-t border-slate-100 px-3 py-2 sm:px-4">
-          {portugalPlannerFooter ?? <>
+          {viewOnly ? <Link href={href} onClick={handleCourseClick} className={`${secondary} w-full`}>View Course <span aria-hidden="true">↗</span></Link> : portugalPlannerFooter ?? <>
           {!portugalClosed && hasActiveTrip && !isPlannerMode && <p className="mb-2 rounded-lg bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">Active golf trip detected</p>}
           <div className="grid grid-cols-2 gap-2">
             {isPlannerMode && !portugalClosed ? (

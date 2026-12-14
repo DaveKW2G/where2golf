@@ -16,6 +16,8 @@ const courseIllustrations: Record<number, { src: string; alt: string; position: 
   205: { src: "/course-art/ireland-strandhill-v1.webp", alt: "Illustration of Strandhill Golf Club with Knocknarea and its summit cairn beyond the links", position: "center 36%" },
 };
 
+export function hasIrelandCourseIllustration(id:number) { return Boolean(courseIllustrations[id]); }
+
 function Tree({ x, y, height, color }: { x: number; y: number; height: number; color: string }) {
   return <g transform={`translate(${x} ${y}) scale(${height / 60})`}>
     <path d="M-2 2v-35h4V2z" fill="#534d36" />

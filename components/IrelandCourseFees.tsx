@@ -29,7 +29,7 @@ export function hasIrelandCoursePricing(id:number) {
  return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
 }
 
-export default function IrelandCourseFees({id, month = ""}:{id:number;month?:string}){
+export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:number;month?:string;seasonNotes?: readonly string[]}){
  const data = rates[String(id)];
  if(!data)return null;
  const selected = month ? irelandMonthPrice(id,month) : null;
@@ -68,6 +68,7 @@ export default function IrelandCourseFees({id, month = ""}:{id:number;month?:str
           ? tariffEntries[0].date : undefined;
         return <section key={name} className="min-w-0 rounded-xl border border-emerald-100 bg-white p-3">
           <h3 className="font-bold text-emerald-950">{name}</h3>
+          {seasonNotes?.[i] && <p className="mt-1 text-xs text-slate-600">{seasonNotes[i]}</p>}
           {commonWindow ? <p className="mt-1 text-xs text-slate-600">{commonWindow}</p> : !tariffEntries.length || tariffEntries.every(entry=>!explicitWindow(normalized(entry.date))) ? <p className="mt-1 text-xs text-slate-600">Tariff dates not confirmed</p> : null}
           <dl className="mt-2 divide-y divide-emerald-50">{rows.map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
             <dt className="text-slate-700">{row.label}{!commonWindow && [...new Set(row.entries.flatMap(entry=>entry.date && explicitWindow(normalized(entry.date)) ? [entry.date] : []))].map(date=><span key={date} className="mt-0.5 block text-xs text-slate-600">{date}</span>)}</dt>

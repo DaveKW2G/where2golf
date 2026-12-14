@@ -22,12 +22,14 @@ type CourseAddToTripButtonProps = {
   course: PlannerCourse;
   country?: "Ireland" | "Portugal";
   travelMonth?: string;
+  compact?: boolean;
 };
 
 export default function CourseAddToTripButton({
   course,
   country = "Ireland",
   travelMonth,
+  compact = false,
 }: CourseAddToTripButtonProps) {
   const isPortugal = country === "Portugal";
   const plannerCoursesKey = isPortugal
@@ -139,6 +141,10 @@ export default function CourseAddToTripButton({
 
   return (
     <div className="rounded-3xl bg-emerald-50 p-4 ring-1 ring-emerald-100">
+      {compact ? <details className="text-sm text-slate-600">
+        <summary className="cursor-pointer font-semibold text-slate-900">Planning a golf trip?</summary>
+        <p className="mt-2 leading-6">Add this course to an itinerary, then share it and vote with your group.</p>
+      </details> : <>
       <h2 className="text-[17px] font-semibold text-slate-900">
         Planning a golf trip?
       </h2>
@@ -156,11 +162,12 @@ export default function CourseAddToTripButton({
         Plan. Share. Vote. Golf.
       </p>
 
+      </>}
       <button
         type="button"
         onClick={handleAddToTrip}
         disabled={isSaving}
-        className={`mt-4 w-full rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-70 ${
+        className={`${compact ? "mt-2" : "mt-4"} w-full rounded-full px-5 py-3 text-sm font-semibold disabled:opacity-70 ${
           isAddedToPlanner
             ? "bg-emerald-100 text-emerald-800 ring-1 ring-emerald-200"
             : "bg-emerald-800 text-white"

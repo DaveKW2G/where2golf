@@ -1,9 +1,15 @@
+import { doonbegClosures } from "./doonbeg-visitor";
 import { irelandBandSpan, irelandSymbolBand } from "./ireland-price-bands";
 import rows from "./ireland-course-calendar.json";
 import { travelMonth } from "./portugal-travel-month";
 type Slot = "weekday" | "weekend";
 type Row = [Slot, "€" | "£", number, number, string, string, number, number, number, "p" | "d" | "c"];
 const data=rows as unknown as Record<string,Row[]>;
+function courseRows(id:number):Row[]{
+ const listed=data[String(id)]??[];
+ if(id!==99) return listed;
+ return [...listed,...doonbegClosures.flatMap(([from,to])=>(["weekday","weekend"] as const).map((slot):Row=>[slot,"€",0,0,from,to,0,0,0,"c"]))];
+}
 function inSeason(month:number, first:number, last:number){
   return !first || !last || (first<=last ? month>=first && month<=last : month>=first || month<=last);
 }
@@ -19,7 +25,7 @@ function formatBand(values:Row[]){
 }
 export function irelandMonthPrice(id:number,month:string){
  if(!travelMonth(month))return null;
- const matches=(data[String(id)]??[]).filter(row=>valid(row,month));
+ const matches=courseRows(id).filter(row=>valid(row,month));
  const rowsFor=(type:Slot,kind:Row[9])=>matches.filter(row=>row[0]===type&&row[9]===kind);
  const prices=(["weekday","weekend"] as const).map(slot=>{
   const rates=rowsFor(slot,"p"), quotes=rowsFor(slot,"d"), closed=rowsFor(slot,"c");
@@ -38,7 +44,7 @@ export function irelandMonthPrice(id:number,month:string){
 // Both day categories must explicitly carry the same dated closure. A missing
 // tee time, a single unavailable day or an unpublished rate is not a closure.
 export function irelandVisitorClosure(id:number, month = "", today = new Date()){
- const rows = data[String(id)] ?? [];
+ const rows = courseRows(id);
  const calendarDate = () => new Intl.DateTimeFormat("en-CA",{timeZone:"Europe/Dublin",year:"numeric",month:"2-digit",day:"2-digit"}).format(today);
  const first = travelMonth(month) ? month+"-01" : calendarDate();
  const last = travelMonth(month)
@@ -48,7 +54,7 @@ export function irelandVisitorClosure(id:number, month = "", today = new Date())
    row[4]<=last && row[5]>=first &&
    rows.some(other=>other[9]==="c"&&other[0]==="weekend"&&other[4]===row[4]&&other[5]===row[5]));
  if(!closure)return null;
- return {through:closure[5], full:closure[4]<=first&&closure[5]>=last};
+ return {from:closure[4], through:closure[5], full:closure[4]<=first&&closure[5]>=last};
 }
 export function irelandClosureDate(date:string){
  return new Intl.DateTimeFormat("en-IE",{day:"numeric",month:"long",year:"numeric",timeZone:"UTC"}).format(new Date(date+"T00:00:00Z"));
