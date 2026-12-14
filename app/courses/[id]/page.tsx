@@ -1,5 +1,5 @@
-import { rcdAmenities, rcdEnquiry, rcdVisitorInfo } from "@/lib/royal-county-down-visitor";
-import { doonbegAmenities, doonbegBooking, doonbegEquipment, doonbegGolfClub, doonbegGolfUpdates, doonbegPractice, doonbegLessons } from "@/lib/doonbeg-visitor";
+import { rcdAmenities, rcdEnquiry } from "@/lib/royal-county-down-visitor";
+import { doonbegAmenities, doonbegBooking } from "@/lib/doonbeg-visitor";
 import { irelandCourseCollection } from "@/lib/ireland-course-collection";
 import { irelandClosureDate, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import IrelandCourseFees, { hasIrelandCoursePricing } from "@/components/IrelandCourseFees";
@@ -1049,13 +1049,11 @@ export default async function CoursePage({
               <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Course and range dates</summary>
                 <p className="mt-2">The course uses a 13-hole layout on open days through 19 March 2027. The club lists 25 March separately; confirm the routing if visiting 20–25 March.</p>
                 <p className="mt-1">Closed 23–26 December and 4 January–4 February. Full-season access is listed from 27 March 2027.</p>
-                <p className="mt-1"><a className="text-emerald-800 underline" href={doonbegGolfUpdates}>Official opening schedule</a> · <a className="text-emerald-800 underline" href={doonbegGolfClub}>Club booking and routing notes</a></p>
               </details>
             </div>}
           {rcd && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
               <p className="font-semibold text-emerald-950">Championship Links · 2027 visitor requests: 19 April to 15 October.</p>
               <p className="mt-1 text-slate-700">Limited visitor times on Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>
-              <p className="mt-1"><a className="text-emerald-800 underline" href={rcdEnquiry}>Club visitor terms and availability</a></p>
             </div>}
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
             {!isPortugal && (
@@ -1133,11 +1131,9 @@ export default async function CoursePage({
 
             {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : undefined} />}
             {doonbeg && <CourseFacilities known={doonbegAmenities}
-              notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}}
-              sources={[{href:doonbegGolfClub,label:"Club facilities"},{href:doonbegEquipment,label:"Caddies and equipment"},{href:doonbegPractice,label:"Practice facilities"},{href:doonbegLessons,label:"Golf lessons"},{href:doonbegGolfUpdates,label:"Range and course updates"}]} />}
+              notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}} />}
             {rcd && <CourseFacilities known={rcdAmenities}
-              notes={{warm_up_area:"Staffed warm-up area; the club arranges transport.",caddies:"At least one caddie or forecaddie per group.",forecaddies:"The club arranges one if you have not pre-booked a caddie."}}
-              sources={[{href:rcdVisitorInfo,label:"Visitor facilities"},{href:rcdEnquiry,label:"Equipment hire and booking terms"}]} />}
+              notes={{warm_up_area:"Staffed warm-up area; the club arranges transport.",caddies:"At least one caddie or forecaddie per group.",forecaddies:"The club arranges one if you have not pre-booked a caddie."}} />}
             {rcd && <p className="border-b border-slate-200 px-5 py-3 text-sm text-slate-600 lg:col-span-2 lg:px-8">The club does not accommodate golf buggies.</p>}
             {irelandInfo?.tees.length ? <details className="border-b border-slate-200 px-5 py-4 lg:col-span-2 lg:px-8">
               <summary className="cursor-pointer font-semibold text-emerald-900">Tee ratings and slope</summary>
