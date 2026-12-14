@@ -116,6 +116,7 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
  const selected = month ? irelandMonthPrice(id,month) : null;
  const closure = month ? irelandVisitorClosure(id,month) : null;
  const standard = irelandVerifiedStandardTariff(id);
+ const oldPortstewartFees = id === 121;
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const selectedDoonbegGuide = doonbegExamplesOnly ? doonbegGuide[month as keyof typeof doonbegGuide] : undefined;
@@ -139,13 +140,13 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
     {(selected.limited || selected.dated) && <p className="mt-2 text-xs text-slate-600">Bands can vary within the month. See date details below and confirm your tee time with the club.</p>}
   </div>}
   {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
-    <h3 className="font-bold text-emerald-950">{standard.year} standard visitor rate</h3>
-    <p className="mt-1 text-xs text-slate-600">{month ? `The club does not give a tariff for ${travelMonthLabel(month)}. Check the tee sheet for your date.` : "Published tariff; the club does not give season dates. Check the tee sheet for your date."}</p>
+    <h3 className="font-bold text-emerald-950">{standard.year} {oldPortstewartFees && !month ? "green fees" : "standard visitor rate"}</h3>
+    {(!oldPortstewartFees || month) && <p className="mt-1 text-xs text-slate-600">{month ? `The club does not give a tariff for ${travelMonthLabel(month)}. Check the tee sheet for your date.` : "Published tariff; the club does not give season dates. Check the tee sheet for your date."}</p>}
     <dl className="mt-2 divide-y divide-emerald-50">
-      {(standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
-        <dt>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
+      {(!oldPortstewartFees && standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+        <dt className={oldPortstewartFees ? "font-semibold text-slate-900" : undefined}>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
       </div>)}
-      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
+      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt className={oldPortstewartFees ? "font-semibold text-slate-900" : undefined}>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
     </dl>
   </section> : data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
     <section className="rounded-xl border border-emerald-100 bg-white p-3">
