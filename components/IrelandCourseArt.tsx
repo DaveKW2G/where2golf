@@ -3,6 +3,11 @@ import Image from "next/image";
 const courseIllustrations: Record<number, { src: string; alt: string; position: string }> = {
   99: { src: "/course-art/ireland-doonbeg-v1.webp", alt: "Illustration of Doonbeg’s links with dunes and a sweeping Atlantic beach", position: "center 48%" },
   103: { src: "/course-art/ireland-old-head-v1.webp", alt: "Illustration of Old Head Golf Links with its cliffs and lighthouse", position: "center 35%" },
+  112: { src: "/course-art/ireland-rcd-v1.webp", alt: "Illustration of Royal County Down’s Championship links with the Mourne Mountains and heather", position: "center 42%" },
+  201: { src: "/course-art/ireland-rosslare-old-v1.webp", alt: "Illustration of Rosslare’s Old Course with marram dunes and a sweeping beach", position: "center 48%" },
+  204: { src: "/course-art/ireland-waterville-v1.webp", alt: "Illustration of Waterville Golf Links between Atlantic surf and a tidal inlet", position: "center 45%" },
+  199: { src: "/course-art/ireland-dingle-v1.webp", alt: "Illustration of Dingle Golf Links at Ceann Sibéal with dunes and the hills of the Dingle Peninsula", position: "center 44%" },
+  192: { src: "/course-art/ireland-rosapenna-sandy-hills-v1.webp", alt: "Illustration of Rosapenna’s Sandy Hills Links with a fairway between steep dunes", position: "center 47%" },
 };
 
 function Tree({ x, y, height, color }: { x: number; y: number; height: number; color: string }) {
