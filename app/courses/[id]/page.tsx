@@ -1,3 +1,4 @@
+import { rcdAmenities, rcdEnquiry, rcdVisitorInfo } from "@/lib/royal-county-down-visitor";
 import { doonbegAmenities, doonbegBooking, doonbegEquipment, doonbegGolfClub, doonbegGolfUpdates, doonbegPractice, doonbegLessons } from "@/lib/doonbeg-visitor";
 import { irelandCourseCollection } from "@/lib/ireland-course-collection";
 import { irelandClosureDate, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
@@ -735,7 +736,7 @@ export default async function CoursePage({
     permanentRedirect(`/courses/${encodeURIComponent(resolvedParams.id)}${irelandTravelMonth ? `?travelMonth=${irelandTravelMonth}` : ""}`);
   }
   const irelandInfo = isIreland ? irelandCardSummary(course.id) : null;
-  const irelandCollection = isIreland ? irelandCourseCollection(course.id) : null;
+  const irelandCollection = isIreland ? irelandCourseCollection(course.id, course.region) : null;
   const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
@@ -902,6 +903,8 @@ export default async function CoursePage({
   const closure = isIreland ? irelandVisitorClosure(course.id, irelandTravelMonth) : null;
   const oldHead = isIreland && course.id === 103;
   const doonbeg = isIreland && course.id === 99;
+  const rcd = course.id === 112 && irelandCollection?.jurisdiction === "northern-ireland";
+  const visitorPilot = doonbeg || rcd;
   const accessLabel = closure
     ? doonbeg && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
     : oldHead ? "Seasonal visitor access"
@@ -1049,6 +1052,11 @@ export default async function CoursePage({
                 <p className="mt-1"><a className="text-emerald-800 underline" href={doonbegGolfUpdates}>Official opening schedule</a> · <a className="text-emerald-800 underline" href={doonbegGolfClub}>Club booking and routing notes</a></p>
               </details>
             </div>}
+          {rcd && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
+              <p className="font-semibold text-emerald-950">Championship Links · 2027 visitor requests: 19 April to 15 October.</p>
+              <p className="mt-1 text-slate-700">Limited visitor times on Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>
+              <p className="mt-1"><a className="text-emerald-800 underline" href={rcdEnquiry}>Club visitor terms and availability</a></p>
+            </div>}
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
             {!isPortugal && (
               <>
@@ -1127,11 +1135,15 @@ export default async function CoursePage({
             {doonbeg && <CourseFacilities known={doonbegAmenities}
               notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}}
               sources={[{href:doonbegGolfClub,label:"Club facilities"},{href:doonbegEquipment,label:"Caddies and equipment"},{href:doonbegPractice,label:"Practice facilities"},{href:doonbegLessons,label:"Golf lessons"},{href:doonbegGolfUpdates,label:"Range and course updates"}]} />}
+            {rcd && <CourseFacilities known={rcdAmenities}
+              notes={{warm_up_area:"Staffed warm-up area; the club arranges transport.",caddies:"At least one caddie or forecaddie per group.",forecaddies:"The club arranges one if you have not pre-booked a caddie."}}
+              sources={[{href:rcdVisitorInfo,label:"Visitor facilities"},{href:rcdEnquiry,label:"Equipment hire and booking terms"}]} />}
+            {rcd && <p className="border-b border-slate-200 px-5 py-3 text-sm text-slate-600 lg:col-span-2 lg:px-8">The club does not accommodate golf buggies.</p>}
             {irelandInfo?.tees.length ? <details className="border-b border-slate-200 px-5 py-4 lg:col-span-2 lg:px-8">
               <summary className="cursor-pointer font-semibold text-emerald-900">Tee ratings and slope</summary>
               <dl className="mt-3 grid gap-2 sm:grid-cols-2">{irelandInfo.tees.map((tee,i)=><div key={i} className="rounded-xl bg-slate-50 p-3 text-sm"><dt className="font-bold">{tee.name}</dt><dd>Par {tee.par} · Course rating {tee.rating} · Slope {tee.slope}{tee.yards ? ` · ${tee.yards} yd` : ""}</dd></div>)}</dl>
             </details> : null}
-            {!doonbeg && <div className="border-b border-slate-200 lg:col-span-2">
+            {!visitorPilot && <div className="border-b border-slate-200 lg:col-span-2">
               <div className="lg:grid lg:grid-cols-3">
                 <DetailRow label="Season" value={oldHead ? "14 April–31 October 2027" : course.season} />
 
@@ -1182,7 +1194,7 @@ export default async function CoursePage({
                     <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">Closed to visitors in your selected month. Choose another month to plan a round here.</p>
                   ) : isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
-                      compact={doonbeg}
+                      compact={visitorPilot}
                       country={isPortugal ? "Portugal" : "Ireland"}
                       travelMonth={irelandTravelMonth}
                       course={{
@@ -1343,7 +1355,7 @@ export default async function CoursePage({
                           holes={nearbyCourse.holes ?? undefined} independent_guest_days={nearbyCourse.independent_guest_days}
                           price_range={nearbyCourse.price_range ?? undefined} course_type={nearbyCourse.course_type ?? undefined}
                           distance={nearbyCourse.distanceKm} max_handicap={nearbyCourse.max_handicap ?? undefined}
-                          irelandTravelMonth={irelandTravelMonth} displayOnly={!doonbeg} viewOnly={doonbeg} />
+                          irelandTravelMonth={irelandTravelMonth} displayOnly={!visitorPilot} viewOnly={visitorPilot} />
                       ) : isPortugal ? (
                         <CourseCard
                           key={nearbyCourse.id}
@@ -1515,7 +1527,8 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : null}
+        bookingLabel={rcd ? "Request a tee time" : undefined}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}
         directionsUrl={directionsUrl}

@@ -370,7 +370,7 @@ export default function CourseCard({
 
   if (isPortugal || isIreland) {
     const irelandInfo = isIreland ? irelandCardSummary(id) : null
-    const collection = isIreland ? irelandCourseCollection(id) : null
+    const collection = isIreland ? irelandCourseCollection(id, region) : null
     const travelPrice = portugalTravel?.price
     const irelandPrice = isIreland && irelandTravelMonth ? irelandMonthPrice(id, irelandTravelMonth) : null
     const displayedBand = irelandPrice ? irelandPrice.band : portugalTravel ? (travelPrice ? travelBandLabel(travelPrice) : null) : price_range
@@ -396,7 +396,7 @@ export default function CourseCard({
               {!portugalClosed && !closure?.full && !irelandSelectedRate && displayedBand && <span className="rounded-full bg-yellow-100 px-2.5 py-1 text-[11px] font-bold text-yellow-800">{displayedBand}{isIreland && !irelandTravelMonth && <span className="font-normal"> guide</span>}</span>}
               {accessLabel && <span className={`rounded-full px-2.5 py-1 text-[11px] font-semibold ${portugalClosed || closure ? 'bg-amber-50 text-amber-900' : 'bg-emerald-100 text-emerald-800'}`}>{accessLabel}</span>}
               {difficulty != null && (
-                <span title={collection ? "Indicative difficulty from the men’s Gold tees" : "Indicative difficulty from the default tees"} className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
+                <span title={collection ? `Indicative difficulty from the men’s ${collection.defaultTee} tees` : "Indicative difficulty from the default tees"} className="inline-flex items-center gap-1 rounded-md border border-emerald-900/10 bg-[#f5f8f2] px-1.5 py-0.5 text-[11px] font-semibold text-emerald-950">
                   <span aria-hidden="true" className="inline-flex gap-0.5">
                     {[1,2,3,4,5].map(level => <span key={level} className={`h-2 w-[3px] rounded-sm ${level <= difficulty ? 'bg-emerald-700' : 'bg-slate-300'}`} />)}
                   </span>

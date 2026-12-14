@@ -1,11 +1,12 @@
 "use client";
 
 import { useState } from "react";
-import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalArtwork, type PortugalTee } from "@/lib/portugal-course-summary";
+import type { IrelandCourseCollection } from "@/lib/ireland-course-collection";
+import { portugalCourseArtwork, portugalCourseDifficulty, type PortugalTee } from "@/lib/portugal-course-summary";
 import { portugalHeadlineFees, portugal2026GuideFees, portugalBookingSampleDate, portugalObservedBandFees, portugalBandLabel, isPortugal2026Fee, usesPortugal2026FeeGuide, type PortugalFee } from "@/lib/portugal-visitor-info";
 
 
-type Props = { collection?: { artwork: PortugalArtwork; source: string; defaultTee: string; par: number }; profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
+type Props = { collection?: IrelandCourseCollection; profile?: Profile | null; closed: boolean; priceDate: string; id: number; name: string; town: string; region: string; holes: number; access: string; season: string; type?: string | null; price?: string | null; distance?: string | null };
 type Tee = PortugalTee;
 type Fee = PortugalFee;
 export type Profile = { artworkUrl: string | null; bookingUrl: string | null; tees: readonly Tee[]; amenities: readonly string[]; fees: readonly Fee[] };
@@ -20,8 +21,8 @@ const icons:Record<string,string>={driving_range:"M5 19V5l12 4-12 4M3 19h8",putt
 function Icon({name}:{name:string}){return <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5 shrink-0 text-emerald-700"><path d={icons[name]||"M4 12l5 5L20 6"}/></svg>}
 export function CourseFacilities({ known, notes, sources }: { known: readonly string[]; notes?: Record<string,string>; sources?: { href:string; label:string }[] }) {
  const listed=Object.values(groups).flat();
- const facilityGroups={...groups,"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a))]};
- const names:Record<string,string> = {caddies:"Walking caddies",forecaddies:"Forecaddies",chipping_area:"Pitching and chipping",practice_bunker:"Practice bunkers",trolley_hire:"Push/pull trolley hire",electric_trolley:"Electric trolley hire",buggy_hire:"Buggy by medical approval"};
+ const facilityGroups={...groups,Practice:[...groups.Practice,"warm_up_area","chipping_green"],"Other services":[...groups["Other services"],...known.filter(a=>!listed.includes(a)&&a!=="warm_up_area"&&a!=="chipping_green")]};
+ const names:Record<string,string> = {warm_up_area:"Warm-up area",chipping_green:"Chipping green",on_course_catering:"On-course catering",caddies:"Walking caddies",forecaddies:"Forecaddies",chipping_area:"Pitching and chipping",practice_bunker:"Practice bunkers",trolley_hire:"Push/pull trolley hire",electric_trolley:"Electric trolley hire",buggy_hire:"Buggy by medical approval"};
  return <section className="border-b border-slate-200 px-4 py-4 lg:col-span-2 lg:px-7">
  <h2 className="text-xl font-semibold text-slate-900">Facilities</h2><div className="mt-3 grid grid-cols-2 gap-4 lg:grid-cols-4">
  {Object.entries(facilityGroups).map(([group,items])=><div key={group}><h3 className="text-sm font-bold text-emerald-900">{group}</h3>
@@ -31,10 +32,19 @@ export function CourseFacilities({ known, notes, sources }: { known: readonly st
 }
 const descriptions=["Forgiving","Moderate","Balanced","Challenging","Very challenging"];
 const feeLabels:Record<string,string>={high_season:"High season",mid_season:"Mid season",low_season:"Low season",premium_season:"Premium season",twilight:"Twilight",standard_visitor:"Standard round",weekday:"Weekday",weekend:"Weekend",off_season:"Off-season"};
+function NorthernIrelandBanner() {
+ return <svg viewBox="0 0 60 40" role="img" aria-label="Northern Ireland" className="h-4 w-6 shrink-0 rounded-sm border border-white/60 lg:h-5 lg:w-7">
+ <rect width="60" height="40" fill="#fff"/><path d="M0 20h60M30 0v40" stroke="#c8102e" strokeWidth="7"/>
+ <path d="M30 9.5l3.2 5.6h6.5l-3.1 5.5 3.2 5.6h-6.5L30 32l-3.3-5.8h-6.6l3.3-5.6-3.2-5.5h6.6z" fill="#fff" stroke="#111827" strokeWidth=".55"/>
+ <path d="M25.4 4.5l3 2 1.6-3 1.6 3 3-2-1.1 4.7h-7z" fill="#eab94e" stroke="#111827" strokeWidth=".65"/><path d="M29.9 1.4v2.5m-1.2-1.3h2.4" stroke="#111827" strokeWidth=".6"/>
+ <path d="M28.2 26c-.4-2.2-1.6-3.8-2.6-5.4-.6-1 .4-1.6 1-1l1.5 1.5v-4.6c0-.85 1.1-.85 1.1 0v3.2h.4v-4.3c0-.8 1.1-.8 1.1 0v4.3h.4v-3.5c0-.8 1.1-.8 1.1 0v3.8h.35v-2.8c0-.75 1-.75 1 0v4.5c0 1.5-.55 3.1-1.2 4.3z" fill="#c8102e"/>
+ </svg>;
+}
 export default function PortugalCourseProfile(p:Props){
  const profile=p.profile,tees=profile?.tees||[],routes=[...new Set(tees.map(t=>t.routing))];
  const [routing,setRouting]=useState(routes[0]??"");
  const [gender,setGender]=useState("men");
+ const genders=p.collection ? ["men","women"].filter(g=>tees.some(t=>t.gender===g)) : ["men","women"];
  const [yards,setYards]=useState(false);
  const [selectedTee,setSelectedTee]=useState(p.collection?.defaultTee ?? "yellow");
  const routeTees=tees.filter(t=>t.routing===routing);
@@ -72,8 +82,8 @@ export default function PortugalCourseProfile(p:Props){
  <div className="relative flex min-w-0 flex-col self-stretch">
  <header className="relative mb-2 px-1 text-emerald-950 lg:absolute lg:left-[21px] lg:right-[21px] lg:top-[21px] lg:z-10 lg:m-0 lg:p-0 lg:text-[#fff4d8] lg:drop-shadow">
    <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider">
-     {p.collection ? <span aria-label="Ireland" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="flex-1 bg-[#169b62]"/><span className="flex-1 bg-white"/><span className="flex-1 bg-[#ff883e]"/></span> : <span aria-label="Portugal" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>}
-     {p.collection ? "Irish Collection" : "Algarve collection"} · {p.town}
+     {p.collection?.jurisdiction === "northern-ireland" ? <NorthernIrelandBanner /> : p.collection ? <span aria-label="Ireland" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="flex-1 bg-[#169b62]"/><span className="flex-1 bg-white"/><span className="flex-1 bg-[#ff883e]"/></span> : <span aria-label="Portugal" className="inline-flex h-4 w-6 shrink-0 overflow-hidden rounded-sm border border-white/60 lg:h-5 lg:w-7"><span className="w-2/5 bg-[#046a38]"/><span className="flex-1 bg-[#da291c]"/></span>}
+     {p.collection?.jurisdiction === "northern-ireland" ? "Northern Irish Collection" : p.collection ? "Irish Collection" : "Algarve collection"} · {p.town}
    </div>
    <h1 className="mt-1 break-words font-serif text-2xl font-bold leading-tight sm:text-3xl">{p.name}</h1>
  </header>
@@ -89,7 +99,7 @@ export default function PortugalCourseProfile(p:Props){
  <span className="whitespace-nowrap">{active?.holes??p.holes} holes</span><span className="border-l border-white/30 pl-2 whitespace-nowrap">Par {par??missing}</span><span className="border-l border-white/30 pl-2">{type}</span><span className="border-l border-white/30 pl-2 whitespace-nowrap" title={rating?descriptions[rating-1]:"Not rated"}>Difficulty <strong>{rating?rating+"/5":missing}</strong></span></div></div>
  {!hasArtwork&&<p className="pt-1 text-center text-[10px] text-stone-600">Decorative regional illustration</p>}</div></div>
  <div className="min-w-0"><h2 className="text-xl font-semibold text-slate-900">Tees & ratings</h2><div className="mt-2 flex flex-wrap gap-2">{[...new Set([p.access,p.season,p.distance].filter(Boolean))].map(v=><span key={v} className="rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold text-emerald-900">{v}</span>)}</div>
- {tees.length>0?<><div className="my-3 flex flex-wrap gap-2"><div className="inline-flex rounded-lg bg-slate-100 p-1">{["men","women"].map(g=><button type="button" key={g} aria-pressed={gender===g} onClick={()=>setGender(g)} className={toggle(gender===g)}>{g==="men"?"Men’s ratings":"Women’s ratings"}</button>)}</div><div className="inline-flex rounded-lg bg-slate-100 p-1">{[false,true].map(y=><button type="button" key={String(y)} aria-pressed={yards===y} onClick={()=>setYards(y)} className={toggle(yards===y)}>{y?"Yards (yd)":"Metres (m)"}</button>)}</div>{routes.length>1&&<select aria-label="Course routing" value={routing} onChange={e=>setRouting(e.target.value)} className="max-w-full rounded-lg border px-2 py-2 text-sm">{routes.map(r=><option key={r} value={r}>{r||"9-hole loop"}</option>)}</select>}</div>
+ {tees.length>0?<><div className="my-3 flex flex-wrap gap-2">{genders.length>1&&<div className="inline-flex rounded-lg bg-slate-100 p-1">{genders.map(g=><button type="button" key={g} aria-pressed={gender===g} onClick={()=>setGender(g)} className={toggle(gender===g)}>{g==="men"?"Men’s ratings":"Women’s ratings"}</button>)}</div>}<div className="inline-flex rounded-lg bg-slate-100 p-1">{[false,true].map(y=><button type="button" key={String(y)} aria-pressed={yards===y} onClick={()=>setYards(y)} className={toggle(yards===y)}>{y?"Yards (yd)":"Metres (m)"}</button>)}</div>{routes.length>1&&<select aria-label="Course routing" value={routing} onChange={e=>setRouting(e.target.value)} className="max-w-full rounded-lg border px-2 py-2 text-sm">{routes.map(r=><option key={r} value={r}>{r||"9-hole loop"}</option>)}</select>}</div>
  <table className="w-full text-sm tabular-nums"><thead className="text-xs uppercase text-slate-500"><tr>{["Tee",yards?"Distance (yd)":"Distance (m)","Slope","Rating"].map(t=><th key={t} className="border-b px-1 py-2 text-right first:text-left">{t}</th>)}</tr></thead><tbody>{rows.map((t,i)=><tr key={i} className={"border-b text-slate-800 "+(active===t?"bg-emerald-50":"")}><td className="py-2"><button type="button" aria-pressed={active===t} onClick={()=>setSelectedTee(t.tee)} className="font-semibold"><span className="mr-2 inline-block h-3 w-3 rounded-full border border-slate-400" style={{background:colors[t.tee]||"#ddd"}}/>{label(t.tee)}</button></td><td className="text-right">{t.distance==null?missing:Math.round(t.distance*(yards?1.0936133:1)).toLocaleString("en-IE")}</td><td className="text-right">{t.slope??missing}</td><td className="text-right">{t.rating??missing}</td></tr>)}</tbody></table>
  <p className="mt-2 text-xs text-slate-500">{active?label(active.tee)+" tees · "+(active.gender==="unspecified"?"Unspecified":label(active.gender)+" ratings")+" · ":""}Select a tee to change the indicative GPG difficulty. {p.collection ? <a href={p.collection.source} className="font-semibold text-emerald-800 underline">USGA tee ratings</a> : "Championship designation: N/A."}</p>{!rows.length&&<p className="text-sm text-slate-500">N/A</p>}</>:<p className="mt-3 text-sm text-slate-500">N/A</p>}
 
