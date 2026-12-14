@@ -1345,6 +1345,9 @@ export default async function CoursePage({
                         ? course.notes.split("\n\nGPG Price Guide:")[0].replace(
                             "Visitor access is available during the playing season, with the course operating from late April through October.",
                             "The club’s published 2027 visitor season is 14 April to 31 October. The course is closed from 1 November 2026 through 13 April 2027.",
+                          ).replace(
+                            "Handicap requirements are not specified, with six tee options on every hole allowing golfers of different abilities to play the course.",
+                            "An official handicap is required: maximum 24 for men and 36 for women.",
                           )
                         : isIreland || (isPortugal && portugalProfile) ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
