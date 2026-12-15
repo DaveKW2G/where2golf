@@ -85,7 +85,7 @@ function legacyGolfIrelandDiscount(id:number, data:Data|undefined) {
    eligibility:label.endsWith(".") ? label+" Confirm eligibility with the club." : label+". Confirm eligibility with the club."}));
 }
 
-const feeCard = "mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8";
+const feeCard = "mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 text-slate-900 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8";
 
 function storedPercentageDiscount(value:string|undefined) {
  // This field contains the course-specific discount, not general visitor notes.
@@ -259,7 +259,7 @@ export default function IrelandCourseFees({id, seasonNotes, storedDiscount}:{id:
             {teeSheetPrices.length>0 && <div className="mt-3 border-t border-emerald-100 pt-2">
               <h4 className="text-sm font-bold text-emerald-950">Tee-sheet prices</h4>
               <dl className="mt-1 divide-y divide-emerald-50">{teeSheetPrices.map(entry=><div key={entry.date} className={rowClass}>
-                <dt>{entry.date}{entry.short ? " · Shorter round" : ""}</dt><dd className="font-semibold text-emerald-950">{band(entry)}</dd>
+                <dt className="font-medium text-slate-800">{entry.date}{entry.short ? " · Shorter round" : ""}</dt><dd className="font-semibold text-emerald-950">{band(entry)}</dd>
               </div>)}</dl>
             </div>}
           </section>;
