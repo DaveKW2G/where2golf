@@ -14,6 +14,7 @@ export function irelandSearchRate(id:number, rateType:IrelandRateType, month:str
   const label = irelandRateTypes.find(([value])=>value===rateType)?.[1] ?? "Visitor";
   const bands = [...new Set(rates.map(formatIrelandRateBand))];
   const periods = [...new Set(rates.flatMap(rate=>rate.period ? [rate.period] : []))];
-  return {label:label+" green fee", band:bands.join(" · "),
+  const indicative=rates.some(rate=>rate.indicative);
+  return {label:label+" green fee"+(indicative?" (indicative)":""), band:bands.join(" · "),
     period:periods.length===1 && rates.every(rate=>rate.period) ? periods[0] : bands.length>1 ? "Dates and conditions vary" : undefined};
 }

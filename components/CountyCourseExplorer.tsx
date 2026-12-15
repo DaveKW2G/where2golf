@@ -131,7 +131,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     return new Map(courses.map(c => {
       const types = rateType ? [rateType] : irelandRateTypes.map(([key])=>key)
       const matched = types.flatMap(type=>matchingIrelandRates(c.id,type,month,cap,rateCurrency).map(r=>({...r,type})))
-      return [c.id, matched.filter(r => (!filters.price || irelandRateBandMatch(r, filters.price.length,rateCurrency)) && (!isAffordableLinks||(!r.fallback&&r.high<=100)))]
+      return [c.id, matched.filter(r => (!filters.price || irelandRateBandMatch(r, filters.price.length,rateCurrency)) && (!isAffordableLinks||(!r.fallback&&!r.indicative&&r.high<=100)))]
     }))
   }, [courses,isIrelandExplorer,rateType,month,rateCap,rateCurrency,filters.price,isAffordableLinks])
   const filtered = useMemo(() => {
@@ -294,14 +294,14 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     {(rateType || isAffordableLinks) && <>
       <label className="text-sm font-semibold">Currency for price limits<select className={control} value={rateCurrency==='£'?'GBP':'EUR'} onChange={event=>{setRateCurrency(localCurrencyFrom(event.target.value));change('price','')}}><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
       <label className="text-sm font-semibold">Maximum price (optional)<input className={control} type="number" inputMode="decimal" min="0.01" max="9999" step="0.01" value={rateCap} onChange={event=>{setRateCap(event.target.value);setVisibleCount(24)}} /></label>
-      <p className="self-end text-xs leading-5 text-slate-600">Matches published rates{month?' for your selected month where dates are confirmed':''}. Dated booking examples and unconfirmed rates do not count towards a price limit.</p>
+      <p className="self-end text-xs leading-5 text-slate-600">Estimates and dated quotes aren’t used for a maximum price.</p>
     </>}
   </fieldset>
   const rateCardProps = (id:number) => {
     const matches=rateResults?.get(id);
     return matches?.length ? {irelandSelectedRate:{
       label:irelandRateTypes.find(([value]) => value===rateType)?.[1] ?? 'Qualifying rates',
-      period: matches.every(r=>r.period && r.period===matches[0].period) ? matches[0].period : undefined,
+      period: matches.some(r=>r.indicative) ? 'Indicative winter rate' : matches.every(r=>r.period && r.period===matches[0].period) ? matches[0].period : undefined,
       band:[...new Set(matches.map(r=>formatIrelandRateBand(r)+(rateType?'':(' '+(irelandRateTypes.find(([value])=>value===r.type)?.[1]??'').toLowerCase()))+(r.fallback?' (2026 rates)':'')))].join(' · ')
     }} : {};
   }

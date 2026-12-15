@@ -40,6 +40,6 @@ export default function IrelandResultRates({ query }: { query: string }) {
         </label>
       </>}
     </div>
-    <p className="mt-2 text-xs text-slate-700">With a rate selected, only courses with a matching published green fee appear. Tee-time availability can change.</p>
+    <p className="mt-2 text-xs text-slate-700">A matching rate doesn’t guarantee tee-time availability.</p>
   </section>;
 }

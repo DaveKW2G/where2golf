@@ -1,3 +1,4 @@
+import { irelandApplicableWinterRollovers } from "@/lib/ireland-course-calendar";
 import { irelandVerifiedFeeData, irelandVerifiedFeeSections, irelandVerifiedStandardTariff } from "@/lib/ireland-visitor-profiles";
 import { irelandStoredFeeBand } from "@/lib/ireland-price-bands";
 import content from "@/lib/ireland-course-fees.json";
@@ -200,7 +201,7 @@ export function irelandSupplementaryRateNotes(id:number) {
  return {notes:[...notes],examples:checkedExamples.map(e=>({date:e.date,short:e.short,band:band(e)}))};
 }
 
-export default function IrelandCourseFees({id, seasonNotes, storedDiscount}:{id:number;seasonNotes?: readonly string[];storedDiscount?:string}){
+export default function IrelandCourseFees({id, month, seasonNotes, storedDiscount}:{id:number;month?:string;seasonNotes?: readonly string[];storedDiscount?:string}){
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  const verifiedSeasons = irelandVerifiedFeeSections(id);
  const golfIreland = verifiedSeasons ? verifiedSeasons.flatMap(season=>season.golfIreland ? [season.golfIreland] : []) : legacyGolfIrelandDiscount(id,data);
@@ -215,9 +216,11 @@ export default function IrelandCourseFees({id, seasonNotes, storedDiscount}:{id:
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
  const usesDisplayStandard=verifiedSeasons?.some(season=>season.displayStandard);
+ const carried = month ? irelandApplicableWinterRollovers(id,month) : [];
  const teeSheetPrices = usesDisplayStandard ? (rates[String(id)]?.examples??[]).filter(entry=>entry.date?.endsWith("2027")).sort((a,b)=>Date.parse(a.date!)-Date.parse(b.date!)) : [];
  return <section id="ireland-course-fees" className={feeCard}>
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
+  {carried.length>0 && !usesDisplayStandard && <p className="mt-1 text-xs text-slate-600">Indicative winter rate</p>}
   {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
     <h3 className="font-bold text-emerald-950">Standard visitor rate</h3>
     <p className="mt-1 text-xs text-slate-600">{standard.year} rates</p>
@@ -250,13 +253,14 @@ export default function IrelandCourseFees({id, seasonNotes, storedDiscount}:{id:
           const label=verified.dateLabel.trim();
           const hasRates=seasonHasVisitorRows(verified);
           const coverage=moveCoverageNotes(verified.coverageNote,i===1&&!hasRates);
-          if (verified.displayStandard?.expires && verified.displayStandard.expires < new Date().toISOString().slice(0,10)) return null;
+          const carryThisSeason=i===1 && carried.length>0;
+          if (verified.displayStandard?.expires && verified.displayStandard.expires < new Date().toISOString().slice(0,10) && !carryThisSeason) return null;
           if (verified.displayStandard) return <section key={name} className={seasonClass}>
             <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
               <h3 className="font-bold text-emerald-950">{verified.displayStandard.seasonal ? name : "Standard visitor rate"}</h3>
               {!verified.displayStandard.seasonal && <strong className="text-sm text-emerald-950">{verified.displayStandard.band}</strong>}
             </div>
-            <p className="mt-1 text-xs text-slate-600">{verified.displayStandard.label ?? `${verified.displayStandard.year} rates`}</p>
+            <p className="mt-1 text-xs text-slate-600">{carryThisSeason ? "Indicative winter rate" : verified.displayStandard.label ?? `${verified.displayStandard.year} rates`}</p>
             {verified.displayStandard.seasonal && <dl data-visitor-rate-rows className="mt-2 divide-y divide-emerald-50">
               {["Weekday","Weekend"].map(label=><div key={label} className={rowClass}>
                 <dt className="text-slate-800">{label}</dt><dd className="font-semibold text-emerald-950">{verified.displayStandard?.band}</dd>

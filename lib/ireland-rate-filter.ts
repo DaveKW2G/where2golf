@@ -3,7 +3,7 @@ import { irelandBandLimits, irelandBandSpan } from "./ireland-price-bands";
 import fees from "./ireland-course-fees.json";
 import calendar from "./ireland-course-calendar.json";
 
-import { irelandClosureDate, irelandVisitorClosure } from "./ireland-course-calendar";
+import { irelandApplicableWinterRollovers, irelandClosureDate, irelandVisitorClosure } from "./ireland-course-calendar";
 import { irelandRateTypes } from "./ireland-rate-types";
 
 export { irelandRateTypes };
@@ -12,7 +12,7 @@ export type LocalCurrency = "€" | "£";
 type Fee = {amount: string; label?: string; date?: string; fallback?: boolean; short?: boolean};
 type FeeCard = {slots: Fee[][]; extras: Fee[]; held?: boolean};
 type Row = ["weekday" | "weekend", LocalCurrency, number, number, string, string, number, number, number, "p" | "d" | "c"];
-type Price = {currency: LocalCurrency; low: number; high: number; fallback: boolean; period?: string};
+type Price = {currency: LocalCurrency; low: number; high: number; fallback: boolean; indicative?: boolean; period?: string};
 const data = fees as Record<string, FeeCard>;
 const months = calendar as unknown as Record<string, Row[]>;
 export function IrelandRateTypeFrom(value: string | null): IrelandRateType | "" {
@@ -61,10 +61,13 @@ export function publishedIrelandRates(id: number, type: IrelandRateType, month =
  const slots = type === "weekday" ? [0,2] : type === "weekend" ? [1,3] : [2,3];
  const rows = calendarRows.filter(r => r[9] === "p" && r[2]>0 && (!month || inMonth(r,month)) &&
   (type==="weekday" || type==="weekend" ? r[0]===type : type==="winter"));
+ const rollovers:Price[] = month ? irelandApplicableWinterRollovers(id,month)
+   .filter(r=>type==="winter"?r.day!=="twilight":r.day===type)
+   .map(r=>({currency:r.currency,low:r.low,high:r.high,fallback:false,indicative:true})) : [];
  if (type !== "winter" && type !== "twilight" && month)
-  return rows.map(r=>({currency:r[1],low:r[2],high:r[3]||r[2],fallback:false,period:r[4] && r[5] ? irelandClosureDate(r[4])+" to "+irelandClosureDate(r[5]) : undefined}));
+  return [...rows.map(r=>({currency:r[1],low:r[2],high:r[3]||r[2],fallback:false,period:r[4] && r[5] ? irelandClosureDate(r[4])+" to "+irelandClosureDate(r[5]) : undefined})),...rollovers];
  const entries=type==="twilight" ? card.extras.filter(x=>x.label==="Twilight") : slots.flatMap(i=>card.slots[i]);
- return entries.flatMap(entry=>{
+ const published = entries.flatMap(entry=>{
   if (entry.short) return [];
   const amount=numericFee(entry);
   if (!amount) return [];
@@ -73,10 +76,11 @@ export function publishedIrelandRates(id: number, type: IrelandRateType, month =
     rows.some(r=>r[1]===amount.currency&&r[2]===amount.low&&(r[3]||r[2])===amount.high&&(r[7]>r[8]&&r[8]>0))) return [amount];
   return [];
  });
+ return [...published,...(type==="twilight"&&published.length?[]:rollovers)];
 }
 export function matchingIrelandRates(id:number,type:IrelandRateType,month="", cap:number|null=null, currency:LocalCurrency="€"){
  const rates=publishedIrelandRates(id,type,month);
- return rates.filter(r=>(!r.fallback || Boolean(month && r.period)) && (cap===null || (!r.fallback&&r.currency===currency&&r.high<=cap)));
+ return rates.filter(r=>(!r.fallback || Boolean(month && r.period)) && (cap===null || (!r.fallback&&!r.indicative&&r.currency===currency&&r.high<=cap)));
 }
 export function formatIrelandRateBand(rate:Price){
  return irelandBandSpan(rate.low,rate.high,rate.currency);

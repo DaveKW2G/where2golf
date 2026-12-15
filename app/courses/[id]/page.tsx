@@ -1124,7 +1124,7 @@ export default async function CoursePage({
               </Link>}
             </div>
 
-            {isIreland && <IrelandCourseFees id={course.id} storedDiscount={golfIrelandDiscountText} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
+            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} storedDiscount={golfIrelandDiscountText} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
             {isIreland && <Link href={priceGuideHref} className="mx-5 mb-4 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-900 lg:col-span-2 lg:mx-8">Price bands →</Link>}
             {doonbeg && <CourseFacilities known={doonbegAmenities}
               notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}} />}
