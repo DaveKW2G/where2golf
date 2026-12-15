@@ -1221,12 +1221,12 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://ballyliffingolfclub.com/plan-your-visit/green-fees/",
       seasons:[
-        {dateLabel:"2026 rates",
-          displayStandard:{year:2026,rate:300},
+        {dateLabel:"2027 rates",
+          displayStandard:{year:2027,rate:320,seasonal:true},
           golfIreland:{byEnquiry:true,eligibility:"Permanent residents of the island of Ireland with valid Golf Ireland membership through an affiliated club."},
           periods:[],
         },
-        {dateLabel:"No standing off-season tariff confirmed",periods:[]},
+        {dateLabel:"December 2026",displayStandard:{year:2026,rate:70,seasonal:true,label:"December 2026",expires:"2026-12-31"},periods:[]},
       ],
     },
   },
@@ -1259,12 +1259,12 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://ballyliffingolfclub.com/plan-your-visit/green-fees/",
       seasons:[
-        {dateLabel:"2026 rates",
-          displayStandard:{year:2026,rate:330},
+        {dateLabel:"2027 rates",
+          displayStandard:{year:2027,rate:350,seasonal:true},
           golfIreland:{byEnquiry:true,eligibility:"Permanent residents of the island of Ireland with valid Golf Ireland membership through an affiliated club."},
           periods:[],
         },
-        {dateLabel:"No standing off-season tariff confirmed",periods:[]},
+        {dateLabel:"December 2026",displayStandard:{year:2026,rate:80,seasonal:true,label:"December 2026",expires:"2026-12-31"},periods:[]},
       ],
     },
   },

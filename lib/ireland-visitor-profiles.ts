@@ -18,7 +18,7 @@ type Season = {
   dateLabel:string;
   coverageNote?:string;
   periods:readonly RatePeriod[];
-  displayStandard?:{year:number;rate:DayRate}; // Sourced general tariff; shown only, with no day or season inference.
+  displayStandard?:{year:number;rate:DayRate;seasonal?:true;label?:string;expires?:string}; // Sourced general tariff; shown only, with no day or season inference.
   displayPeriods?:readonly Omit<RatePeriod,"windows"|"yearUnstated">[]; // Card-only when a sourced band covers both round lengths or a prior-year tariff.
   golfIreland?:{eligibility:string} & ({rate:DayRate;byEnquiry?:never}|{rate?:never;byEnquiry:true});
 };
@@ -131,7 +131,7 @@ export function irelandVerifiedFeeSections(id:number) {
   return profile.pubRates.seasons.map(season=>({
     dateLabel:season.dateLabel,
     coverageNote:season.coverageNote,
-    displayStandard:season.displayStandard ? {year:season.displayStandard.year,band:rateBand(currency,season.displayStandard.rate)} : undefined,
+    displayStandard:season.displayStandard ? {year:season.displayStandard.year,seasonal:season.displayStandard.seasonal,label:season.displayStandard.label,expires:season.displayStandard.expires,band:rateBand(currency,season.displayStandard.rate)} : undefined,
     golfIreland:season.golfIreland ? {
       band:season.golfIreland.byEnquiry ? "By enquiry" : rateBand(currency,season.golfIreland.rate),
       eligibility:season.golfIreland.eligibility,
