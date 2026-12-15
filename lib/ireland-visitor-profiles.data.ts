@@ -2,6 +2,148 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  138:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Shandon Park Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-shandon-park-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland at Shandon Park Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.shandonpark.net/card-of-the-course",ratingsSourceLabel:"Club-published full-course rating, slope and scorecard yardages.",
+    defaultTee:"white",par:70,tees:[["white","men",6280,70.6,125,70],["green","men",6051,69.3,120,70],["red","women",5617,72.7,124,72]],
+    access:"Visitor tee times",visitorHeading:"Shandon Park Golf Club · 18-hole parkland in east Belfast.",
+    visitorAccess:"Visitors can book online. Saturday visitor tee times are after 3 pm.",
+    overview:"Mature parkland with rolling fairways in east Belfast.",
+    address:"73 Shandon Park, Belfast, BT5 6NY",
+    bookingUrl:"https://visitors.brsgolf.com/shandonpark",
+    facilities:["clubhouse","restaurant","bar","pro_shop","golf_lessons","available_buggy_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.shandonpark.net/Page/CustomPage?pageId=5361",
+      seasons:[
+        {dateLabel:"1 April to 30 September 2027",periods:[
+          {label:"Summer visitor green fees",windows:[["2027-04-01","2027-09-30"]],weekday:90,weekend:90},
+        ],golfIreland:{rate:65,eligibility:"Golf Ireland members: contact the pro shop."}},
+        {dateLabel:"1 October 2026 to 31 March 2027",coverageNote:"£40 Monday to Friday and Saturdays after 3 pm; £45 Sunday.",periods:[
+          {label:"Winter visitor green fees",windows:[["2026-10-01","2027-03-31"]],weekday:40,weekend:[40,45]},
+        ]},
+      ],
+    },
+  },
+  346:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Knock Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-knock-v1.webp",width:876,height:584,
+      alt:"Illustration of mature parkland fairways at Knock Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A rating and slope, with yardage from the club.",
+    defaultTee:"white",par:70,tees:[["white","men",6428,71.2,127,70]],
+    access:"Visitor tee times",visitorHeading:"Knock Golf Club · 18-hole parkland near east Belfast.",
+    visitorAccess:"Visitors can book online. Winter Saturday visitor tee times are after 3 pm.",
+    overview:"Mature parkland with tree-lined fairways.",
+    address:"Knock Golf Club, Dundonald, Belfast",
+    bookingUrl:"https://visitors.brsgolf.com/knock",
+    facilities:["clubhouse","restaurant","bar","pro_shop","golf_lessons","available_buggy_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.knockgolfclub.co.uk/prices/",
+      seasons:[
+        {dateLabel:"No main-season tariff confirmed",periods:[]},
+        {dateLabel:"1 October 2026 to 31 March 2027",coverageNote:"£85 Monday to Friday and Saturday after 3 pm; £90 Sunday.",periods:[
+          {label:"Winter visitor green fees",windows:[["2026-10-01","2027-03-31"]],weekday:85,weekend:[85,90]},
+        ],golfIreland:{rate:60,eligibility:"Golf Ireland members: contact the pro shop."}},
+      ],
+    },
+  },
+  351:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Scrabo Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-scrabo-v1.webp",width:876,height:584,
+      alt:"Illustration of Scrabo Golf Club and the tower above Strangford Lough",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A rating and slope, with yardage from the club’s hole-by-hole scorecard.",
+    defaultTee:"white",par:71,tees:[["white","men",6270,71.8,127,71]],
+    access:"Visitor tee times",visitorHeading:"Scrabo Golf Club · 18 holes above Strangford Lough.",
+    visitorAccess:"Check the club’s tee sheet for visitor availability.",
+    overview:"A hillside course overlooking Strangford Lough, with Scrabo Tower above the fairways.",
+    address:"233 Scrabo Road, Newtownards, BT23 4SL",
+    bookingUrl:"https://visitors.brsgolf.com/scrabo?iframe=1",
+    facilities:["clubhouse","restaurant","bar","pro_shop","available_buggy_hire","club_hire","pull_trolley_hire","electric_trolley"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.scrabogolfclubni.com/green-fees/",
+      seasons:[
+        {dateLabel:"Summer 2026 rates",coverageNote:"UK and Ireland residents: £36 weekday, £40 weekend.",periods:[],displayPeriods:[
+          {label:"European and international visitor rates",weekday:68,weekend:90},
+        ],golfIreland:{rate:[31,35],eligibility:"Golf Ireland or another qualifying golf union cardholder."}},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  354:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Warrenpoint Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-warrenpoint-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland above Carlingford Lough at Warrenpoint",position:"center 48%"},
+    ratingsSource:"https://www.warrenpointgolf.com/",ratingsSourceLabel:"Club-published WHS White-tee rating and updated scorecard distance.",
+    defaultTee:"white",par:71,tees:[["white","men",6178,69.9,119,71]],
+    access:"Visitor tee times",visitorHeading:"Warrenpoint Golf Club · 18-hole parkland in County Down.",
+    visitorAccess:"Visitors can check the club’s tee sheet and book online.",
+    overview:"Parkland in the Hall Estate above Carlingford Lough.",
+    address:"Lower Dromore Road, Warrenpoint, BT34 3LN",
+    bookingUrl:"https://visitors.brsgolf.com/warrenpoint#/course/1",
+    facilities:["clubhouse","restaurant","bar","pro_shop"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.warrenpointgolf.com/green-fees/",
+      seasons:[
+        {dateLabel:"Published visitor rates",coverageNote:"Online green fees: £36 weekday, £42 weekend.",periods:[
+          {label:"Visitor green fees",windows:[],yearUnstated:true,weekday:38,weekend:45},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  167:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Belvoir Park Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-belvoir-park-v1.webp",width:876,height:584,
+      alt:"Illustration of Belvoir Park’s mature woodland and rolling parkland",position:"center 48%"},
+    ratingsSource:"https://www.belvoirparkgolfclub.com/downloads",ratingsSourceLabel:"Club’s Golf Ireland certified course and slope rating document.",
+    defaultTee:"white",par:71,tees:[["white","men",6595,71.2,123,71]],
+    access:"Visitor tee times",visitorHeading:"Belvoir Park Golf Club · 18-hole woodland parkland in south Belfast.",
+    visitorAccess:"Regular weekend visitor times are after 4 pm Saturday and 2 pm Sunday. The winter weekend rate starts after noon.",
+    overview:"Mature woodland frames the rolling fairways at Newtownbreda.",
+    address:"73–75 Church Road, Newtownbreda, Belfast, BT8 7AN",
+    bookingUrl:"https://visitors.brsgolf.com/belvoir",
+    facilities:["clubhouse","restaurant","bar","pro_shop","available_buggy_hire","club_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://belvoirparkgolfclub.com/Page/CustomPage?pageId=1538",
+      seasons:[
+        {dateLabel:"2026/27 rates",periods:[
+          {label:"Standard visitor green fees",windows:[],yearUnstated:true,weekday:200,weekend:200},
+        ],golfIreland:{rate:[80,90],eligibility:"Golf Ireland members: £80 weekday, £90 weekend."}},
+        {dateLabel:"1 November 2026 to 31 March 2027",periods:[
+          {label:"Winter visitor green fees",windows:[["2026-11-01","2027-03-31"]],weekday:65,weekend:75},
+        ],golfIreland:{rate:[40,50],eligibility:"Golf Ireland members: £40 weekday, £50 weekend."}},
+      ],
+    },
+  },
+  347:{
+    county:"down",jurisdiction:"northern-ireland",routing:"Lisburn Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-lisburn-v1.webp",width:876,height:584,
+      alt:"Illustration of the tree-lined Lisburn Golf Club parkland",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings and club scorecard yardages.",
+    defaultTee:"white",par:72,tees:[["white","men",6622,72.1,127,72],["yellow","men",6249,70.3,124,72]],
+    access:"Visitor tee times",visitorHeading:"Lisburn Golf Club · 18-hole parkland near Lisburn.",
+    visitorAccess:"Visitors can check the club’s tee sheet and book online.",
+    overview:"Mature parkland at Blaris Lodge.",
+    address:"Blaris Lodge, 68 Eglantine Road, Lisburn, BT27 5RQ",
+    bookingUrl:"https://visitors.brsgolf.com/lisburn#/course/1",
+    facilities:["clubhouse","restaurant","bar","pro_shop"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://lisburngolfclub.com/greenfees",
+      seasons:[
+        {dateLabel:"No main-season tariff confirmed",periods:[]},
+        {dateLabel:"1 October 2026 to 31 March 2027",coverageNote:"The weekend price also applies on bank holidays.",periods:[
+          {label:"Winter visitor green fees",windows:[["2026-10-01","2027-03-31"]],weekday:30,weekend:45},
+        ]},
+      ],
+    },
+  },
   298:{
     county:"kildare",jurisdiction:"ireland",routing:"Craddockstown Golf Club",holes:18,
     artwork:{url:"/course-art/ireland-craddockstown-v1.webp",width:876,height:584,
