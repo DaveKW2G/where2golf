@@ -1049,31 +1049,6 @@ export default async function CoursePage({
 
             </>
           )}
-          {doonbeg && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
-              <p className="font-semibold text-amber-950">{closure ? `Course closed ${irelandClosureDate(closure.from)} to ${irelandClosureDate(closure.through)}.` : "Winter opening and routing vary."}</p>
-              <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Course and range dates</summary>
-                <p className="mt-2">The course uses a 13-hole layout on open days through 19 March 2027. The club lists 25 March separately; confirm the routing if visiting 20–25 March.</p>
-                <p className="mt-1">Closed 23–26 December and 4 January–4 February. Full-season access is listed from 27 March 2027.</p>
-              </details>
-            </div>}
-          {rcd && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
-              <p className="font-semibold text-emerald-950">Championship Links · 2027 visitor requests: 19 April to 15 October.</p>
-              <p className="mt-1 text-slate-700">Limited visitor times on Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>
-            </div>}
-          {verifiedVisitor && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
-              <p className="font-semibold text-emerald-950">{verifiedVisitor.visitorHeading}</p>
-              <p className="mt-1 text-slate-700">{verifiedVisitor.visitorAccess}</p>
-              {verifiedVisitor.visitorTerms && <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Visitor requirements</summary>
-                <p className="mt-2">{verifiedVisitor.visitorTerms}</p>
-              </details>}
-            </div>}
-          {rosslareOld && <div className="border-b border-slate-200 px-5 py-4 text-sm lg:px-8">
-              <p className="font-semibold text-emerald-950">The Old Course · 18-hole championship links.</p>
-              <p className="mt-1 text-slate-700">Handicap limit: men 28, women 36, or an equivalent standard of play if you do not have an official handicap.</p>
-              <details className="mt-1 text-slate-700"><summary className="cursor-pointer">Visitor requirements</summary>
-                <p className="mt-2">Pay online when booking and check in at the golf shop. Weekend rates also apply on bank holidays. Select the Old Course rather than the separate 12-hole Burrow Links when booking.</p>
-              </details>
-            </div>}
           <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_360px]">
             {!isPortugal && (
               <>
@@ -1140,15 +1115,16 @@ export default async function CoursePage({
               {oldHead && <p className="mt-3 text-sm text-slate-700">
                 2027 visitor season: 14 April–31 October. <a className="text-emerald-800 underline" href="https://www.oldhead.com/rates-reservations/">Club dates and rates</a>
               </p>}
-              <Link
+              {!isIreland && <Link
                 href={priceGuideHref}
                 className="mt-3 inline-block text-sm font-semibold text-emerald-700 no-underline hover:text-emerald-900"
               >
                 Price guide →
-              </Link>
+              </Link>}
             </div>
 
-            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
+            {isIreland && <IrelandCourseFees id={course.id} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
+            {isIreland && <Link href={priceGuideHref} className="mx-5 mb-4 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-900 lg:col-span-2 lg:mx-8">Price bands →</Link>}
             {doonbeg && <CourseFacilities known={doonbegAmenities}
               notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}} />}
             {rcd && <CourseFacilities known={rcdAmenities}
@@ -1323,33 +1299,43 @@ export default async function CoursePage({
               </aside>
 
               <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1">
-                {course.notes && (
+                {(course.notes || verifiedVisitor || doonbeg || rcd || rosslareOld) && (
                   <section className="border-b border-slate-200 px-5 py-5 lg:px-8 lg:py-7">
-                    <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-emerald-800">
-                      Course overview
-                    </p>
-
-                    <h2 className="mt-1 text-[21px] font-semibold text-slate-900">
-                      {isIreland
-                        ? "Visitor information"
-                        : isPortugal
-                          ? "Visitor information"
-                          : "Independent guest information"}
-                    </h2>
-
+                    {isIreland ? <>
+                      <h2 className="text-[21px] font-semibold text-slate-900">Notes</h2>
+                      <div className="mt-2 text-sm text-slate-700">
+                    {verifiedVisitor && <>
+                      <p className="mt-1">{verifiedVisitor.visitorAccess}</p>
+                      {verifiedVisitor.visitorTerms && <p className="mt-1">{verifiedVisitor.visitorTerms}</p>}
+                    </>}
+                    {doonbeg && <>
+                      <p className="mt-1">Winter opening and routing vary. The course uses a 13-hole layout on open days through 19 March 2027. The club lists 25 March separately; confirm the routing if visiting 20–25 March.</p>
+                      <p className="mt-1">Closed 23–26 December and 4 January–4 February. Full-season access is listed from 27 March 2027.</p>
+                    </>}
+                    {rcd && <p className="mt-1">2027 visitor requests: 19 April to 15 October. Visitor times are limited to Monday, Tuesday, Thursday, Friday and Sunday. Four-ball play with at least one caddie or forecaddie per group.</p>}
+                    {rosslareOld && <p className="mt-1">Handicap limit: men 28, women 36, or an equivalent standard of play if you do not have an official handicap. Pay online, check in at the golf shop and select the Old Course rather than the separate 12-hole Burrow Links. Weekend rates also apply on bank holidays.</p>}
+                      </div>
+                    </> : <>
+                      <p className="text-[12px] font-semibold uppercase tracking-[0.18em] text-emerald-800">Course overview</p>
+                      <h2 className="mt-1 text-[21px] font-semibold text-slate-900">
+                        {isPortugal ? "Visitor information" : "Independent guest information"}
+                      </h2>
+                    </>}
+                    {(course.notes || verifiedVisitor) && (
                     <p className="mt-4 whitespace-pre-line text-[15px] leading-7 text-slate-600">
                       {verifiedVisitor
                         ? verifiedVisitor.overview
                         : oldHead
-                        ? course.notes.split("\n\nGPG Price Guide:")[0].replace(
+                        ? (course.notes ?? "").split("\n\nGPG Price Guide:")[0].replace(
                             "Visitor access is available during the playing season, with the course operating from late April through October.",
                             "The club’s published 2027 visitor season is 14 April to 31 October. The course is closed from 1 November 2026 through 13 April 2027.",
                           ).replace(
                             "Handicap requirements are not specified, with six tee options on every hole allowing golfers of different abilities to play the course.",
                             "An official handicap is required: maximum 24 for men and 36 for women.",
                           )
-                        : isIreland || (isPortugal && portugalProfile) ? course.notes.split("\n\nGPG Price Guide:")[0] : course.notes}
+                        : isIreland || (isPortugal && portugalProfile) ? (course.notes ?? "").split("\n\nGPG Price Guide:")[0] : course.notes}
                     </p>
+                    )}
                   </section>
                 )}
 

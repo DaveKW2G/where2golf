@@ -18,6 +18,7 @@ type Season = {
   dateLabel:string;
   coverageNote?:string;
   periods:readonly RatePeriod[];
+  displayPeriods?:readonly Omit<RatePeriod,"windows"|"yearUnstated">[]; // Card-only when a sourced band covers both round lengths or a prior-year tariff.
   golfIreland?:{eligibility:string} & ({rate:DayRate;byEnquiry?:never}|{rate?:never;byEnquiry:true});
 };
 type StandardTariff = {year:number;weekday:DayRate;weekend:DayRate};
@@ -133,7 +134,7 @@ export function irelandVerifiedFeeSections(id:number) {
       band:season.golfIreland.byEnquiry ? "By enquiry" : rateBand(currency,season.golfIreland.rate),
       eligibility:season.golfIreland.eligibility,
     } : undefined,
-    periods:season.periods.map(period=>{
+    periods:(season.displayPeriods??season.periods).map(period=>{
       const weekday=period.weekday===undefined?null:rateBand(currency,period.weekday);
       const weekend=period.weekend===undefined?null:rateBand(currency,period.weekend);
       const twilight=period.twilight===undefined?null:rateBand(currency,period.twilight);

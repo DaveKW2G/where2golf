@@ -1,9 +1,5 @@
 import { irelandVerifiedFeeData, irelandVerifiedFeeSections, irelandVerifiedStandardTariff } from "@/lib/ireland-visitor-profiles";
-import IrelandDetailMonth from "./IrelandDetailMonth";
-import { irelandMonthPrice, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
-import { formatIrelandRateBand, matchingIrelandRates } from "@/lib/ireland-rate-filter";
 import { irelandStoredFeeBand } from "@/lib/ireland-price-bands";
-import { travelMonths, travelMonthLabel } from "@/lib/portugal-travel-month";
 import content from "@/lib/ireland-course-fees.json";
 
 type Entry = {band:string, amount:string, label?:string, date?:string, conditions?:string, source:string, short?:boolean, closed?:boolean, fallback?:boolean};
@@ -25,12 +21,7 @@ function twilightSeason(entry: Entry, slots: Entry[][]) {
   return main === off ? -1 : main ? 0 : 1;
 }
 
-const doonbegGuide = {
-  "2027-04": { label:"April 2027 booking examples", dates:"14 and 17 April · checked 11 Dec 2026", weekday:"€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" },
-  "2027-07": { label:"July 2027 booking examples", dates:"14 and 17 July · checked 14 Dec 2026", weekday:"€€€€€", weekend:"€€€€€", twilight:"N/A" },
-  "2027-09": { label:"September 2027 booking examples", dates:"8 and 11 September · checked 14 Dec 2026", weekday:"€€€€€", weekend:"€€€€€", twilight:"N/A" },
-} as const;
-const doonbegMain = { label:"Main season", dates:"Booking examples in April, July and September 2027; not a season tariff.", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" };
+const doonbegMain = { label:"Main season", dates:"April, July and September 2027 · booking examples only", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" };
 export function hasIrelandCoursePricing(id:number) {
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
@@ -104,7 +95,7 @@ function GolfIrelandDiscount({rates}:{rates:readonly {band:string;eligibility:st
  </section>;
 }
 
-export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:number;month?:string;seasonNotes?: readonly string[]}){
+export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNotes?: readonly string[]}){
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  const verifiedSeasons = irelandVerifiedFeeSections(id);
  const golfIreland = verifiedSeasons ? verifiedSeasons.flatMap(season=>season.golfIreland ? [season.golfIreland] : []) : legacyGolfIrelandDiscount(id,data);
@@ -113,53 +104,39 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
    <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>
    <GolfIrelandDiscount rates={golfIreland}/>
  </section>;
- const selected = month ? irelandMonthPrice(id,month) : null;
- const closure = month ? irelandVisitorClosure(id,month) : null;
  const standard = irelandVerifiedStandardTariff(id);
- const oldPortstewartFees = id === 121;
  const any = data.slots.some(list=>list.length>0);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
- const selectedDoonbegGuide = doonbegExamplesOnly ? doonbegGuide[month as keyof typeof doonbegGuide] : undefined;
- const shownDoonbegGuide = selectedDoonbegGuide ?? doonbegMain;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
  const unassignedTwilight = verifiedSeasons ? [] : twilight.filter(row=>twilightSeason(row,data.slots)===-1);
- const selectedTwilight = selected && !closure?.full && !data.held
-   ? [...new Set(matchingIrelandRates(id,"twilight",month).map(formatIrelandRateBand))].join(" / ")
-   : "";
  const otherRates = data.extras.filter(row=>row.label!=="Twilight" && row.label!=="Golf Ireland");
  return <section id="ireland-course-fees" className={feeCard}>
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
-  <div className="mt-3 max-w-xs"><IrelandDetailMonth id={id} months={travelMonths()} value={month}/></div>
-  {selected && !selectedDoonbegGuide && !standard && <div className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
-    <h3 className="font-bold text-emerald-950">{travelMonthLabel(month)} green fees</h3>
-    <dl className="mt-2 grid grid-cols-2 gap-3 text-sm sm:grid-cols-3">{selected.prices.map(p=><div key={p.slot} className="min-w-0">
-      <dt className="font-semibold capitalize">{p.slot}</dt>
-      <dd>{p.band || (closure?.full?"Closed to visitors":p.closed?"Check closure dates":"Not confirmed")}</dd>
-      {p.band && <dd className="text-xs text-slate-600">{p.basis==="dated"?"Dated booking examples":p.partial||p.closed?"Published for part of the month":"Published rate"}</dd>}
-    </div>)}{selectedTwilight && <div><dt className="font-semibold">Twilight</dt><dd>{selectedTwilight}</dd><dd className="text-xs text-slate-600">Published rate</dd></div>}</dl>
-    {(selected.limited || selected.dated) && <p className="mt-2 text-xs text-slate-600">Bands can vary within the month. See date details below and confirm your tee time with the club.</p>}
-  </div>}
   {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
-    <h3 className="font-bold text-emerald-950">{standard.year} {oldPortstewartFees && !month ? "green fees" : "standard visitor rate"}</h3>
-    {(!oldPortstewartFees || month) && <p className="mt-1 text-xs text-slate-600">{month ? `The club does not give a tariff for ${travelMonthLabel(month)}. Check the tee sheet for your date.` : "Published tariff; the club does not give season dates. Check the tee sheet for your date."}</p>}
+    <h3 className="font-bold text-emerald-950">Standard visitor rate</h3>
+    <p className="mt-1 text-xs text-slate-600">{standard.year} rates · season dates not published</p>
     <dl className="mt-2 divide-y divide-emerald-50">
-      {(!oldPortstewartFees && standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
-        <dt className={oldPortstewartFees ? "font-semibold text-slate-900" : undefined}>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
+      {(standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+        <dt>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
       </div>)}
-      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt className={oldPortstewartFees ? "font-semibold text-slate-900" : undefined}>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
+      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
     </dl>
   </section> : data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
     <section className="rounded-xl border border-emerald-100 bg-white p-3">
-      <h3 className="font-bold text-emerald-950">{shownDoonbegGuide.label}</h3>
-      <p className="mt-1 text-xs text-slate-600">{shownDoonbegGuide.dates}{selectedDoonbegGuide ? ". These are dated examples, not a season tariff." : ""}</p>
+      <h3 className="font-bold text-emerald-950">{doonbegMain.label}</h3>
+      <p className="mt-1 text-xs text-slate-600">{doonbegMain.dates}</p>
       <dl className="mt-2 divide-y divide-emerald-50">
-        {([["Weekday",shownDoonbegGuide.weekday],["Weekend",shownDoonbegGuide.weekend],["Twilight",shownDoonbegGuide.twilight]] as const).map(([label,guideBand])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+        {([["Weekday",doonbegMain.weekday],["Weekend",doonbegMain.weekend],["Twilight",doonbegMain.twilight]] as const).map(([label,guideBand])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
           <dt className="text-slate-700">{label}</dt>
           <dd className="text-right font-semibold text-emerald-950" title={guideBand==="N/A" ? "No separately verified twilight rate" : undefined}>{guideBand}</dd>
         </div>)}
       </dl>
     </section>
-    <p className="mt-2 text-sm"><strong className="text-emerald-950">Off-season:</strong> No 18-hole band verified.</p>
+    <section className="mt-3 rounded-xl border border-emerald-100 bg-white p-3">
+      <h3 className="font-bold text-emerald-950">Off-season</h3>
+      {seasonNotes?.[1] && <p className="mt-1 text-xs text-slate-600">{seasonNotes[1]}</p>}
+      <p className="mt-2 text-sm">No 18-hole band verified.</p>
+    </section>
   </div> : <>
     <div className="mt-4 grid gap-3 sm:grid-cols-2">
       {seasons.map((name,i)=>{
@@ -188,6 +165,10 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
         const confirmed = twilight.filter(e=>twilightSeason(e,data.slots)===i);
         rows.push({label:"Twilight",entries:confirmed});
         const tariffEntries = rows.flatMap(row=>row.entries);
+        const rowSignature = (entries: Entry[]) => JSON.stringify(entries.map(e=>[band(e), normalized(e.date), Boolean(e.fallback), Boolean(e.closed)]).sort());
+        const combination = rows[0].entries.length > 0 && rowSignature(rows[0].entries) === rowSignature(rows[1].entries)
+          ? [{label:"Weekday and weekend", entries:rows[0].entries}, rows[2]] : rows;
+        const allHistorical = tariffEntries.length > 0 && tariffEntries.every(entry=>entry.fallback);
         const firstWindow = normalized(tariffEntries[0]?.date);
         const commonWindow = explicitWindow(firstWindow) && tariffEntries.every(entry=>normalized(entry.date)===firstWindow && entry.band!=="Closed" && !entry.closed)
           ? tariffEntries[0].date : undefined;
@@ -195,9 +176,10 @@ export default function IrelandCourseFees({id, month = "", seasonNotes}:{id:numb
           <h3 className="font-bold text-emerald-950">{name}</h3>
           {seasonNotes?.[i] && <p className="mt-1 text-xs text-slate-600">{seasonNotes[i]}</p>}
           {commonWindow ? <p className="mt-1 text-xs text-slate-600">{commonWindow}</p> : !seasonNotes?.[i] && (!tariffEntries.length || tariffEntries.every(entry=>!explicitWindow(normalized(entry.date)))) ? <p className="mt-1 text-xs text-slate-600">Tariff dates not confirmed</p> : null}
-          <dl className="mt-2 divide-y divide-emerald-50">{rows.map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+          {allHistorical && <p className="mt-1 text-xs text-slate-600">2026 rates</p>}
+          <dl className="mt-2 divide-y divide-emerald-50">{combination.map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
             <dt className="text-slate-700">{row.label}{!commonWindow && [...new Set(row.entries.flatMap(entry=>entry.date && explicitWindow(normalized(entry.date)) ? [entry.date] : []))].map(date=><span key={date} className="mt-0.5 block text-xs text-slate-600">{date}</span>)}</dt>
-            <dd className="text-right font-semibold text-emerald-950" title={row.label==="Twilight" && !row.entries.length ? "No verified twilight rate for this season" : undefined}>{row.label==="Twilight" && !row.entries.length ? "N/A" : displayBands(row.entries)}{row.entries.some(entry=>entry.fallback) && <span className="block text-xs font-normal text-slate-600">{row.entries.every(entry=>entry.fallback) ? "2026 rates" : "Includes 2026 rates"}</span>}</dd>
+            <dd className="text-right font-semibold text-emerald-950" title={row.label==="Twilight" && !row.entries.length ? "No verified twilight rate for this season" : undefined}>{row.label==="Twilight" && !row.entries.length ? "N/A" : displayBands(row.entries)}{!allHistorical && row.entries.some(entry=>entry.fallback) && <span className="block text-xs font-normal text-slate-600">{row.entries.every(entry=>entry.fallback) ? "2026 rates" : "Includes 2026 rates"}</span>}</dd>
           </div>)}</dl>
         </section>;
       })}
