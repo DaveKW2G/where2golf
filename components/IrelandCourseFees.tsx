@@ -87,11 +87,17 @@ function legacyGolfIrelandDiscount(id:number, data:Data|undefined) {
 
 const feeCard = "mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8";
 
-function GolfIrelandDiscount({rates}:{rates:readonly {band:string;eligibility:string}[]}) {
+function storedPercentageDiscount(value:string|undefined) {
+ // This field contains the course-specific discount, not general visitor notes.
+ // Preserve "up to" and ranges; strip only the prose after the offer.
+ return value?.trim().match(/^(?:(?:save\s+)?up to\s+|save\s+)?\d{1,2}(?:\.\d+)?\s*%(?:\s*[-–]\s*\d{1,2}(?:\.\d+)?\s*%)?(?:\s+off\b)?(?=$|[\s;.,])/i)?.[0] ?? "";
+}
+
+function GolfIrelandDiscount({rates,storedDiscount}:{rates:readonly {band:string;eligibility:string}[];storedDiscount?:string}) {
  const values = [...new Set(rates.map(({band})=>band))];
  return <section aria-label="Golf Ireland discount" className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl border border-emerald-100 bg-white p-3 text-sm text-emerald-950">
    <h3 className="font-bold">Golf Ireland discount</h3>
-   <strong>{values.join(" / ") || "N/A"}</strong>
+   <strong>{storedPercentageDiscount(storedDiscount) || values.join(" / ") || "N/A"}</strong>
  </section>;
 }
 
@@ -190,18 +196,18 @@ export function irelandSupplementaryRateNotes(id:number) {
      if (period) notes.add("Golf Ireland band: "+period+(period==="January to May" ? " 2026." : "."));
    }
  }
- const checkedExamples = verified?.some(season=>season.displayStandard) ? (rates[String(id)]?.examples??[]).filter(entry=>entry.date?.endsWith("2027")) : data.examples;
+ const checkedExamples = verified?.some(season=>season.displayStandard) ? [] : data.examples;
  return {notes:[...notes],examples:checkedExamples.map(e=>({date:e.date,short:e.short,band:band(e)}))};
 }
 
-export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNotes?: readonly string[]}){
+export default function IrelandCourseFees({id, seasonNotes, storedDiscount}:{id:number;seasonNotes?: readonly string[];storedDiscount?:string}){
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
  const verifiedSeasons = irelandVerifiedFeeSections(id);
  const golfIreland = verifiedSeasons ? verifiedSeasons.flatMap(season=>season.golfIreland ? [season.golfIreland] : []) : legacyGolfIrelandDiscount(id,data);
  if(!data)return <section id="ireland-course-fees" className={feeCard}>
    <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
    <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>
-   <GolfIrelandDiscount rates={golfIreland}/>
+   <GolfIrelandDiscount rates={golfIreland} storedDiscount={storedDiscount}/>
  </section>;
  const standard = irelandVerifiedStandardTariff(id);
  const any = data.slots.some(list=>list.length>0);
@@ -209,6 +215,7 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
  const usesDisplayStandard=verifiedSeasons?.some(season=>season.displayStandard);
+ const teeSheetPrices = usesDisplayStandard ? (rates[String(id)]?.examples??[]).filter(entry=>entry.date?.endsWith("2027")).sort((a,b)=>Date.parse(a.date!)-Date.parse(b.date!)) : [];
  return <section id="ireland-course-fees" className={feeCard}>
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
   {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
@@ -249,6 +256,12 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
               <strong className="text-sm text-emerald-950">{verified.displayStandard.band}</strong>
             </div>
             <p className="mt-1 text-xs text-slate-600">{verified.displayStandard.year} rates</p>
+            {teeSheetPrices.length>0 && <div className="mt-3 border-t border-emerald-100 pt-2">
+              <h4 className="text-sm font-bold text-emerald-950">Tee-sheet prices</h4>
+              <dl className="mt-1 divide-y divide-emerald-50">{teeSheetPrices.map(entry=><div key={entry.date} className={rowClass}>
+                <dt>{entry.date}{entry.short ? " · Shorter round" : ""}</dt><dd className="font-semibold text-emerald-950">{band(entry)}</dd>
+              </div>)}</dl>
+            </div>}
           </section>;
           if (!hasRates && usesDisplayStandard) return null;
           if(i===1 && !hasRates) return <MissingSeason key={name} label={label}/>;
@@ -289,6 +302,6 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
     {(!any && !hasDisplayRates && !usesDisplayStandard && !data.examples.length && !data.extras.length) && <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>}
     {any && !verifiedSeasons?.[0]?.dateLabel.match(/^All year.*18 holes/i) && <p className="mt-2 text-xs text-slate-700">Winter layouts can vary. Check with the club for the number of holes open on your date.</p>}
   </>}
-  <GolfIrelandDiscount rates={golfIreland}/>
+  <GolfIrelandDiscount rates={golfIreland} storedDiscount={storedDiscount}/>
  </section>;
 }
