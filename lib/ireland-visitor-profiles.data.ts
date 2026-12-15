@@ -10203,4 +10203,3968 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       ]
     }
   },
+
+  269:{
+    "county": "kildare",
+    "jurisdiction": "ireland",
+    "routing": "Kilkea Castle",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-kilkea-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Kilkea Castle beyond a meander of the River Griese",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        73.0,
+        130,
+        70
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.9,
+        127,
+        70
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.8,
+        129,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book an individual visitor tee time through the club’s tee sheet.",
+    "overview": "The River Griese winds through a parkland course laid out around Kilkea Castle.",
+    "address": "Kilkea Demesne, Castledermot, Co. Kildare, R14 XE97",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=CX4JRD-73025-41604",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green",
+      "chipping_area",
+      "practice_nets"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The estate advertises rounds from €40. That is a starting price, not a weekday, weekend or seasonal tariff. Check the exact price for your date."
+  },
+  285:{
+    "county": "clare",
+    "jurisdiction": "ireland",
+    "routing": "Kilkee Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-kilkee-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Kilkee green on the Atlantic coast",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings and club scorecard distances.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "white",
+        "men",
+        6031,
+        70.2,
+        119,
+        70
+      ],
+      [
+        "yellow",
+        "men",
+        5624,
+        68.6,
+        115,
+        70
+      ],
+      [
+        "red",
+        "men",
+        4950,
+        65.6,
+        109,
+        70
+      ],
+      [
+        "red",
+        "women",
+        4950,
+        69.8,
+        115,
+        71
+      ],
+      [
+        "yellow",
+        "women",
+        5624,
+        74.1,
+        122,
+        71
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole coastal course",
+    "visitorAccess": "Visitors are welcome all year. Check current tee times and green fees with the club.",
+    "overview": "An Atlantic-side course with sea views from the opening tees and a clifftop view of Chimney Bay.",
+    "address": "East End, Kilkee, Co. Clare, V15 T634",
+    "bookingUrl": "https://visitors.brsgolf.com/kilkee",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "club_hire",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {
+      "club_hire": "Reserve clubs ahead.",
+      "available_buggy_hire": "Reserve buggies ahead."
+    },
+    "visitorTerms": "The club did not publish a separate standard twilight or winter price. The 20% discount for playing with a member is separate from Golf Ireland.",
+    "pubRates": {
+      "source": "https://kilkeegolfclub.ie/golf/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "July to September · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 75,
+              "weekend": 75
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              35,
+              45
+            ],
+            "eligibility": "2026 rates. Current Golf Ireland card required. June and September: €35 weekdays and €45 weekends; July and August: €45."
+          }
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": [],
+          "golfIreland": {
+            "rate": 30,
+            "eligibility": "2026 rates. Current Golf Ireland card required. The club lists €30 from October to May; reconfirm availability and rates for your date."
+          }
+        }
+      ]
+    }
+  },
+  376:{
+    "county": "kilkenny",
+    "jurisdiction": "ireland",
+    "routing": "Kilkenny Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-kilkenny-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of the tree-lined Kilkenny parkland course",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings and club scorecard distances.",
+    "defaultTee": "white",
+    "par": 71,
+    "tees": [
+      [
+        "white",
+        "men",
+        6475,
+        71.9,
+        127,
+        71
+      ],
+      [
+        "green",
+        "men",
+        6253,
+        70.9,
+        125,
+        71
+      ],
+      [
+        "red",
+        "men",
+        5587,
+        67.2,
+        117,
+        68
+      ],
+      [
+        "red",
+        "women",
+        5587,
+        73.1,
+        127,
+        73
+      ],
+      [
+        "green",
+        "women",
+        6253,
+        77.2,
+        136,
+        76
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors are welcome year-round; weekend tee times are limited.",
+    "overview": "A mature parkland course just outside Kilkenny city.",
+    "address": "Glendine, Kilkenny, Co. Kilkenny, R95 AH9Y",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=1EQ3KX-14363-58253",
+    "facilities": [
+      "clubhouse",
+      "pro_shop",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The listed summer tariff ended in October 2026. Ask the club for winter and 2027 prices. A Golf Ireland card is required for the Wednesday open competition; that is not a standard member green-fee discount.",
+    "pubRates": {
+      "source": "https://www.kilkennygolfclub.com/visitors/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 31 October · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 50,
+              "weekend": 60
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  373:{
+    "county": "derry",
+    "jurisdiction": "northern-ireland",
+    "routing": "Kilrea Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-kilrea-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a tree-lined Kilrea fairway",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "Club-published WHS tee ratings.",
+    "defaultTee": "white",
+    "par": 34,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        33.5,
+        111,
+        34
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        32.6,
+        108,
+        34
+      ],
+      [
+        "red",
+        "men",
+        null,
+        32.2,
+        105,
+        34
+      ],
+      [
+        "white",
+        "women",
+        null,
+        36.6,
+        127,
+        35
+      ],
+      [
+        "red",
+        "women",
+        null,
+        34.9,
+        118,
+        35
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole parkland course",
+    "visitorAccess": "Visitors must sign the visitor book, including a GolfNow reference for online bookings.",
+    "overview": "A compact nine-hole parkland course with a choice of one lap or two.",
+    "address": "47A Lisnagrot Road, Kilrea, Co. Derry, BT51 5SF",
+    "bookingUrl": "https://www.golfnow.co.uk/tee-times/facility/17150-kilrea-golf-club/search",
+    "facilities": [
+      "clubhouse"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club lists higher rates for public holidays. The cheaper accompanied member-guest price is separate from Golf Ireland membership.",
+    "pubRates": {
+      "source": "https://kilreagolfclub.com/visitor-information",
+      "seasons": [
+        {
+          "dateLabel": "2026 rates · same for 9 or 18 holes",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 30,
+              "weekend": 35
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  227:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Leopardstown Golf Centre",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-leopardstown-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Leopardstown short-mown fairways inside the racecourse",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.leopardstowngolfcentre.com/scorecard",
+    "ratingsSourceLabel": "Club course and scorecard information.",
+    "defaultTee": "white",
+    "par": 68,
+    "tees": [],
+    "access": "Limited visitor access",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Walk-ins only. Normally after 2 pm Sunday to Friday and after 3 pm Saturday. No walk-in golf on race days; call before travelling.",
+    "overview": "An accessible public course inside Leopardstown Racecourse.",
+    "address": "Leopardstown Racecourse, Dublin 18, D18 R8K1",
+    "bookingUrl": "tel:+35312895341",
+    "facilities": [
+      "driving_range",
+      "pro_shop",
+      "restaurant",
+      "golf_academy",
+      "golf_lessons",
+      "custom_fitting"
+    ],
+    "facilityNotes": {
+      "restaurant": "Fitzers Café.",
+      "driving_range": "Floodlit range; check separate range opening times."
+    },
+    "visitorTerms": "Public holidays take the weekend rate. Bring your own set of clubs and bag; the course does not provide in-house rentals for a round.",
+    "pubRates": {
+      "source": "https://www.leopardstowngolfcentre.com/rates",
+      "seasons": [
+        {
+          "dateLabel": "Club-published adult rates · no separate visitor season",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 25,
+              "weekend": 30
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    },
+    "bookingLabel": "Call for availability"
+  },
+  231:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Lisheen Springs Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-lisheen-springs-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Lisheen Springs parkland towards the Dublin foothills",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        74.5,
+        136,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.8,
+        132,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        71.8,
+        128,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.4,
+        119,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.9,
+        121,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Weekday visitors can book around club events; the club normally releases weekend visitor tee times after about 1 pm.",
+    "overview": "An 18-hole parkland course on the foothills outside Brittas.",
+    "address": "Lisheen Road, Brittas, Dublin, D24 Y192",
+    "bookingUrl": "https://lisheensprings.intelligentgolf.co.uk/visitorbooking/",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "locker_rooms",
+      "driving_range",
+      "chipping_area",
+      "practice_bunker",
+      "putting_green",
+      "pro_shop",
+      "golf_lessons"
+    ],
+    "facilityNotes": {
+      "driving_range": "Indoor and outdoor bays; the range does not allow drivers."
+    },
+    "visitorTerms": "The main-season Friday rate is €50 and weekends are advertised from €50, so check the exact weekend price. Off-season Friday is €40. Published open competition rates are separate from regular visitor prices.",
+    "pubRates": {
+      "source": "https://www.lisheenspringsgolfclub.ie/green-fees",
+      "seasons": [
+        {
+          "dateLabel": "March to October · year not stated",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 40
+            }
+          ]
+        },
+        {
+          "dateLabel": "November to February · year not stated",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 35,
+              "weekend": 40
+            }
+          ]
+        }
+      ]
+    }
+  },
+  228:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Lucan Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-lucan-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of the established Lucan parkland course",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "Club-published WHS tee ratings.",
+    "defaultTee": "white",
+    "par": 71,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        71.9,
+        127,
+        71
+      ],
+      [
+        "white",
+        "men",
+        null,
+        70.8,
+        126,
+        71
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.9,
+        115,
+        71
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.4,
+        125,
+        73
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s BRS tee sheet.",
+    "overview": "An established parkland course on the western side of Dublin.",
+    "address": "Celbridge Road, Cooldrinagh, Lucan, Co. Dublin, K78 YY84",
+    "bookingUrl": "https://visitors.brsgolf.com/lucan#/course/1",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "pro_shop",
+      "golf_lessons",
+      "custom_fitting",
+      "club_repairs"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club charges its weekend rate on Fridays. These are 2026 rates, not a confirmed 2027 tariff.",
+    "pubRates": {
+      "source": "https://lucangolfclub.ie/visitors/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "April to September · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-04-01",
+                  "2026-09-30"
+                ]
+              ],
+              "weekday": 40,
+              "weekend": 50
+            }
+          ]
+        },
+        {
+          "dateLabel": "January to March and October to December · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-03-31"
+                ],
+                [
+                  "2026-10-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 40,
+              "weekend": 45
+            }
+          ]
+        }
+      ]
+    }
+  },
+  357:{
+    "county": "antrim",
+    "jurisdiction": "northern-ireland",
+    "routing": "Larne Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-larne-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Larne golf on the Islandmagee peninsula",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A first-nine ratings. The second loop has different rating data.",
+    "defaultTee": "grey",
+    "par": 35,
+    "tees": [
+      [
+        "grey",
+        "men",
+        2996,
+        34.6,
+        113,
+        35
+      ],
+      [
+        "burgundy",
+        "men",
+        2901,
+        34.2,
+        109,
+        35
+      ],
+      [
+        "green",
+        "men",
+        null,
+        34.1,
+        112,
+        35
+      ],
+      [
+        "burgundy",
+        "women",
+        null,
+        36.9,
+        125,
+        37
+      ],
+      [
+        "green",
+        "women",
+        null,
+        36.8,
+        125,
+        37
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole course with separate tees for a second circuit",
+    "visitorAccess": "Book a tee time before arrival and check the course is open before travelling.",
+    "overview": "A nine-hole course with separate tees for a second circuit, on the Islandmagee peninsula.",
+    "address": "54 Ferris Bay Road, Islandmagee, Co. Antrim, BT40 3RT",
+    "bookingUrl": "https://visitors.brsgolf.com/larne",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club lists 18 tee positions across nine physical holes. Its winter fee table does not say whether the price covers one or two laps. Bank holidays take the weekend rate. The cheaper accompanied-guest rate is not a Golf Ireland discount.",
+    "pubRates": {
+      "source": "https://www.larnegolfclub.co.uk/green-fees",
+      "seasons": [
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        },
+        {
+          "dateLabel": "October to March · round length not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 25,
+              "weekend": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  363:{
+    "county": "armagh",
+    "jurisdiction": "northern-ireland",
+    "routing": "Lurgan Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-lurgan-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of the mature trees and fairways of Lurgan’s demesne",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        70.2,
+        115,
+        70
+      ],
+      [
+        "green",
+        "men",
+        null,
+        69.1,
+        113,
+        70
+      ],
+      [
+        "red",
+        "men",
+        null,
+        66.0,
+        112,
+        72
+      ],
+      [
+        "green",
+        "women",
+        null,
+        74.8,
+        131,
+        70
+      ],
+      [
+        "red",
+        "women",
+        null,
+        71.2,
+        123,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s BRS tee sheet.",
+    "overview": "An established parkland course in Lurgan’s demesne beside the town park.",
+    "address": "The Demesne, Windsor Avenue, Lurgan, Co. Armagh, BT67 9BN",
+    "bookingUrl": "https://visitors.brsgolf.com/lurgan",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "available_buggy_hire",
+      "club_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "golf_academy"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club’s last published standing tariff ran through 31 October 2026. Individual dated tee-sheet examples are not a winter tariff. Check current prices before booking."
+  },
+  125:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Luttrellstown Castle Resort Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-luttrellstown-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of estate parkland and a pond at Luttrellstown",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        7347,
+        76.5,
+        142,
+        72
+      ],
+      [
+        "white",
+        "men",
+        6779,
+        74.1,
+        135,
+        72
+      ],
+      [
+        "green",
+        "men",
+        6437,
+        72.1,
+        130,
+        72
+      ],
+      [
+        "red",
+        "men",
+        5518,
+        67.2,
+        117,
+        72
+      ],
+      [
+        "red",
+        "women",
+        5518,
+        73.0,
+        126,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "The resort welcomes visiting golfers. Choose the 18-hole course in the club tee sheet.",
+    "overview": "A championship parkland course with mature trees and water hazards on the Luttrellstown estate.",
+    "address": "Castleknock, Dublin 15, D15 RH92",
+    "bookingUrl": "https://visitors.brsgolf.com/luttrellstown#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "available_buggy_hire",
+      "electric_trolley",
+      "club_hire",
+      "golf_lessons",
+      "chipping_area",
+      "putting_green"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Rates vary by tee time. The booking examples are for specific dates, not a standing tariff. The resort also has a separate three-hole short course."
+  },
+  182:{
+    "county": "cork",
+    "jurisdiction": "ireland",
+    "routing": "Mahon Golf Course",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mahon-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Mahon green with Cork Harbour and residential shoreline beyond",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "blue",
+        "men",
+        5771,
+        69.0,
+        123,
+        70
+      ],
+      [
+        "white",
+        "men",
+        5531,
+        67.6,
+        123,
+        70
+      ],
+      [
+        "red",
+        "women",
+        5069,
+        70.4,
+        125,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors can book online. Arrive 15 minutes early and check in at the Green Fees Office. Beginners and casual golfers are welcome.",
+    "overview": "Cork’s municipal course is an accessible place for a round, with open fairways near the harbour.",
+    "address": "Skehard Road, Blackrock, Cork, T12 DX72",
+    "bookingUrl": "https://visitors.brsgolf.com/mahon",
+    "facilities": [
+      "clubhouse",
+      "pro_shop",
+      "club_hire",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Friday takes the weekend rate from 11:30 am. Monday to Thursday after 6 pm is €20, daylight permitting. The 2026 table shows a separate January to February rate without a stated round length. The club has also advertised a temporary €15 rate due to course conditions; confirm it before booking. Each golfer needs their own clubs; reserve rentals before arrival.",
+    "pubRates": {
+      "source": "https://www.mahongolfcourse.ie/visitors/rates/",
+      "seasons": [
+        {
+          "dateLabel": "Standard · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-03-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 25,
+              "weekend": 30
+            }
+          ]
+        },
+        {
+          "dateLabel": "January to February · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 15,
+              "weekend": 15
+            }
+          ]
+        }
+      ]
+    }
+  },
+  155:{
+    "county": "wicklow",
+    "jurisdiction": "ireland",
+    "routing": "Macreddin Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-macreddin-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a stone bridge in the wooded Macreddin Valley",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "black",
+        "men",
+        null,
+        74.8,
+        140,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.3,
+        135,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        69.9,
+        125,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        71.6,
+        129,
+        72
+      ],
+      [
+        "yellow",
+        "women",
+        null,
+        75.8,
+        139,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        66.3,
+        118,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors can book through the club’s tee sheet. Reserve equipment in advance.",
+    "overview": "Paul McGinley’s design winds through the wooded Macreddin Valley, with streams, stone bridges and sloping fairways.",
+    "address": "Macreddin West, Macreddin Village, Co. Wicklow, Y14 HW74",
+    "bookingUrl": "https://visitors.brsgolf.com/macreddin",
+    "facilities": [
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "driving_range",
+      "putting_green",
+      "chipping_area",
+      "golf_academy",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Confirm the season and price for your tee time. The club has a coffee cart rather than a full restaurant.",
+    "pubRates": {
+      "source": "https://www.macreddingolfclub.com/the-course/#green-fees",
+      "seasons": [
+        {
+          "dateLabel": "Summer · dates not published",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 55,
+              "weekend": 65
+            }
+          ]
+        },
+        {
+          "dateLabel": "Winter · dates not published",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 40,
+              "weekend": 55
+            }
+          ]
+        }
+      ]
+    }
+  },
+  271:{
+    "county": "kildare",
+    "jurisdiction": "ireland",
+    "routing": "Millicent Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-millicent-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Millicent’s parkland fairway and water hazard near Clane",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://millicentgolfclub.com/course-handicap-tables/",
+    "ratingsSourceLabel": "Club-published WHS tee ratings.",
+    "defaultTee": "white",
+    "par": 73,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        73.9,
+        130,
+        73
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.9,
+        127,
+        73
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        71.1,
+        123,
+        73
+      ],
+      [
+        "red",
+        "women",
+        null,
+        70.9,
+        122,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s tee sheet. Check for competition restrictions.",
+    "overview": "An 18-hole championship course beside the River Liffey, with broad fairways, mature trees and water hazards.",
+    "address": "Millicent Road, Clane, Co. Kildare, W91 HF54",
+    "bookingUrl": "https://visitors.brsgolf.com/millicent",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "driving_range",
+      "putting_green",
+      "chipping_area",
+      "golf_lessons",
+      "custom_fitting",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Twilight starts two hours before sunset: €30 Monday to Friday and €40 Saturday or Sunday. Accompanied guest and competition prices are separate.",
+    "pubRates": {
+      "source": "https://millicentgolfclub.com/rates-rentals/",
+      "seasons": [
+        {
+          "dateLabel": "Standard · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 50,
+              "weekend": 70,
+              "twilight": [
+                30,
+                40
+              ]
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  157:{
+    "county": "cork",
+    "jurisdiction": "ireland",
+    "routing": "Monkstown Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-monkstown-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of mature Monkstown parkland with a glimpse of Cork Harbour",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        71.9,
+        130,
+        73
+      ],
+      [
+        "white",
+        "men",
+        null,
+        69.5,
+        126,
+        70
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        70.5,
+        128,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Contact the club to arrange an individual visitor tee time.",
+    "overview": "A mature parkland course with views over Cork Harbour. Two long closing par fours make for a demanding finish.",
+    "address": "Parkgarriff, Monkstown, Co. Cork, T12 W803",
+    "bookingUrl": "tel:+353214841376",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green",
+      "chipping_area",
+      "driving_range",
+      "golf_academy",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Check for availability when arranging your tee time. Society prices are separate; the club does not show a standard twilight rate.",
+    "pubRates": {
+      "source": "https://monkstowngolfclub.com/dev/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "Standard · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 80,
+              "weekend": 95
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    },
+    "bookingLabel": "Call to book"
+  },
+  433:{
+    "county": "westmeath",
+    "jurisdiction": "ireland",
+    "routing": "Mount Temple Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mount-temple-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Mount Temple’s open midlands parkland",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        72.4,
+        129,
+        73
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.4,
+        131,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        68.9,
+        123,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Contact the club for an individual tee time and confirm which rate applies.",
+    "overview": "Rolling golf on free-draining midlands terrain outside Moate.",
+    "address": "Mount Temple Village, Moate, Co. Westmeath, N37 CR67",
+    "bookingUrl": "tel:+353906466154",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "driving_range",
+      "putting_green",
+      "golf_lessons",
+      "available_buggy_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Bank holidays take the weekend rate. The club’s general golf page separately lists a €60 international rate; confirm eligibility and dates before booking.",
+    "pubRates": {
+      "source": "https://www.mounttemplegolfclub.com/green_fees",
+      "seasons": [
+        {
+          "dateLabel": "Standard · exact dates not published",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 35,
+              "weekend": 40
+            }
+          ]
+        },
+        {
+          "dateLabel": "Winter · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 30,
+              "weekend": 35
+            }
+          ]
+        }
+      ]
+    },
+    "bookingLabel": "Call to book"
+  },
+  348:{
+    "county": "down",
+    "jurisdiction": "northern-ireland",
+    "routing": "Mayobridge Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mayobridge-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of the inland hills and fairways at Mayobridge",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 67,
+    "tees": [
+      [
+        "blue",
+        "women",
+        null,
+        66.4,
+        120,
+        67
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        63,
+        111,
+        67
+      ],
+      [
+        "red",
+        "men",
+        null,
+        61.3,
+        103,
+        67
+      ],
+      [
+        "white",
+        "men",
+        null,
+        64.1,
+        114,
+        67
+      ],
+      [
+        "red",
+        "women",
+        null,
+        63.9,
+        108,
+        67
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book using the adult visitor tee sheet. Winter mats are compulsory on fairways when the club’s winter rule applies.",
+    "overview": "An 18-hole inland course in the hills above Newry.",
+    "address": "50 Crossan Road, Mayobridge, Newry, Co. Down, BT34 2HY",
+    "bookingUrl": "https://mayobridgegolfclub.youcanbook.me/",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green",
+      "club_hire",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {
+      "available_buggy_hire": "Winter petrol buggies are reserved for players who need them, subject to ground conditions."
+    },
+    "visitorTerms": "Friday takes the weekend rate. The booking page does not specify the round length or tariff dates. Winter petrol buggies are reserved for players who need them, subject to ground conditions. The discount for guests playing with a member is separate.",
+    "pubRates": {
+      "source": "https://mayobridgegolfclub.youcanbook.me/",
+      "seasons": [
+        {
+          "dateLabel": "Booking page prices · round length not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 20,
+              "weekend": 25
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  349:{
+    "county": "down",
+    "jurisdiction": "northern-ireland",
+    "routing": "Ormeau Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-ormeau-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Ormeau’s golf parkland with Belfast homes beyond the trees",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A first-nine ratings. The second loop has separate measurements.",
+    "defaultTee": "white",
+    "par": 34,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        35.2,
+        122,
+        35
+      ],
+      [
+        "white",
+        "men",
+        null,
+        33.3,
+        117,
+        34
+      ],
+      [
+        "green",
+        "men",
+        null,
+        32.7,
+        112,
+        34
+      ],
+      [
+        "red",
+        "men",
+        null,
+        32.6,
+        111,
+        34
+      ],
+      [
+        "green",
+        "women",
+        null,
+        35.4,
+        123,
+        35
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole parkland course",
+    "visitorAccess": "Visitors can book one or two circuits through the club’s booking page.",
+    "overview": "A compact nine-hole parkland course close to central Belfast.",
+    "address": "50 Park Road, Belfast, BT7 2FX",
+    "bookingUrl": "https://visitors.brsgolf.com/ormeau",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "pull_trolley_hire",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The main fees are for two laps. For one lap, the club lists £16 weekdays, £20 summer weekends and £19 winter weekends. Twilight is £20 from 5 pm but the club does not specify the number of holes. October and 2027 rates are not published in the 2026 table. The accompanied rate is separate.",
+    "pubRates": {
+      "source": "https://ormeaugolfclub.com/fees/",
+      "seasons": [
+        {
+          "dateLabel": "April to September · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-04-01",
+                  "2026-09-30"
+                ]
+              ],
+              "weekday": 24,
+              "weekend": 27
+            }
+          ]
+        },
+        {
+          "dateLabel": "November to March · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-03-31"
+                ],
+                [
+                  "2026-11-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 23,
+              "weekend": 26
+            }
+          ]
+        }
+      ]
+    }
+  },
+  144:{
+    "county": "galway",
+    "jurisdiction": "ireland",
+    "routing": "Oughterard Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-oughterard-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Oughterard parkland at the gateway to Connemara",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        71.5,
+        120,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.3,
+        119,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        69.6,
+        117,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        66.5,
+        113,
+        72
+      ],
+      [
+        "yellow",
+        "women",
+        null,
+        75.6,
+        127,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.3,
+        121,
+        72
+      ]
+    ],
+    "access": "Restricted visitor tee times",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "The club publishes rates for Monday to Saturday. Check its tee sheet for Sunday availability.",
+    "overview": "Mature parkland near the shore of Lough Corrib at the eastern gateway to Connemara.",
+    "address": "Gortreevagh, Oughterard, Co. Galway, H91 VKH3",
+    "bookingUrl": "https://visitors.brsgolf.com/oughterard",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Main-season weekend pricing is for Saturday. March and October are €65 Monday to Saturday. Twilight is €30 within three hours of sunset, bookable online. The club’s two rate pages disagree on winter Saturdays; check the tee sheet. The lower accompanied guest price is separate.",
+    "pubRates": {
+      "source": "https://oughterardgolfclub.com/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "April to September · year not stated",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 100,
+              "weekend": 100,
+              "twilight": 30
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              55,
+              65
+            ],
+            "eligibility": "Golf Ireland affiliated players: €55 Monday to Friday and €65 Saturday (April to September). March and October are €45."
+          }
+        },
+        {
+          "dateLabel": "November to February · year not stated",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 30
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              30,
+              35
+            ],
+            "eligibility": "Golf Ireland affiliated players: €30 Monday to Friday and €35 Saturday."
+          }
+        }
+      ]
+    }
+  },
+  379:{
+    "county": "laois",
+    "jurisdiction": "ireland",
+    "routing": "Portlaoise Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-portlaoise-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Portlaoise parkland green beside a pond",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 69,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        67.1,
+        119,
+        69
+      ],
+      [
+        "green",
+        "men",
+        null,
+        65.7,
+        117,
+        69
+      ],
+      [
+        "red",
+        "men",
+        null,
+        64.2,
+        111,
+        69
+      ],
+      [
+        "red",
+        "women",
+        null,
+        69.9,
+        117,
+        70
+      ],
+      [
+        "green",
+        "women",
+        null,
+        72.4,
+        127,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors are welcome year-round. Check available tee times through the club’s booking service.",
+    "overview": "An 18-hole parkland course with tree-lined fairways and water features on the edge of Portlaoise.",
+    "address": "Abbeyleix Road, Meelick, Portlaoise, Co. Laois, R32 V627",
+    "bookingUrl": "https://visitors.brsgolf.com/portlaoise",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "available_buggy_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Bank holidays take the weekend rate. The Tuesday open competition has a separate entry fee. The club does not publish a separate standard twilight or off-season price.",
+    "pubRates": {
+      "source": "https://www.portlaoisegolfclub.com/visitors",
+      "seasons": [
+        {
+          "dateLabel": "All year · dates not published",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 20,
+              "weekend": 25
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  290:{
+    "county": "donegal",
+    "jurisdiction": "ireland",
+    "routing": "Narin & Portnoo Links",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-narin-portnoo-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Narin and Portnoo links green in Atlantic dunes",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "gold",
+    "par": 70,
+    "tees": [
+      [
+        "silver",
+        "men",
+        null,
+        72.9,
+        120,
+        70
+      ],
+      [
+        "black",
+        "men",
+        null,
+        71.2,
+        119,
+        70
+      ],
+      [
+        "gold",
+        "men",
+        null,
+        69.1,
+        113,
+        70
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        65.4,
+        108,
+        70
+      ],
+      [
+        "blue",
+        "women",
+        null,
+        71.1,
+        116,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole links course",
+    "visitorAccess": "Visitors are welcome year-round. Check the current tee sheet and book caddies or equipment ahead.",
+    "overview": "Atlantic links with sweeping dunes and sea views, restored by Gil Hanse.",
+    "address": "Narin, Portnoo, Co. Donegal, F94 F433",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=JNXD95-34619-22153",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "caddies"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The published standard figures are for international visitors; summer included a golfer’s meal. The winter rate ended in March 2026. No replacement tariff was shown on the linked club page. The member-accompanied and open competition rates are separate.",
+    "pubRates": {
+      "source": "https://narinandportnoolinks.com/guest-rates/",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 31 October · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 300,
+              "weekend": 300
+            }
+          ],
+          "golfIreland": {
+            "eligibility": "2026 rates for affiliated visitors started at €70. Bring your Golf Ireland affiliation ID and check the exact rate for your date.",
+            "byEnquiry": true
+          }
+        },
+        {
+          "dateLabel": "1 November 2025 to 31 March 2026 · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 80,
+              "weekend": 80
+            }
+          ],
+          "golfIreland": {
+            "eligibility": "Winter 2025–26 rates started at €60 with a Golf Ireland affiliation ID. Check the club for this winter’s rate.",
+            "byEnquiry": true
+          }
+        }
+      ]
+    }
+  },
+  153:{
+    "county": "kilkenny",
+    "jurisdiction": "ireland",
+    "routing": "Mount Juliet Estate",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mount-juliet-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Mount Juliet’s walled green framed by mature parkland",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "amber",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        76.1,
+        142,
+        72
+      ],
+      [
+        "black",
+        "men",
+        null,
+        74.4,
+        139,
+        72
+      ],
+      [
+        "amber",
+        "men",
+        null,
+        72.7,
+        135,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.4,
+        129,
+        73
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.8,
+        122,
+        72
+      ],
+      [
+        "amber",
+        "women",
+        null,
+        79.8,
+        145,
+        73
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "A certified club handicap is required. Bring a current Handicap Certificate to check-in. Book an individual tee time through the estate’s tee sheet.",
+    "overview": "Jack Nicklaus’s championship parkland winds around lakes, with a walled green at the 16th.",
+    "address": "Mount Juliet Estate, Thomastown, Co. Kilkenny",
+    "bookingUrl": "https://visitors.brsgolf.com/mountjuliet",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green",
+      "chipping_area",
+      "practice_bunker",
+      "driving_range",
+      "golf_academy",
+      "golf_lessons",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "caddies"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The tee-sheet examples are for specific dates, not a standing tariff. Book hired clubs, buggies or a caddie in advance."
+  },
+  397:{
+    "county": "carlow",
+    "jurisdiction": "ireland",
+    "routing": "Mount Wolseley Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mount-wolseley-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Mount Wolseley parkland and its lakes",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        73.6,
+        129,
+        74
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        75.7,
+        132,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        73.4,
+        128,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        71.4,
+        125,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Individual visitors can book through the resort tee sheet. Check the course’s handicap terms when booking.",
+    "overview": "Christy O’Connor Jnr’s parkland design winds through mature woodland and around lakes, with the East Carlow hills in the distance.",
+    "address": "Mount Wolseley Hotel, Spa & Golf Resort, Tullow, Co. Carlow, R93 C9H0",
+    "bookingUrl": "https://visitors.brsgolf.com/mountwolseley#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "locker_rooms",
+      "putting_green",
+      "chipping_area",
+      "golf_academy",
+      "golf_lessons",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The tee-sheet examples are for specific dates, not a standing tariff. Reserve hire equipment ahead."
+  },
+  394:{
+    "county": "meath",
+    "jurisdiction": "ireland",
+    "routing": "Knightsbrook Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-knightsbrook-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of the championship parkland at Knightsbrook",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "yellow",
+        "women",
+        null,
+        74.8,
+        129,
+        74
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        75.2,
+        132,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        73.4,
+        130,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        72.2,
+        128,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book individual visitor tee times through the resort’s tee sheet. Check handicap requirements before booking.",
+    "overview": "Christy O’Connor Jnr’s resort course has broad fairways, mature trees and water hazards.",
+    "address": "Dublin Road, Trim, Co. Meath, C15 WYF4",
+    "bookingUrl": "https://visitors.brsgolf.com/knightsbrook#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Prices vary by date and tee time. The dated tee-sheet examples are not a standing tariff."
+  },
+  286:{
+    "county": "cork",
+    "jurisdiction": "ireland",
+    "routing": "Raffeen Creek Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-raffeen-creek-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Raffeen Creek green beside Cork Harbour",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A first-nine ratings. The second loop has separate measurements.",
+    "defaultTee": "white",
+    "par": 35,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        33.5,
+        118,
+        35
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        34,
+        122,
+        35
+      ],
+      [
+        "red",
+        "women",
+        null,
+        34.4,
+        123,
+        36
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        32.6,
+        116,
+        35
+      ],
+      [
+        "red",
+        "men",
+        null,
+        32,
+        113,
+        35
+      ],
+      [
+        "yellow",
+        "women",
+        null,
+        35.1,
+        131,
+        36
+      ],
+      [
+        "white",
+        "women",
+        null,
+        35.6,
+        137,
+        36
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole coastal course",
+    "visitorAccess": "Book through the club’s visitor tee sheet. Smart golf dress is required.",
+    "overview": "A nine-hole course on Cork Harbour, with greens beside tidal water and views across the estuary.",
+    "address": "Ringaskiddy, Co. Cork, P43 X802",
+    "bookingUrl": "https://visitors.brsgolf.com/raffeencreek#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The tariff does not specify whether the fee covers one or two laps. Confirm when booking. The lower accompanied guest rate is not a Golf Ireland discount.",
+    "pubRates": {
+      "source": "https://raffeencreek.ie/green-fees",
+      "seasons": [
+        {
+          "dateLabel": "Round length and dates not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 30,
+              "weekend": 30
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  267:{
+    "county": "kerry",
+    "jurisdiction": "ireland",
+    "routing": "Ring of Kerry Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-ring-of-kerry-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Ring of Kerry Golf Club overlooking Kenmare Bay",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 73,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        71.6,
+        124,
+        73
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        69.3,
+        118,
+        73
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        73.2,
+        127,
+        73
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.2,
+        124,
+        73
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book a visitor tee time through the club. Reserve club hire or other equipment ahead.",
+    "overview": "An elevated course overlooking Kenmare Bay, with fairways climbing and falling across the Kerry hills.",
+    "address": "Greenane, Templenoe, Co. Kerry, V93 AK85",
+    "bookingUrl": "https://teetimes.ringofkerrygolf.com/",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "club_hire",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The standard figures are the club’s international visitor rates. Friday takes the weekend rate from April to October and the weekday rate in winter. Bank and public holidays count as weekends. Confirm your date with the club; the tariff does not state a year.",
+    "pubRates": {
+      "source": "https://ringofkerrygolf.com/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 31 October",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 180,
+              "weekend": 180
+            }
+          ],
+          "golfIreland": {
+            "rate": 90,
+            "eligibility": "Golf Ireland rate for the main season."
+          }
+        },
+        {
+          "dateLabel": "1 November to 31 March",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 110,
+              "weekend": 110
+            }
+          ],
+          "golfIreland": {
+            "rate": 50,
+            "eligibility": "Golf Ireland rate for the off-season."
+          }
+        }
+      ]
+    }
+  },
+  301:{
+    "county": "kildare",
+    "jurisdiction": "ireland",
+    "routing": "Royal Curragh Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-royal-curragh-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Royal Curragh green with gorse and open heathland",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "yellow",
+        "men",
+        null,
+        70.9,
+        127,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.7,
+        128,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        72.4,
+        129,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.2,
+        115,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.3,
+        124,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole heathland course",
+    "visitorAccess": "Book through the visitor tee sheet. Member times are not available to visitors.",
+    "overview": "An inland heathland on the Curragh plains, lined with gorse and open to the wind.",
+    "address": "Curragh, Co. Kildare, R56 E688",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=8TXRB4-28327-79759",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "pro_shop",
+      "available_buggy_hire",
+      "pull_trolley_hire",
+      "electric_trolley"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The site’s last published winter tariff ended on 31 March 2026. December tee-sheet prices shown are dated examples, not standing rates. A lower accompanied-guest rate is separate."
+  },
+  262:{
+    "county": "cavan",
+    "jurisdiction": "ireland",
+    "routing": "Slieve Russell Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-slieve-russell-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Slieve Russell green beside a wooded lake",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        74.6,
+        134,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.1,
+        131,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        69.9,
+        127,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.8,
+        130,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67,
+        120,
+        72
+      ],
+      [
+        "green",
+        "women",
+        null,
+        75.7,
+        136,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors are welcome and the club recommends booking ahead through its tee sheet.",
+    "overview": "A championship parkland laid out around lakes and mature woodland. The nine-hole par-three academy is a separate course.",
+    "address": "Ballyconnell, Co. Cavan, H14 FE03",
+    "bookingUrl": "https://visitors.brsgolf.com/slieverussell#/course/1",
+    "facilities": [
+      "clubhouse",
+      "pro_shop",
+      "club_hire",
+      "available_buggy_hire",
+      "putting_green",
+      "chipping_area"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The winter figures are the published Day Visitor rates: €55 Sunday to Friday and €60 on Saturday. The club does not show a separate winter non-Golf Ireland price. The 2026 summer non-Golf Ireland rate was €120 Sunday to Friday; Saturday was not listed. Check your eligibility and price before booking.",
+    "pubRates": {
+      "source": "https://www.slieverussell.ie/golf/greenfees-group-rates/",
+      "seasons": [
+        {
+          "dateLabel": "1 May to 30 September · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 120
+            }
+          ],
+          "golfIreland": {
+            "eligibility": "The 2026 summer table listed a separate non-Golf Ireland rate. Confirm the current Golf Ireland rate and eligibility directly.",
+            "byEnquiry": true
+          }
+        },
+        {
+          "dateLabel": "1 October 2026 to 30 April 2027",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 55,
+              "weekend": [
+                55,
+                60
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  },
+  416:{
+    "county": "tipperary",
+    "jurisdiction": "ireland",
+    "routing": "Templemore Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-templemore-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Templemore parkland with the Devil’s Bit hills beyond",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A first-nine ratings. The second loop has separate measurements.",
+    "defaultTee": "white",
+    "par": 36,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        35.5,
+        133,
+        36
+      ],
+      [
+        "white",
+        "men",
+        null,
+        35.7,
+        135,
+        36
+      ],
+      [
+        "green",
+        "men",
+        null,
+        34.9,
+        132,
+        36
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole parkland course",
+    "visitorAccess": "Call the club to confirm a visitor tee time. Pay the green fee at the clubhouse, not online.",
+    "overview": "A nine-hole parkland course with a backdrop of the Devil’s Bit mountains.",
+    "address": "Templemore, Co. Tipperary, E41 TN66",
+    "bookingUrl": "tel:+35350431400",
+    "facilities": [
+      "clubhouse"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club lists the same price for one lap (nine holes) and two laps (18 holes).",
+    "pubRates": {
+      "source": "https://templemoregolfclub.ie/",
+      "seasons": [
+        {
+          "dateLabel": "Standard · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 20,
+              "weekend": 20
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  158:{
+    "county": "wicklow",
+    "jurisdiction": "ireland",
+    "routing": "Tulfarris Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-tulfarris-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Tulfarris golf parkland beside Blessington Lakes",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        75.2,
+        138,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        73.3,
+        133,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        71.5,
+        125,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        71.8,
+        129,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        66.7,
+        115,
+        72
+      ],
+      [
+        "green",
+        "women",
+        null,
+        77.5,
+        139,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book a visitor tee time through the club’s online tee sheet. The club publishes hire rates for clubs, buggies and trolleys.",
+    "overview": "An 18-hole championship course on the shore of Blessington Lakes, with water in play at several greens.",
+    "address": "Blessington, Co. Wicklow, W91 EE95",
+    "bookingUrl": "https://visitors.brsgolf.com/tulfarris#/course/1",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "pro_shop",
+      "club_hire",
+      "available_buggy_hire",
+      "pull_trolley_hire",
+      "electric_trolley",
+      "putting_green",
+      "chipping_area",
+      "golf_academy",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Friday is €60 in summer; Monday to Thursday is €50. Bank and public holidays take the weekend rate. The tariff does not state a year. No standard twilight or Golf Ireland rate is shown.",
+    "pubRates": {
+      "source": "https://tulfarrisgolfclub.com/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 31 October",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": [
+                50,
+                60
+              ],
+              "weekend": 80
+            }
+          ]
+        },
+        {
+          "dateLabel": "1 November to 31 March",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 40,
+              "weekend": 50
+            }
+          ]
+        }
+      ]
+    }
+  },
+  441:{
+    "county": "wexford",
+    "jurisdiction": "ireland",
+    "routing": "St Helen’s Bay Golf Resort",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-st-helens-bay-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of St Helen’s Bay Golf Resort overlooking the Irish Sea",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.sthelensgolfresort.com/course-rating.html",
+    "ratingsSourceLabel": "Club-published WHS tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        72.8,
+        129,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.8,
+        127,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        69.4,
+        125,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.1,
+        129,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole coastal course",
+    "visitorAccess": "Book through the club’s visitor tee sheet. Casual visitors can play without a club handicap; open competitions require a WHS handicap.",
+    "overview": "A coastal course with an elevated clubhouse and closing holes overlooking St Helen’s Bay.",
+    "address": "Kilrane, Rosslare Harbour, Co. Wexford, Y35 X293",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=YXG7MX-68134-54785",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The published prices are for 18 holes. The club lists separate 9-hole prices, or 9- and 11-hole prices off-season. Check which holes are open before travelling. The lower accompanied guest price is separate.",
+    "pubRates": {
+      "source": "https://www.sthelensgolfresort.com/visitor-fees.html",
+      "seasons": [
+        {
+          "dateLabel": "May to September · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 50,
+              "weekend": 55
+            }
+          ]
+        },
+        {
+          "dateLabel": "October to April · 2026 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-04-30"
+                ],
+                [
+                  "2026-10-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 30,
+              "weekend": 35
+            }
+          ]
+        }
+      ]
+    }
+  },
+  352:{
+    "county": "down",
+    "jurisdiction": "northern-ireland",
+    "routing": "Spa Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-spa-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Spa Golf Club’s parkland with the Mournes beyond",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        73.2,
+        133,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.7,
+        121,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        70.2,
+        117,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Visitors can book through the club’s tee sheet. Confirm any handicap conditions before booking.",
+    "overview": "Parkland in the County Down countryside, with views towards the Mourne Mountains.",
+    "address": "20 Grove Road, Ballynahinch, Co. Down, BT24 8PN",
+    "bookingUrl": "https://visitors.flightline.golf/11/clubbooking",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "putting_green",
+      "chipping_area",
+      "practice_bunker",
+      "driving_range",
+      "golf_lessons",
+      "club_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The main rows show overseas visitor rates. The club lists UK/unaffiliated winter rates of £40 and £55, and summer rates of £60 and £75. Friday takes the weekend rate. Nine-hole rates and accompanied guest rates are separate. Check which visitor rate applies to you.",
+    "pubRates": {
+      "source": "https://www.spagolfclub.com/visitors-societies",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 30 September 2027",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2027-04-01",
+                  "2027-09-30"
+                ]
+              ],
+              "weekday": 85,
+              "weekend": 105
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              40,
+              50
+            ],
+            "eligibility": "Golf Ireland: £40 Monday to Thursday, £50 Friday to Sunday."
+          }
+        },
+        {
+          "dateLabel": "1 October 2026 to 31 March 2027",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-10-01",
+                  "2027-03-31"
+                ]
+              ],
+              "weekday": 75,
+              "weekend": 95
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              30,
+              40
+            ],
+            "eligibility": "Golf Ireland: £30 Monday to Thursday, £40 Friday to Sunday."
+          }
+        }
+      ]
+    }
+  },
+  241:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Stackstown Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-stackstown-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Stackstown parkland looking over suburban Dublin towards the bay",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole ratings for the Gate routing.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        73.3,
+        127,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.3,
+        129,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        71.2,
+        127,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book through the pro shop. Check whether the Gate or Cottage routing is in use, and follow the club’s golf dress code.",
+    "overview": "A hillside course overlooking Dublin and the bay from the foothills of the Dublin Mountains.",
+    "address": "Kellystown Road, Rathfarnham, Dublin 16, D16 DP11",
+    "bookingUrl": "tel:+35314941993",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "locker_rooms",
+      "putting_green",
+      "chipping_area",
+      "driving_range",
+      "golf_lessons",
+      "available_buggy_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club lists the same individual price Monday to Sunday. Midweek fourball packages and open competition rates are separate. The ratings below are for the Gate routing; ask the club about the Cottage layout and current buggy availability.",
+    "pubRates": {
+      "source": "https://www.stackstowngolfclub.ie/green-fees-3/",
+      "seasons": [
+        {
+          "dateLabel": "Standard · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 70,
+              "weekend": 70
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  370:{
+    "county": "cavan",
+    "jurisdiction": "ireland",
+    "routing": "Virginia Golf Club",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-virginia-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a Virginia Golf Club green on the shores of Lough Ramor",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A first-nine ratings. The second loop has separate measurements.",
+    "defaultTee": "white",
+    "par": 32,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        30.7,
+        99,
+        32
+      ],
+      [
+        "red",
+        "women",
+        null,
+        32.5,
+        109,
+        33
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole parkland course",
+    "visitorAccess": "Book your tee time in advance. You don’t need an introduction from a member.",
+    "overview": "Nine tree-lined holes on the shore of Lough Ramor by Virginia Park Lodge.",
+    "address": "Virginia, Co. Cavan, A82 H6C3",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=5B7GS6-68122-53366",
+    "facilities": [
+      "clubhouse",
+      "club_hire"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "The club lists one published price per person but does not state whether it covers one or two laps. Confirm when booking. You can hire clubs if you reserve them in advance. The lower accompanied guest fee is separate.",
+    "pubRates": {
+      "source": "https://www.virginiagolfclub.ie/visitors",
+      "seasons": [
+        {
+          "dateLabel": "Round length and dates not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 20,
+              "weekend": 20
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  204:{
+    "county": "kerry",
+    "jurisdiction": "ireland",
+    "routing": "Waterville Golf Links",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-waterville-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Waterville’s dunes between the Atlantic and the Inny Estuary",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings and club scorecard distances.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        5370,
+        71.5,
+        125,
+        73
+      ],
+      [
+        "white",
+        "men",
+        6556,
+        72.3,
+        123,
+        72
+      ],
+      [
+        "green",
+        "men",
+        6252,
+        70.9,
+        120,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        6851,
+        73.6,
+        127,
+        72
+      ],
+      [
+        "black",
+        "men",
+        7347,
+        76.1,
+        131,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole links course",
+    "visitorAccess": "Request a tee time through the club. The club recommends booking caddies early, but they are not mandatory. Ask about any handicap conditions before confirming.",
+    "overview": "Championship links between the Atlantic and the Inny Estuary, with deep dunes, firm turf and exposed greens.",
+    "address": "Murreagh, Waterville, Co. Kerry, V23 W940",
+    "bookingUrl": "https://watervillegolflinks.ie/book-a-tee-time/",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "locker_rooms",
+      "putting_green",
+      "chipping_area",
+      "driving_range",
+      "golf_lessons",
+      "club_hire",
+      "pull_trolley_hire",
+      "electric_trolley",
+      "caddies"
+    ],
+    "facilityNotes": {},
+    "visitorTerms": "Closed 10–12 June, 4–7 August and 9–11 September 2027. On 1–2 October, tee times are only for Waterville House guests. The club also lists limited availability on 30 April, 1–2 and 7–9 May, and 4–8 July. No tariff is published for 17–18 April. Check directly with the club for buggy availability and any eligibility requirements.",
+    "pubRates": {
+      "source": "https://watervillegolflinks.ie/book-a-tee-time/",
+      "seasons": [
+        {
+          "dateLabel": "5 April to 31 October 2027",
+          "periods": [
+            {
+              "label": "5 to 16 April and 18 to 31 October",
+              "windows": [
+                [
+                  "2027-04-05",
+                  "2027-04-16"
+                ],
+                [
+                  "2027-10-18",
+                  "2027-10-31"
+                ]
+              ],
+              "weekday": 250,
+              "weekend": 250
+            },
+            {
+              "label": "19 April to 17 October",
+              "windows": [
+                [
+                  "2027-04-19",
+                  "2027-06-09"
+                ],
+                [
+                  "2027-06-13",
+                  "2027-08-03"
+                ],
+                [
+                  "2027-08-08",
+                  "2027-09-08"
+                ],
+                [
+                  "2027-09-12",
+                  "2027-09-30"
+                ],
+                [
+                  "2027-10-03",
+                  "2027-10-17"
+                ]
+              ],
+              "weekday": 500,
+              "weekend": 500
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    },
+    "bookingLabel": "Request a tee time",
+    "closures": [
+      [
+        "2027-06-10",
+        "2027-06-12"
+      ],
+      [
+        "2027-08-04",
+        "2027-08-07"
+      ],
+      [
+        "2027-09-09",
+        "2027-09-11"
+      ]
+    ]
+  },
+  174:{
+    "county": "clare",
+    "jurisdiction": "ireland",
+    "routing": "Woodstock Golf & Country Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-woodstock-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of mature woodland and a lake at Woodstock Golf Club",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole tee ratings.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        72.9,
+        129,
+        73
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.8,
+        133,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        70.3,
+        133,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Call the pro shop to book an individual visitor tee time. Check any handicap conditions and the price for your visit.",
+    "overview": "A parkland course outside Ennis, with water on the middle stretch of holes and mature trees lining the fairways.",
+    "address": "Shanaway Road, Ennis, Co. Clare, V95 Y0RX",
+    "bookingUrl": "tel:+353656829463",
+    "facilities": [
+      "pro_shop",
+      "locker_rooms",
+      "putting_green",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "bar",
+      "restaurant"
+    ],
+    "facilityNotes": {
+      "bar": "At the adjacent Hotel Woodstock.",
+      "restaurant": "At the adjacent Hotel Woodstock."
+    },
+    "visitorTerms": "The main fees are the published overseas visitor rates. The club lists iGolf separately at €50 on weekdays or €60 at weekends. Bank holidays count as weekends. Confirm current prices; the tariff does not state a year.",
+    "pubRates": {
+      "source": "https://www.woodstockgolfclub.com/wgcc/Visitors.html",
+      "seasons": [
+        {
+          "dateLabel": "Tariff dates not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "",
+              "weekday": 70,
+              "weekend": 80
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              45,
+              55
+            ],
+            "eligibility": "The club lists its GUI member rate at €45 weekdays and €55 weekends. Check your Golf Ireland membership eligibility before booking."
+          }
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    },
+    "bookingLabel": "Call to book"
+  },
+  162:{
+    "county": "laois",
+    "jurisdiction": "ireland",
+    "routing": "The Heritage · Ballesteros Championship Course",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-the-heritage-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a lakeside green and sculpted bunkers at The Heritage",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole Ballesteros course.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        74.2,
+        131,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.5,
+        128,
+        74
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        76.3,
+        137,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        72.6,
+        127,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.4,
+        117,
+        72
+      ],
+      [
+        "green",
+        "women",
+        null,
+        79,
+        144,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole championship parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s tee sheet. Ask the club about any handicap requirement.",
+    "overview": "Seve Ballesteros and Jeff Howes designed this Laois parkland course with five lakes and deep, sculpted bunkers.",
+    "address": "Killenard, Co. Laois, R32 DA50",
+    "bookingUrl": "https://visitors.brsgolf.com/heritage",
+    "facilities": [
+      "clubhouse",
+      "pro_shop",
+      "restaurant",
+      "driving_range",
+      "golf_academy",
+      "golf_lessons",
+      "club_repairs",
+      "putting_green",
+      "chipping_area",
+      "practice_bunker"
+    ],
+    "facilityNotes": {
+      "restaurant": "Lakeview Café.",
+      "driving_range": "Ten floodlit bays at the golf academy."
+    },
+    "visitorTerms": "Friday takes the weekend rate from April to October only. The club does not publish a separate twilight tariff. The academy’s par-3 course is separate.",
+    "pubRates": {
+      "source": "https://www.heritageresort.ie/greenfees-2019",
+      "seasons": [
+        {
+          "dateLabel": "1 April to 31 October 2027",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2027-04-01",
+                  "2027-10-31"
+                ]
+              ],
+              "weekday": 120,
+              "weekend": 140
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              75,
+              90
+            ],
+            "eligibility": "€75 Monday to Thursday, €80 Friday and €90 Saturday or Sunday. Online only at off-peak times. Each golfer must show a valid Golf Ireland card and a current Irish or Northern Irish driving licence at check-in."
+          }
+        },
+        {
+          "dateLabel": "November to March · 2027 rates",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2027-01-01",
+                  "2027-03-31"
+                ],
+                [
+                  "2027-11-01",
+                  "2027-12-31"
+                ]
+              ],
+              "weekday": 90,
+              "weekend": 120
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              55,
+              60
+            ],
+            "eligibility": "€55 weekdays and €60 Saturday or Sunday. Online only at off-peak times. Each golfer must show a valid Golf Ireland card and a current Irish or Northern Irish driving licence at check-in."
+          }
+        }
+      ]
+    }
+  },
+  150:{
+    "county": "wicklow",
+    "jurisdiction": "ireland",
+    "routing": "Powerscourt Golf Club · East Course",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-powerscourt-east-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a wooded Powerscourt East fairway with the Great Sugar Loaf on the horizon",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole ratings for Powerscourt East.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        74.3,
+        134,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        70.7,
+        127,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.1,
+        130,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.9,
+        128,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole championship parkland course",
+    "visitorAccess": "Visitors are welcome every day, subject to tee-time availability. Select the East Course in the tee sheet and check handicap conditions before booking.",
+    "overview": "Peter McEvoy’s wooded estate course follows the natural contours of Powerscourt beneath the Great Sugar Loaf.",
+    "address": "Powerscourt Estate, Enniskerry, Co. Wicklow, A98 K376",
+    "bookingUrl": "https://visitors.brsgolf.com/powerscourt",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "locker_rooms",
+      "driving_range",
+      "golf_lessons",
+      "short_game_area",
+      "practice_bunker",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "caddies"
+    ],
+    "facilityNotes": {
+      "driving_range": "Shared 12-bay practice range beside the East first tee.",
+      "caddies": "Advance request only.",
+      "short_game_area": "Shared chipping, pitching and short par-3 practice area."
+    },
+    "visitorTerms": "The prices shown in the booking examples are for specific dates, not a standing tariff. Check the tee sheet for your date."
+  },
+  152:{
+    "county": "wicklow",
+    "jurisdiction": "ireland",
+    "routing": "Powerscourt Golf Club · West Course",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-powerscourt-west-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a rolling fairway and sculpted greenside bunkers at Powerscourt West",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A 18-hole ratings for Powerscourt West.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "green",
+        "men",
+        null,
+        69.7,
+        125,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        74.2,
+        134,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        72.1,
+        129,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.5,
+        129,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole championship parkland course",
+    "visitorAccess": "Visitors are welcome every day, subject to tee-time availability. Select the West Course in the tee sheet and check handicap conditions before booking.",
+    "overview": "David McLay Kidd’s parkland course climbs and drops through the Wicklow foothills, with large contoured greens and bold bunkering.",
+    "address": "Powerscourt Estate, Enniskerry, Co. Wicklow, A98 K376",
+    "bookingUrl": "https://visitors.brsgolf.com/powerscourt",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "locker_rooms",
+      "driving_range",
+      "golf_lessons",
+      "short_game_area",
+      "practice_bunker",
+      "club_hire",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "caddies"
+    ],
+    "facilityNotes": {
+      "driving_range": "Shared 12-bay practice range beside the East first tee.",
+      "caddies": "Advance request only.",
+      "short_game_area": "Shared chipping, pitching and short par-3 practice area."
+    },
+    "visitorTerms": "The prices shown in the booking examples are for specific dates, not a standing tariff. Check the tee sheet for your date."
+  },
+  434:{
+    "county": "westmeath",
+    "jurisdiction": "ireland",
+    "routing": "Mullingar Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-mullingar-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of a raised green in mature woodland at Mullingar Golf Club",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        71.9,
+        126,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        70.3,
+        118,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.3,
+        124,
+        74
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        73,
+        129,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.9,
+        113,
+        72
+      ],
+      [
+        "yellow",
+        "women",
+        null,
+        75.1,
+        129,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s BRS tee sheet. Ask the pro shop to confirm current handicap limits before booking.",
+    "overview": "A James Braid parkland course through the woods of the former Belvedere Estate. The elevated par-3 second is its signature hole.",
+    "address": "Belvedere, Mullingar, Co. Westmeath, N91 PY5N",
+    "bookingUrl": "https://visitors.brsgolf.com/mullingar",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "driving_range",
+      "chipping_area",
+      "golf_lessons"
+    ],
+    "facilityNotes": {
+      "driving_range": "Mini driving range by the course entrance."
+    },
+    "visitorTerms": "The club’s older booking conditions list handicap limits of 28 for men and 36 for women. The prices shown in the booking examples are for specific dates, not a standing tariff. Soft spikes only."
+  },
+  140:{
+    "county": "clare",
+    "jurisdiction": "ireland",
+    "routing": "Shannon Golf Club",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-shannon-v1.webp",
+      "width": 768,
+      "height": 512,
+      "alt": "Original illustration of Shannon Golf Club’s estuary-side seventeenth",
+      "position": "center 45%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for the 18-hole course.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        71.2,
+        127,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        72.6,
+        128,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        70.2,
+        126,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.1,
+        126,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole estuary-side parkland course",
+    "visitorAccess": "Book individual visitor tee times through the club’s BRS tee sheet or pro shop. Check any handicap conditions before confirming.",
+    "overview": "John D. Harris designed this parkland course beside the Shannon Estuary. The par-3 17th plays across water.",
+    "address": "Shannon Airport, Shannon, Co. Clare, V14 N998",
+    "bookingUrl": "https://visitors.brsgolf.com/shannon",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "pro_shop",
+      "locker_rooms",
+      "driving_range",
+      "practice_nets",
+      "putting_green",
+      "chipping_area",
+      "practice_bunker",
+      "available_buggy_hire",
+      "club_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "golf_lessons",
+      "custom_fitting"
+    ],
+    "facilityNotes": {
+      "driving_range": "Indoor and outdoor bays.",
+      "available_buggy_hire": "Reserve through the pro shop."
+    },
+    "visitorTerms": "Bank holidays take the weekend rate. The Wednesday open competition is separate. The club does not show a year or separate twilight tariff on its main visitor page. Check the price for your tee time.",
+    "pubRates": {
+      "source": "https://www.shannongolfclub.ie/visitors/",
+      "seasons": [
+        {
+          "dateLabel": "Club-published rates · dates not stated",
+          "periods": [
+            {
+              "label": "",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 100,
+              "weekend": 120
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              50,
+              60
+            ],
+            "eligibility": "The club also accepts iGolf. Present your current Golf Ireland or iGolf card at the pro shop. €50 Monday to Friday, €60 at weekends and on bank holidays."
+          }
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  159:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Howth",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-howth-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Howth Golf Club’s coastal heathland above Dublin Bay",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.howthgolfclub.ie/the-course/course-map/",
+    "ratingsSourceLabel": "Official club WHS conversion tables and metre scorecard; distances converted to yards.",
+    "defaultTee": "white",
+    "par": 71,
+    "tees": [
+      [
+        "white",
+        "men",
+        6234,
+        71.6,
+        130,
+        71
+      ],
+      [
+        "yellow",
+        "men",
+        5946,
+        70.4,
+        127,
+        71
+      ],
+      [
+        "red",
+        "men",
+        5406,
+        67.0,
+        114,
+        71
+      ],
+      [
+        "yellow",
+        "women",
+        5946,
+        75.9,
+        137,
+        72
+      ],
+      [
+        "red",
+        "women",
+        5406,
+        72.5,
+        126,
+        72
+      ]
+    ],
+    "access": "Limited Visitor Access",
+    "visitorHeading": "18-hole coastal heathland",
+    "visitorAccess": "The club welcomes visitors from March to October. Book on the visitor tee sheet.",
+    "visitorTerms": "Prebook club hire and buggies. No separate twilight rate is published.",
+    "overview": "James Braid’s heathland course on Howth Head has views across Dublin Bay.",
+    "address": "Howth Golf Club, Howth, Dublin",
+    "bookingUrl": "https://visitors.brsgolf.com/howth",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "pro_shop",
+      "available_buggy_hire",
+      "club_hire",
+      "driving_range",
+      "putting_green",
+      "chipping_area",
+      "practice_bunker",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.howthgolfclub.ie/visitors-guide/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "March to October · 2027 visitor season",
+          "periods": [
+            {
+              "label": "Weekday and weekend",
+              "windows": [
+                [
+                  "2027-03-01",
+                  "2027-10-31"
+                ]
+              ],
+              "weekday": 130,
+              "weekend": 145
+            }
+          ]
+        },
+        {
+          "dateLabel": "No off-season visitor rate published",
+          "periods": []
+        }
+      ]
+    }
+  },
 };
