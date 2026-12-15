@@ -2,6 +2,31 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  419:{
+    county:"tyrone",jurisdiction:"northern-ireland",routing:"Fintona Golf Club",holes:9,
+    artwork:{url:"/course-art/ireland-fintona-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland fairways framed by trees at Fintona",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for the first nine and club hole-by-hole distances.",
+    defaultTee:"white",par:36,
+    tees:[["white","men",3233,35.5,123,36],["red","women",null,35.3,119,36]],
+    access:"Visitor tee times",
+    visitorHeading:"Fintona Golf Club · Nine-hole parkland in County Tyrone.",
+    visitorAccess:"Visitors can check the club’s tee sheet and book online.",
+    overview:"Mature parkland at the edge of Fintona. An 18-hole round plays the same nine holes twice, with different tee boxes on several holes.",
+    address:"Ecclesville Demesne, 1 Kiln Street, Fintona, Co. Tyrone, BT78 2BJ",
+    bookingUrl:"https://visitors.brsgolf.com/fintona#/course/1",
+    facilities:["clubhouse","restaurant","bar"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/fintona#/course/1",
+      seasons:[
+        {dateLabel:"December 2026 booking examples",
+          coverageNote:"The tee sheet showed £30 on 16, 19, 20 and 22 December 2026. Check the tee sheet for your date and round length.",
+          periods:[]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
   181:{
     county:"cork",jurisdiction:"ireland",routing:"Muskerry Golf Club · MacKenzie course",holes:18,
     artwork:{url:"/course-art/ireland-muskerry-v1.webp",width:876,height:584,
