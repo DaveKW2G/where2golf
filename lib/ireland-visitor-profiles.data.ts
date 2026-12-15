@@ -2,6 +2,41 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  119:{
+    county:"dublin",jurisdiction:"ireland",routing:"St Anne’s Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-st-annes-v1.webp",width:1536,height:1024,
+      alt:"Illustration of St Anne’s links on Bull Island, with sandy grasses and Dublin Bay",position:"center 43%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A course ratings and club scorecard distances.",
+    defaultTee:"white",par:71,
+    tees:[
+      ["blue","men",6717,73.1,131,71],
+      ["white","men",6526,72.2,128,71],
+      ["yellow","men",6264,70.9,124,71],
+      ["red","men",5755,68.5,119,71],
+      ["red","women",5755,74.4,127,72],
+      ["yellow","women",6264,77.4,132,72],
+    ],
+    access:"Restricted visitor tee times",
+    visitorHeading:"St Anne’s Golf Club · 18-hole links on North Bull Island.",
+    visitorAccess:"The club lists visitor times all day Monday, Thursday and Friday, and from 3:30 pm on Saturdays, Sundays and bank holidays in high season only. Check the tee sheet for your date.",
+    visitorTerms:"The club lists maximum visitor handicaps of 28 for men and 36 for women.",
+    overview:"A Dollymount links on North Bull Island, with dunes and long views across Dublin Bay.",
+    address:"St Anne’s Golf Club, North Bull Island, Dollymount, Dublin 5, D05 V061, Ireland",
+    bookingUrl:"https://visitors.brsgolf.com/saintannes",
+    facilities:["putting_green","chipping_area","practice_bunker","clubhouse","restaurant","bar","pro_shop","available_buggy_hire","pull_trolley_hire","electric_trolley","club_hire","caddies"],
+    facilityNotes:{chipping_area:"Short-game practice range with a full-sized green.",restaurant:"Seaview restaurant and bar.",
+      pro_shop:"Golf Centre and pro shop.",available_buggy_hire:"Request in advance.",caddies:"Arrange in advance."},
+    pubRates:{
+      source:"https://www.stanneslinksgolf.com/Visitors",
+      seasons:[
+        {dateLabel:"2026 rates",
+          periods:[{label:"Visitor green fees",windows:[["2026-01-01","2026-12-31"]],weekday:150}],
+          displayPeriods:[{label:"Visitor green fees",weekday:150,weekend:200}],
+          golfIreland:{rate:[90,100],eligibility:"Golf Ireland members only: €90 weekdays and €100 at weekends and on bank holidays."}},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
   138:{
     county:"down",jurisdiction:"northern-ireland",routing:"Shandon Park Golf Club",holes:18,
     artwork:{url:"/course-art/ireland-shandon-park-v1.webp",width:876,height:584,

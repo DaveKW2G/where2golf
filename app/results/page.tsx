@@ -1,3 +1,4 @@
+import { handicapMaxForSearch } from "../../lib/st-annes-handicap"
 import IrelandResultRates from "@/components/IrelandRateControls";
 import { IrelandRateTypeFrom } from "@/lib/ireland-rate-filter";
 import { irelandSearchRate } from "@/lib/ireland-search-rate";
@@ -353,10 +354,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     sortedCourses = sortedCourses.filter((course: any) => {
       if (course.handicap_required === false) return true
 
-      const maxHandicap =
-        typeof course.max_handicap === "number"
-          ? course.max_handicap
-          : Number(course.max_handicap)
+      const maxHandicap = handicapMaxForSearch(course.id, course.max_handicap)
 
       return !Number.isNaN(maxHandicap) && maxHandicap >= selectedHandicap
     })

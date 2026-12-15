@@ -4,6 +4,7 @@ import dynamic from 'next/dynamic'
 
 type Course = {
   id: number
+  max_handicap?: string | number | null
   matchedRate?: string
   travelMonth?: string
   course_name: string

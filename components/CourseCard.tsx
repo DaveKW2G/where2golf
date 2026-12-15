@@ -1,5 +1,6 @@
 'use client'
 
+import { stAnnesHandicapLabel } from '@/lib/st-annes-handicap'
 import { isPortugalCourseClosed, PORTUGAL_CLOSED_LABEL } from '@/lib/portugal-visitor-info'
 
 import Link from 'next/link'
@@ -203,6 +204,7 @@ export default function CourseCard({
   irelandTravelMonth,
   irelandSelectedRate,
 }: CourseCardProps) {
+  const stAnnesLimits = stAnnesHandicapLabel(id, max_handicap)
   const [isAddedToPlanner, setIsAddedToPlanner] = useState(false)
   const [isSavingToPlanner, setIsSavingToPlanner] = useState(false)
   const [plannerSaveError, setPlannerSaveError] = useState('')
@@ -406,7 +408,7 @@ export default function CourseCard({
                 </span>
               )}
               {irelandInfo?.tee && <span title={`Course slope from ${irelandInfo.tee.name} tees`} className="rounded-full bg-slate-100 px-2.5 py-1 text-[11px] font-semibold text-slate-700">Slope {irelandInfo.tee.slope}</span>}
-              {shouldShowIrelandHandicap(max_handicap) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {max_handicap}</span>}
+              {(stAnnesLimits || shouldShowIrelandHandicap(max_handicap)) && <span className="rounded-full bg-blue-100 px-2.5 py-1 text-[11px] font-semibold text-blue-800">Max Handicap {stAnnesLimits ?? max_handicap}</span>}
               {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
             {irelandSelectedRate && <p className="pt-1 text-sm font-semibold text-emerald-950">{irelandSelectedRate.label}: {irelandSelectedRate.band}{irelandSelectedRate.period ? <span className="block text-xs font-normal text-slate-600">{irelandSelectedRate.period}</span> : null}</p>}
@@ -498,9 +500,9 @@ export default function CourseCard({
                 </span>
               )}
 
-              {shouldShowIrelandHandicap(max_handicap) && (
+              {(stAnnesLimits || shouldShowIrelandHandicap(max_handicap)) && (
                 <span className="rounded-full bg-blue-100 px-3 py-1 text-[12px] font-medium text-blue-800">
-                  Max Handicap {max_handicap}
+                  Max Handicap {stAnnesLimits ?? max_handicap}
                 </span>
               )}
             </>
@@ -514,7 +516,7 @@ export default function CourseCard({
 
               {max_handicap !== undefined && max_handicap !== null && (
                 <span className="rounded-full bg-amber-100 px-3 py-1 text-[12px] font-medium text-amber-800">
-                  Max Handicap {max_handicap}
+                  Max Handicap {stAnnesLimits ?? max_handicap}
                 </span>
               )}
 

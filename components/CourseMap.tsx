@@ -4,10 +4,12 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet'
 import L from 'leaflet'
 import { useEffect } from 'react'
 import 'leaflet/dist/leaflet.css'
+import { stAnnesHandicapLabel } from '@/lib/st-annes-handicap'
 import { rememberCourseReturnTo } from '@/lib/course-navigation'
 
 type Course = {
   id: number
+  max_handicap?: string | number | null
   matchedRate?: string
   travelMonth?: string
   course_name: string
@@ -72,6 +74,9 @@ export default function CourseMap({ courses }: Props) {
             {course.town}, {course.region}
             <br />
             {course.matchedRate && <p>{course.matchedRate}</p>}
+            {stAnnesHandicapLabel(course.id, course.max_handicap) && (
+              <p>Max Handicap {stAnnesHandicapLabel(course.id, course.max_handicap)}</p>
+            )}
             <a href={`/courses/${course.id}${course.travelMonth ? "?travelMonth="+encodeURIComponent(course.travelMonth) : ""}`} onClick={() => rememberCourseReturnTo(course.id)}>
               View Course
             </a>
