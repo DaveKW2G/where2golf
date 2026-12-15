@@ -2,6 +2,98 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  298:{
+    county:"kildare",jurisdiction:"ireland",routing:"Craddockstown Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-craddockstown-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland and lakes at Craddockstown Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A rating and official scorecard for White tees.",
+    defaultTee:"white",par:72,tees:[["white","men",6311,70.4,125,72]],
+    access:"Visitor tee times",visitorHeading:"Craddockstown Golf Club · 18-hole parkland near Naas.",
+    visitorAccess:"Visitors can book online. If you have no official handicap, the club requires an equivalent standard of play.",
+    overview:"Undulating parkland on the edge of Naas with a series of small lakes.",
+    address:"Blessington Road, Naas, Co. Kildare, W91 YY00",
+    bookingUrl:"https://www.brsgolf.com/craddockstown/visitor_home.php",
+    facilities:["clubhouse","restaurant","bar","pro_shop","putting_green","short_game_area","driving_range","golf_lessons","available_buggy_hire","pull_trolley_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.craddockstown.com/green-fees---societies",
+      seasons:[
+        {dateLabel:"Published visitor rates",coverageNote:"The weekend price also applies on Fridays.",periods:[
+          {label:"Visitor green fees",windows:[],yearUnstated:true,weekday:45,weekend:50},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  221:{
+    county:"dublin",jurisdiction:"ireland",routing:"Donabate Golf Club · Blue and Yellow combination",holes:18,
+    artwork:{url:"/course-art/ireland-donabate-v1.webp",width:876,height:584,
+      alt:"Illustration of the mature parkland at Donabate Golf Club",position:"center 48%"},
+    ratingsSource:"https://donabategolfclub.com/handicap-calculator/",ratingsSourceLabel:"Official WHS ratings for the Blue and Yellow combination.",
+    defaultTee:"yellow",par:72,tees:[["white","men",null,71.7,127,72],["yellow","men",6168,70.8,124,72],["yellow","women",6168,76.6,132,72],["red","women",null,73.4,126,72]],
+    access:"Visitor tee times",visitorHeading:"Donabate Golf Club · Three nine-hole loops in north County Dublin.",
+    visitorAccess:"No official handicap is needed for casual golf. Open competitions require an official Golf Ireland handicap.",
+    overview:"Visitors play two of three rotating nines. Tee ratings shown here are for the Blue and Yellow combination.",
+    address:"Balcarrick, Donabate, Co. Dublin",
+    bookingUrl:"https://www.brsgolf.com/donabate/visitor_home.php",
+    facilities:["clubhouse","restaurant","bar","putting_green","short_game_area","practice_nets","available_buggy_hire","pull_trolley_hire","electric_trolley"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://donabategolfclub.com/booking-tee-times/",
+      seasons:[
+        {dateLabel:"Published visitor rates",coverageNote:"€32 before 9 am Monday to Friday. The weekend rate also applies on bank holidays.",periods:[
+          {label:"18-hole visitor green fees",windows:[],yearUnstated:true,weekday:38,weekend:50},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  154:{
+    county:"wicklow",jurisdiction:"ireland",routing:"Arklow Golf Links",holes:18,
+    artwork:{url:"/course-art/ireland-arklow-v1.webp",width:876,height:584,
+      alt:"Illustration of the coastal links dunes and fairways at Arklow Golf Links",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A rating and official scorecard for White tees.",
+    defaultTee:"white",par:70,tees:[["white","men",6157,70.7,123,70]],
+    access:"Visitor tee times",visitorHeading:"Arklow Golf Links · 18-hole links on the Wicklow coast.",
+    visitorAccess:"Visitors can book online. No handicap certificate is required for general play.",
+    overview:"Traditional links between the dunes on the Irish Sea coast.",
+    address:"Arklow, Co. Wicklow, Y14 HW61",
+    bookingUrl:"https://brsgolf.com/arklow/visitor_home.php",
+    facilities:["clubhouse","restaurant","bar","pro_shop","available_buggy_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.arklowgolflinks.com/visitor-green-fees/",
+      seasons:[
+        {dateLabel:"Published visitor rates",coverageNote:"The weekend price also applies on Fridays.",periods:[
+          {label:"Visitor green fees",windows:[],yearUnstated:true,weekday:75,weekend:85},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  359:{
+    county:"antrim",jurisdiction:"northern-ireland",routing:"Whitehead Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-whitehead-v1.webp",width:876,height:584,
+      alt:"Illustration of the high coastal parkland and Belfast Lough near Whitehead Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A full-round White-tee rating and slope. Confirm the current tee yardage with the club.",
+    defaultTee:"white",par:70,tees:[["white","men",null,69,116,70]],
+    access:"Visitor tee times",visitorHeading:"Whitehead Golf Club · 18-hole parkland above Belfast Lough.",
+    visitorAccess:"Check the club’s tee sheet for visitor availability.",
+    overview:"Elevated parkland on the Islandmagee side of Whitehead, with views of Belfast Lough.",
+    address:"McCraes Brae, Whitehead, Co. Antrim, BT38 9NZ",
+    bookingUrl:"https://visitors.brsgolf.com/whitehead",
+    facilities:["clubhouse","restaurant","bar","pro_shop","golf_lessons"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://whiteheadgolfclub.com/membership-and-green-fees/",
+      seasons:[
+        {dateLabel:"2026 rates",periods:[
+          {label:"Visitor green fees",windows:[["2026-01-01","2026-12-31"]],weekday:40,weekend:48},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
   364:{
     county:"armagh",jurisdiction:"northern-ireland",routing:"Portadown Golf Club",holes:18,
     artwork:{url:"/course-art/ireland-portadown-v1.webp",width:876,height:584,
