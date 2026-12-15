@@ -2,6 +2,40 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  105:{
+    county:"galway",jurisdiction:"ireland",routing:"Championship Links",holes:18,
+    artwork:{url:"/course-art/ireland-connemara-championship-v1.webp",width:1536,height:1024,
+      alt:"Illustration of the Connemara Championship Links above the Atlantic with rocky coastal ground and distant mountains",position:"center 43%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A Championship Course A ratings and matching club scorecard distances.",
+    defaultTee:"yellow",par:72,
+    tees:[
+      ["blue","men",6999,75.1,130,72],
+      ["white","men",6728,73.6,131,72],
+      ["yellow","men",6338,71.8,124,72],
+      ["green","men",5514,67.3,115,72],
+      ["red","women",5514,72.8,123,72],
+      ["yellow","women",6338,77.4,132,72],
+    ],
+    access:"Visitor tee times",
+    visitorHeading:"Visitor access",
+    visitorAccess:"Choose the 18-hole Championship Links when booking. The C9 is a separate nine-hole option.",
+    visitorTerms:"The listed rack rate is the same on weekdays and weekends. Check the tee sheet for current rates. No separate twilight rate is published.",
+    overview:"The championship links runs across rocky coastal ground beside the Atlantic at Ballyconneely, with exposed holes and mountain views.",
+    address:"Connemara Golf Links, Ballyconneely, Co Galway, H71 N243, Ireland",
+    bookingUrl:"https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=V4S9Q5-52732-41600",
+    facilities:["driving_range","putting_green","clubhouse","restaurant","bar","pro_shop","available_buggy_hire","electric_trolley","pull_trolley_hire","club_hire","caddies","forecaddies","golf_lessons"],
+    facilityNotes:{caddies:"Optional; request in advance.",forecaddies:"By arrangement."},
+    pubRates:{
+      source:"https://www.connemaragolflinks.com/green-fees.html",
+      seasons:[
+        {dateLabel:"April to October · 2026 rates",
+          periods:[{label:"Championship Links · 18 holes",windows:[["2026-04-01","2026-10-31"]],weekday:220,weekend:220}],
+          golfIreland:{byEnquiry:true,eligibility:"Irish golf club membership and a Golf Ireland handicap are required. Enter your club number when booking."}},
+        {dateLabel:"November to March · 2025/26 rates",
+          periods:[{label:"Championship Links · 18 holes",windows:[["2026-01-01","2026-03-31"]],weekday:160,weekend:160}]},
+      ],
+    },
+  },
   325:{
     county:"antrim",jurisdiction:"northern-ireland",routing:"Fortwilliam Golf Club",holes:18,
     artwork:{url:"/course-art/ireland-fortwilliam-v1.webp",width:1536,height:1024,
