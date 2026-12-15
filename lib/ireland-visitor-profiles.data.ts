@@ -5793,4 +5793,178 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       ],
     },
   },
+  88:{
+    county:"kildare",jurisdiction:"ireland",routing:"Palmer North",holes:18,
+    artwork:{url:"/course-art/ireland-k-club-palmer-north-v1.webp",width:1024,height:683,alt:"Original illustration of the River Liffey and wooded parkland at Palmer North",position:"center 44%"},
+    ratingsSource:"https://ncrdb.usga.org/courseTeeInfo?CourseID=22734",ratingsSourceLabel:"World Handicap System course ratings.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",7413,76.1,138,72],["white","men",6887,73.7,133,72],["white/green","men",6645,72.6,131,72],["green","men",6429,71.5,128,72],["red","men",5381,66.4,113,72],["green","women",6429,78.1,140,72],["red","women",5381,71.6,126,72]],
+    access:"Visitors Everyday",visitorHeading:"Palmer North · 18-hole resort course.",
+    visitorAccess:"Choose Palmer North on the resort tee sheet. New bookings for two or more golfers require a caddie from April 2027.",
+    overview:"Wooded parkland along the River Liffey, with water in play on several holes.",
+    address:"The K Club, Straffan, Co. Kildare, W23 YX53",
+    bookingUrl:"https://teetimes.kclub.ie/",
+    facilities:["clubhouse","restaurant","bar","halfway_house","pro_shop","buggy_hire","club_hire","electric_trolley","pull_trolley_hire","caddies","forecaddies","accommodation"],
+    facilityNotes:{caddies:"Arrange with the golf shop. Existing reservations are exempt from the April 2027 requirement."},
+    pubRates:{
+      source:"https://www.kclub.ie/palmer-north.html",
+      seasons:[
+        {dateLabel:"April to October · 2026 rates",golfIreland:{rate:175,eligibility:"Golf Ireland members only. Book directly with golf reservations and check eligible dates."},periods:[
+          {label:"Weekday and weekend",windows:[["2026-04-01","2026-10-31"]],weekday:260,weekend:260},
+        ]},
+        {dateLabel:"January to March · 2026 rates",periods:[
+          {label:"Weekday and weekend",windows:[["2026-01-01","2026-03-31"]],weekday:140,weekend:140},
+        ]},
+      ],
+    },
+  },
+  89:{
+    county:"kildare",jurisdiction:"ireland",routing:"Palmer South",holes:18,
+    artwork:{url:"/course-art/ireland-k-club-palmer-south-v1.webp",width:1024,height:683,alt:"Original illustration of rock outcrops and sculpted grass banks at Palmer South",position:"center 44%"},
+    ratingsSource:"https://ncrdb.usga.org/courseTeeInfo?CourseID=32323",ratingsSourceLabel:"World Handicap System course ratings.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",7319,75.8,137,72],["white","men",6864,73.6,131,72],["purple","men",6638,72.7,129,72],["green","men",6388,71.4,126,72],["red","men",5446,66.8,113,72],["green","women",6388,77.4,139,72],["red","women",5446,72.2,128,72]],
+    access:"Visitors Everyday",visitorHeading:"Palmer South · 18-hole resort course.",
+    visitorAccess:"Choose Palmer South on the resort tee sheet. No handicap certificate is required for casual visitor rounds.",
+    overview:"An inland course with dune-style mounding, quarry rock and water.",
+    address:"The K Club, Straffan, Co. Kildare, W23 YX53",
+    bookingUrl:"https://teetimes.kclub.ie/",
+    facilities:["clubhouse","restaurant","bar","halfway_house","pro_shop","driving_range","buggy_hire","club_hire","electric_trolley","pull_trolley_hire","caddies","forecaddies","accommodation"],
+    facilityNotes:{driving_range:"20 Trackman bays.",caddies:"Book ahead with the golf shop.",forecaddies:"Walking groups only."},
+    pubRates:{
+      source:"https://www.kclub.ie/palmer-south.html",
+      seasons:[
+        {dateLabel:"April to October · 2026 rates",golfIreland:{rate:100,eligibility:"Golf Ireland members only. Book directly with golf reservations and check eligible dates."},periods:[
+          {label:"Weekday and weekend",windows:[["2026-04-01","2026-10-31"]],weekday:130,weekend:130},
+        ]},
+        {dateLabel:"January to March · 2026 rates",periods:[
+          {label:"Weekday and weekend",windows:[["2026-01-01","2026-03-31"]],weekday:65,weekend:65},
+        ]},
+      ],
+    },
+  },
+  300:{
+    county:"kildare",jurisdiction:"ireland",routing:"Newbridge",holes:18,
+    artwork:{url:"/course-art/ireland-newbridge-v1.webp",width:1024,height:683,alt:"Original illustration of a wooded Newbridge fairway beside water",position:"center 44%"},
+    ratingsSource:"https://www.newbridgegolfclub.com/score-cards",ratingsSourceLabel:"Official 18-hole scorecard and ratings.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",6608,72.2,127,72],["white","men",6279,70.5,126,72],["red","women",5123,70.7,123,73]],
+    access:"Visitors Everyday",visitorHeading:"Newbridge · 18-hole parkland.",
+    visitorAccess:"Book through the public tee sheet. Shorter late-day rounds are listed separately.",
+    overview:"Tree-lined parkland in Barrettstown with several holes near the Bog of Allen and water around the turn.",
+    address:"Barrettstown, Newbridge, Co. Kildare, W12 FY52",
+    bookingUrl:"https://visitors.brsgolf.com/newbridge",
+    facilities:["clubhouse","restaurant","bar","pro_shop","locker_rooms","buggy_hire"],facilityNotes:{},
+    pubRates:{
+      source:"https://newbridgegolfclub.com/rates",
+      seasons:[
+        {dateLabel:"March to October · 2026 rates",coverageNote:"Friday follows the weekend band.",periods:[
+          {label:"Weekday and weekend",windows:[["2026-03-01","2026-10-31"]],weekday:35,weekend:40},
+        ]},
+        {dateLabel:"1 November 2026 to 1 March 2027",coverageNote:"Friday follows the weekend band.",periods:[
+          {label:"Weekday and weekend",windows:[["2026-11-01","2027-03-01"]],weekday:30,weekend:35},
+        ]},
+      ],
+    },
+  },
+  403:{
+    county:"offaly",jurisdiction:"ireland",routing:"Edenderry",holes:18,
+    artwork:{url:"/course-art/ireland-edenderry-v1.webp",width:1024,height:683,alt:"Original illustration of Edenderry's tree-lined parkland over peat terrain",position:"center 44%"},
+    ratingsSource:"https://edenderrygc.com/course/",ratingsSourceLabel:"Official course rating table, measured January 2026.",
+    defaultTee:"white",par:72,
+    tees:[["white","men",6515,72,131,72],["yellow","men",6246,70.7,130,72],["red","men",5507,67.4,120,72],["yellow","women",6246,76.9,140,74],["red","women",5507,72.6,126,74]],
+    access:"Visitors Everyday",visitorHeading:"Edenderry · 18-hole parkland.",
+    visitorAccess:"Book online and check in at the golf shop 30 minutes before your tee time.",
+    overview:"An Eddie Hackett parkland layout built on natural peat, with mature trees and four par fives.",
+    address:"Kishawanny Upper, Edenderry, Co. Offaly, R45 PV48",
+    bookingUrl:"https://clubnet.golfgraffix.com/Booking/visitors/visitors_bookingV2.html?clubid=VX57RV-64299-22575",
+    facilities:["clubhouse","restaurant","bar","pro_shop","buggy_hire","club_hire","pull_trolley_hire","caddies"],facilityNotes:{club_hire:"Book two days ahead."},
+    pubRates:{
+      source:"https://edenderrygc.com/green-fees/",
+      seasons:[
+        {dateLabel:"March to October · 2026 rates",periods:[
+          {label:"Weekday and weekend",windows:[["2026-03-01","2026-10-31"]],weekday:40,weekend:40},
+        ]},
+        {dateLabel:"November 2026 to March 2027",periods:[
+          {label:"Weekday and weekend",windows:[["2026-11-01","2027-03-31"]],weekday:25,weekend:25},
+        ]},
+      ],
+    },
+  },
+  435:{
+    county:"westmeath",jurisdiction:"ireland",routing:"New Forest",holes:18,
+    artwork:{url:"/course-art/ireland-new-forest-v1.webp",width:1024,height:683,alt:"Original illustration of a wooded New Forest Estate fairway",position:"center 44%"},
+    ratingsSource:"https://newforest.ie/handicap-calculator/",ratingsSourceLabel:"Club course ratings and official scorecard.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",6928,74.3,134,72],["white","men",6546,72.3,131,72],["yellow","men",6174,70.9,125,72],["red","men",5702,68.2,120,72],["yellow","women",6174,76.6,134,74],["red","women",5702,74,131,74]],
+    access:"Visitors Everyday",visitorHeading:"New Forest · 18-hole estate parkland.",
+    visitorAccess:"Book through the public tee sheet. Check for early and twilight offers when choosing a tee time.",
+    overview:"A Peter McEvoy parkland course with tree-lined holes on the New Forest Estate.",
+    address:"Higginstown, Tyrrellspass, Co. Westmeath, N91 F782",
+    bookingUrl:"https://visitors.brsgolf.com/nfgolf",
+    facilities:["clubhouse","restaurant","bar","pro_shop","locker_rooms","driving_range","putting_green","indoor_swing_room","golf_lessons","accommodation"],
+    facilityNotes:{indoor_swing_room:"Trackman studio."},
+    pubRates:{
+      source:"https://newforest.ie/green-fees/",
+      seasons:[
+        {dateLabel:"March to October · published rates",periods:[
+          {label:"Weekday and weekend",windows:[],yearUnstated:true,weekday:40,weekend:50},
+        ]},
+        {dateLabel:"November to February · published rates",periods:[
+          {label:"Weekday and weekend",windows:[],yearUnstated:true,weekday:25,weekend:30},
+        ]},
+      ],
+    },
+  },
+  439:{
+    county:"wexford",jurisdiction:"ireland",routing:"Enniscorthy",holes:18,
+    artwork:{url:"/course-art/ireland-enniscorthy-v1.webp",width:1024,height:683,alt:"Original illustration of Enniscorthy parkland and the Blackstairs foothills",position:"center 44%"},
+    ratingsSource:"https://www.enniscorthygc.ie/world-handicap-system/",ratingsSourceLabel:"Official 18-hole World Handicap System tables.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",6662,72.2,130,72],["white","men",6475,71.4,128,72],["yellow","men",6316,70.7,127,72],["red","women",5576,72.9,125,74]],
+    access:"Visitors Everyday",visitorHeading:"Enniscorthy · 18-hole parkland.",
+    visitorAccess:"Book on the public tee sheet and check in at the pro shop.",
+    visitorTerms:"Weekday twilight starts after 6pm. Check the tee sheet for weekend twilight and the number of holes available.",
+    overview:"Mature, tree-lined parkland in the foothills of the Blackstairs Mountains.",
+    address:"Knockmarshal, Enniscorthy, Co. Wexford, Y21 PV07",
+    bookingUrl:"https://visitors.brsgolf.com/enniscorthy",
+    facilities:["clubhouse","restaurant","bar","pro_shop","driving_range","putting_green","chipping_green","practice_bunker","buggy_hire","club_hire","pull_trolley_hire","electric_trolley","golf_lessons"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.enniscorthygc.ie/green-fees/",
+      seasons:[
+        {dateLabel:"May to September · 2026 rates",periods:[
+          {label:"Weekday and weekend",windows:[["2026-05-01","2026-09-30"]],weekday:40,weekend:50},
+        ]},
+        {dateLabel:"February to April and October to December · 2026 rates",periods:[
+          {label:"Weekday and weekend",windows:[["2026-02-01","2026-04-30"],["2026-10-01","2026-12-31"]],weekday:30,weekend:40},
+        ]},
+      ],
+    },
+  },
+  268:{
+    county:"kildare",jurisdiction:"ireland",routing:"Castlewarden",holes:18,
+    artwork:{url:"/course-art/ireland-castlewarden-v1.webp",width:1024,height:683,alt:"Original illustration of Castlewarden's pond-guarded parkland green",position:"center 44%"},
+    ratingsSource:"https://www.castlewardengolfclub.ie/downloads/Castlewarden_2026_Rating_Slope.pdf",ratingsSourceLabel:"Golf Ireland course and slope ratings effective January 2026.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",6684,73.2,128,72],["white","men",6471,72.3,123,72],["yellow","men",6221,71,122,72],["red","men",5671,68.1,114,72],["yellow","women",6221,76.7,128,74],["red","women",5671,73.7,122,74]],
+    access:"Visitors Everyday",visitorHeading:"Castlewarden · 18-hole parkland.",
+    visitorAccess:"Book through the club or public tee sheet. Wednesday open competitions have a WHS handicap requirement.",
+    overview:"A mature Kildare parkland with tree-lined fairways, ponds and greens guarded by bunkers.",
+    address:"Castlewarden, Straffan, Co. Kildare, W23 P043",
+    bookingUrl:"https://visitors.brsgolf.com/castlewarden",
+    facilities:["clubhouse","restaurant","bar","pro_shop","locker_rooms","driving_range","chipping_green","putting_green","golf_lessons","buggy_hire","electric_trolley","pull_trolley_hire"],
+    facilityNotes:{buggy_hire:"Advance booking recommended."},
+    pubRates:{
+      source:"https://www.castlewardengolfclub.ie/visitors/green-fees",
+      seasons:[
+        {dateLabel:"April to September · published rates",periods:[
+          {label:"Mon–Thu and Fri–Sun / bank holidays",windows:[],yearUnstated:true,weekday:45,weekend:50},
+        ]},
+        {dateLabel:"October to March · published rates",periods:[
+          {label:"Mon–Thu and Fri–Sun / bank holidays",windows:[],yearUnstated:true,weekday:40,weekend:45},
+        ]},
+      ],
+    },
+  },
 };
