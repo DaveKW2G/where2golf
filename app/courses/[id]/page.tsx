@@ -4,7 +4,7 @@ import { rcdAmenities, rcdEnquiry } from "@/lib/royal-county-down-visitor";
 import { doonbegAmenities, doonbegBooking } from "@/lib/doonbeg-visitor";
 import { irelandCourseCollection } from "@/lib/ireland-course-collection";
 import { irelandClosureDate, irelandVisitorClosure } from "@/lib/ireland-course-calendar";
-import IrelandCourseFees, { hasIrelandCoursePricing } from "@/components/IrelandCourseFees";
+import IrelandCourseFees, { hasIrelandCoursePricing, irelandSupplementaryRateNotes } from "@/components/IrelandCourseFees";
 import IrelandCourseArt from "@/components/IrelandCourseArt";
 import { irelandCardSummary } from "@/lib/ireland-card-summary";
 import { travelMonth } from "@/lib/portugal-travel-month";
@@ -888,6 +888,7 @@ export default async function CoursePage({
 
   const websiteUrl = getWebsiteUrl(course.website);
   const verifiedVisitor = isIreland ? irelandVerifiedVisitorProfile(course.id,course.region) : null;
+  const supplementaryRates = isIreland ? irelandSupplementaryRateNotes(course.id) : null;
 
   const directionsQuery = encodeURIComponent(
     verifiedVisitor ? `${course.course_name}, ${verifiedVisitor.address}` : `${course.course_name}, ${course.town}, ${course.region}, ${country}`,
@@ -1299,7 +1300,7 @@ export default async function CoursePage({
               </aside>
 
               <div className="order-2 min-w-0 lg:col-start-1 lg:row-start-1">
-                {(course.notes || verifiedVisitor || doonbeg || rcd || rosslareOld) && (
+                {(course.notes || verifiedVisitor || doonbeg || rcd || rosslareOld || !!supplementaryRates?.notes.length || !!supplementaryRates?.examples.length) && (
                   <section className="border-b border-slate-200 px-5 py-5 lg:px-8 lg:py-7">
                     {isIreland ? <>
                       <h2 className="text-[21px] font-semibold text-slate-900">Notes</h2>
@@ -1308,6 +1309,14 @@ export default async function CoursePage({
                       <p className="mt-1">{verifiedVisitor.visitorAccess}</p>
                       {verifiedVisitor.visitorTerms && <p className="mt-1">{verifiedVisitor.visitorTerms}</p>}
                     </>}
+                    {supplementaryRates?.notes.map(note=><p key={note} className="mt-1">{note}</p>)}
+                    {!!supplementaryRates?.examples.length && <details className="mt-2">
+                      <summary className="cursor-pointer font-semibold text-emerald-900">Dated booking examples</summary>
+                      <p className="mt-1 text-xs text-slate-600">These bands apply to individual booking dates, not the season.</p>
+                      <ul className="mt-1 space-y-1">{supplementaryRates.examples.map((entry,i)=><li key={i}>
+                        {entry.date}{entry.short ? " · Shorter round" : ""} · {entry.band}
+                      </li>)}</ul>
+                    </details>}
                     {doonbeg && <>
                       <p className="mt-1">Winter opening and routing vary. The course uses a 13-hole layout on open days through 19 March 2027. The club lists 25 March separately; confirm the routing if visiting 20–25 March.</p>
                       <p className="mt-1">Closed 23–26 December and 4 January–4 February. Full-season access is listed from 27 March 2027.</p>

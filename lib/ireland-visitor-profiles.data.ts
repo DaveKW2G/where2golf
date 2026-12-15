@@ -8629,10 +8629,10 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     "routing": "Douglas",
     "holes": 18,
     "artwork": {
-      "url": "/course-art/ireland-douglas-cork-v1.webp",
+      "url": "/course-art/ireland-douglas-cork-v2.webp",
       "width": 1536,
       "height": 1024,
-      "alt": "Original illustration of Douglas parkland with views towards Cork",
+      "alt": "Illustration of the parkland course on Maryborough Hill overlooking Douglas rooftops in Cork",
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
@@ -8683,9 +8683,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     ],
     "access": "Visitors Everyday",
     "visitorHeading": "18-hole parkland",
-    "visitorAccess": "Call the pro shop to check ordinary visitor tee times. Friday takes the weekend rate.",
-    "visitorTerms": "The all-year rates apply when 18 holes are in play. The club mentions twilight but does not publish a price.",
-    "overview": "An established parkland course above Cork city and the Inner Harbour.",
+    "visitorAccess": "Call the pro shop to check visitor tee times.",
+    "visitorTerms": "Friday is charged at the weekend rate. The €50 weekday early-bird rate applies before 10:30 am, subject to availability.",
+    "overview": "An established parkland course on Maryborough Hill above Douglas, Cork.",
     "address": "Maryborough Hill, Douglas, Cork, T12 AC92",
     "bookingUrl": "tel:+353214367208",
     "facilities": [
