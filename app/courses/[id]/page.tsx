@@ -912,7 +912,6 @@ export default async function CoursePage({
   const visitorPilot = doonbeg || rcd || rosslareOld || Boolean(verifiedVisitor);
   const accessLabel = closure
     ? (doonbeg || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
-    : verifiedVisitor ? verifiedVisitor.access
     : oldHead ? "Seasonal visitor access"
     : getAccessLabel(course.independent_guest_days, country);
 

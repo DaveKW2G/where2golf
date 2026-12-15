@@ -237,7 +237,6 @@ export default function CourseCard({
   const verifiedVisitor = isIreland ? irelandVerifiedVisitorProfile(id,region??null) : null;
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL
     : closure ? ((id===99 || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through))
-    : verifiedVisitor ? verifiedVisitor.access
     : isIreland && id === 103 ? "Seasonal visitor access"
     : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
