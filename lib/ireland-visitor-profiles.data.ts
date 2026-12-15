@@ -20,8 +20,8 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://visitors.brsgolf.com/fintona#/course/1",
       seasons:[
-        {dateLabel:"December 2026 booking examples",
-          coverageNote:"The tee sheet showed £30 on 16, 19, 20 and 22 December 2026. Check the tee sheet for your date and round length.",
+        {dateLabel:"Current tee sheet",
+          coverageNote:"£30 on 16, 19, 20 and 22 December 2026. Check the tee sheet for your date and round length.",
           periods:[]},
         {dateLabel:"No separate off-season tariff confirmed",periods:[]},
       ],
