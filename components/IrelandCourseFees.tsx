@@ -21,10 +21,11 @@ function twilightSeason(entry: Entry, slots: Entry[][]) {
   return main === off ? -1 : main ? 0 : 1;
 }
 
-const doonbegMain = { label:"Main season", dates:"April, July and September 2027 · booking examples only", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€", twilight:"N/A" };
+const doonbegMain = { label:"Tee-sheet prices", dates:"April, July and September 2027 · selected dates", weekday:"€€€€–€€€€€", weekend:"€€€€–€€€€€" };
 export function hasIrelandCoursePricing(id:number) {
  const data: Data | undefined = irelandVerifiedFeeData(id)??rates[String(id)];
- return Boolean(data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length));
+ return Boolean(irelandVerifiedFeeSections(id)?.some(season=>season.displayStandard) ||
+   (data && !data.held && (data.slots.some(rows=>rows.length) || data.extras.length || data.examples.length)));
 }
 
 // IDs with a separately checked first-party club tariff in addition to the cached
@@ -87,11 +88,10 @@ function legacyGolfIrelandDiscount(id:number, data:Data|undefined) {
 const feeCard = "mx-5 my-5 min-w-0 rounded-3xl bg-emerald-50 p-5 ring-1 ring-emerald-100 lg:col-span-2 lg:mx-8";
 
 function GolfIrelandDiscount({rates}:{rates:readonly {band:string;eligibility:string}[]}) {
- return <section aria-label="Golf Ireland discount" className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
-   <h3 className="text-sm font-bold text-emerald-950">Golf Ireland discount</h3>
-   {rates.length ? rates.map(({band,eligibility})=><div key={eligibility} className="mt-1 flex items-start justify-between gap-3 text-sm">
-     <p className="text-slate-600">{eligibility}</p><strong className="shrink-0 text-emerald-950">{band}</strong>
-   </div>) : <p className="mt-1 text-sm text-slate-600"><strong>N/A</strong> · No verified discount on file.</p>}
+ const values = [...new Set(rates.map(({band})=>band))];
+ return <section aria-label="Golf Ireland discount" className="mt-4 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 rounded-xl border border-emerald-100 bg-white p-3 text-sm text-emerald-950">
+   <h3 className="font-bold">Golf Ireland discount</h3>
+   <strong>{values.join(" / ") || "N/A"}</strong>
  </section>;
 }
 
@@ -136,9 +136,10 @@ function VerifiedDayRows({season}:{season:NonNullable<ReturnType<typeof irelandV
    {visitorDays.map(({key,label})=>{
      const entries=season.periods.flatMap(period=>!earlyBird(period.label)&&period[key] ? [{band:period[key],qualifier:verifiedQualifier(period.label)}] : []);
      const unique=entries.filter((entry,i)=>entries.findIndex(other=>other.band===entry.band&&other.qualifier===entry.qualifier)===i);
+     if(!unique.length) return null;
      return <div key={key} className={rowClass}><dt className="text-slate-700">{label}</dt>
        {unique.length<=1 ? <dd className="text-right font-semibold text-emerald-950">
-         {unique[0]?.band ?? "N/A"}
+         {unique[0].band}
          {unique[0]?.qualifier && <span className="block max-w-48 text-xs font-normal text-slate-600">{unique[0].qualifier}</span>}
        </dd> : <dd className="min-w-0 space-y-1 text-right">
          {unique.map(({band,qualifier})=><div key={band+":"+qualifier} className="min-w-0">
@@ -176,7 +177,21 @@ export function irelandSupplementaryRateNotes(id:number) {
    }
    if([...unassigned,...other].some(row=>row.fallback)) notes.add("Some additional rates use 2026 pricing.");
  }
- return {notes:[...notes],examples:data.examples.map(e=>({date:e.date,short:e.short,band:band(e)}))};
+ // Do not discard the club-specific conditions just because the discount line is short.
+ const memberRates = verified ? verified.flatMap(season=>season.golfIreland ? [season.golfIreland] : []) : legacyGolfIrelandDiscount(id,data);
+ for (const {eligibility} of memberRates) {
+   if (/driving licence/i.test(eligibility)) {
+     const licence = /Irish or Northern Irish driving licence/i.test(eligibility) ? "an Irish or Northern Irish driving licence" : "an Irish driving licence";
+     const membership = /iGolf Index/i.test(eligibility) ? "a current Golf Ireland/iGolf Index" : "proof of current Golf Ireland membership";
+     notes.add("Golf Ireland rate: bring "+licence+" and "+membership+".");
+   }
+   if (/January to May only|rates for January to May only|March to October 2026|Summer 2026 rates/.test(eligibility)) {
+     const period = eligibility.match(/January to May|March to October 2026|Summer 2026/i)?.[0];
+     if (period) notes.add("Golf Ireland band: "+period+(period==="January to May" ? " 2026." : "."));
+   }
+ }
+ const checkedExamples = verified?.some(season=>season.displayStandard) ? (rates[String(id)]?.examples??[]).filter(entry=>entry.date?.endsWith("2027")) : data.examples;
+ return {notes:[...notes],examples:checkedExamples.map(e=>({date:e.date,short:e.short,band:band(e)}))};
 }
 
 export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNotes?: readonly string[]}){
@@ -193,25 +208,25 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
  const hasDisplayRates = verifiedSeasons?.some(seasonHasVisitorRows);
  const doonbegExamplesOnly = id===99 && !data.held && !data.slots.some(list=>list.some(entry=>entry.band!=="Closed" && !entry.closed)) && data.examples.length>0;
  const twilight = data.extras.filter(row=>row.label==="Twilight");
+ const usesDisplayStandard=verifiedSeasons?.some(season=>season.displayStandard);
  return <section id="ireland-course-fees" className={feeCard}>
   <h2 className="text-xl font-bold text-emerald-950">Visitor green fees</h2>
   {standard ? <section className="mt-4 rounded-xl border border-emerald-100 bg-white p-3">
     <h3 className="font-bold text-emerald-950">Standard visitor rate</h3>
-    <p className="mt-1 text-xs text-slate-600">{standard.year} rates · season dates not published</p>
+    <p className="mt-1 text-xs text-slate-600">{standard.year} rates</p>
     <dl data-visitor-rate-rows className="mt-2 divide-y divide-emerald-50">
-      {([["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+      {(standard.weekday===standard.weekend ? [["Weekday and weekend",standard.weekday]] : [["Weekday",standard.weekday],["Weekend",standard.weekend]]).map(([label,band])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
         <dt>{label}</dt><dd className="font-semibold text-emerald-950">{band}</dd>
       </div>)}
-      <div className="flex items-start justify-between gap-3 py-1.5 text-sm"><dt>Twilight</dt><dd className="font-semibold text-emerald-950" title="No verified published twilight rate">N/A</dd></div>
     </dl>
   </section> : data.held ? <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p> : doonbegExamplesOnly ? <div className="mt-3">
     <section className="rounded-xl border border-emerald-100 bg-white p-3">
       <h3 className="font-bold text-emerald-950">{doonbegMain.label}</h3>
       <p className="mt-1 text-xs text-slate-600">{doonbegMain.dates}</p>
       <dl data-visitor-rate-rows className="mt-2 divide-y divide-emerald-50">
-        {([["Weekday",doonbegMain.weekday],["Weekend",doonbegMain.weekend],["Twilight",doonbegMain.twilight]] as const).map(([label,guideBand])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+        {([["Weekday",doonbegMain.weekday],["Weekend",doonbegMain.weekend]] as const).map(([label,guideBand])=><div key={label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
           <dt className="text-slate-700">{label}</dt>
-          <dd className="text-right font-semibold text-emerald-950" title={guideBand==="N/A" ? "No separately verified twilight rate" : undefined}>{guideBand}</dd>
+          <dd className="text-right font-semibold text-emerald-950">{guideBand}</dd>
         </div>)}
       </dl>
     </section>
@@ -228,13 +243,22 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
           const label=verified.dateLabel.trim();
           const hasRates=seasonHasVisitorRows(verified);
           const coverage=moveCoverageNotes(verified.coverageNote,i===1&&!hasRates);
+          if (verified.displayStandard) return <section key={name} className={seasonClass}>
+            <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+              <h3 className="font-bold text-emerald-950">Standard visitor rate</h3>
+              <strong className="text-sm text-emerald-950">{verified.displayStandard.band}</strong>
+            </div>
+            <p className="mt-1 text-xs text-slate-600">{verified.displayStandard.year} rates</p>
+          </section>;
+          if (!hasRates && usesDisplayStandard) return null;
           if(i===1 && !hasRates) return <MissingSeason key={name} label={label}/>;
+          if(!hasRates && !coverage.card) return null;
           const allYear=i===0&&/^all year\b/i.test(label);
           return <section key={name} className={seasonClass}>
             <h3 className="font-bold text-emerald-950">{allYear?"All seasons":name}</h3>
             {(!allYear || label.includes("·")) && <p className="mt-1 text-xs text-slate-600">{allYear ? label.replace(/^All year\s*·\s*/i,"").replace(/^./, c=>c.toUpperCase()) : label}</p>}
             {coverage.card && <p className="mt-1 text-xs text-slate-600">{coverage.card}</p>}
-            <VerifiedDayRows season={verified}/>
+            {hasRates && <VerifiedDayRows season={verified}/>}
             {id===147 && <a href="https://douglasgolf.ie/visitors/green-fees/" className="mt-2 inline-flex items-center text-sm font-semibold text-emerald-900 underline underline-offset-2">See club prices</a>}
           </section>;
         }
@@ -245,7 +269,7 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
         const confirmed = twilight.filter(e=>twilightSeason(e,data.slots)===i);
         rows.push({label:"Twilight",entries:confirmed});
         const tariffEntries = rows.flatMap(row=>row.entries);
-        if(i===1 && !tariffEntries.length) return <MissingSeason key={name} label={seasonNotes?.[i]}/>;
+        if(!tariffEntries.length) return seasonNotes?.[i] ? <MissingSeason key={name} label={seasonNotes[i]}/> : null;
         const allHistorical = tariffEntries.length > 0 && tariffEntries.every(entry=>entry.fallback);
         const firstWindow = normalized(tariffEntries[0]?.date);
         const commonWindow = explicitWindow(firstWindow) && tariffEntries.every(entry=>normalized(entry.date)===firstWindow && entry.band!=="Closed" && !entry.closed)
@@ -255,14 +279,14 @@ export default function IrelandCourseFees({id, seasonNotes}:{id:number;seasonNot
           {seasonNotes?.[i] && <p className="mt-1 text-xs text-slate-600">{seasonNotes[i]}</p>}
           {commonWindow ? <p className="mt-1 text-xs text-slate-600">{commonWindow}</p> : !seasonNotes?.[i] && (!tariffEntries.length || tariffEntries.every(entry=>!explicitWindow(normalized(entry.date)))) ? <p className="mt-1 text-xs text-slate-600">Tariff dates not confirmed</p> : null}
           {allHistorical && <p className="mt-1 text-xs text-slate-600">2026 rates</p>}
-          <dl data-visitor-rate-rows className="mt-2 divide-y divide-emerald-50">{rows.map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
+          <dl data-visitor-rate-rows className="mt-2 divide-y divide-emerald-50">{rows.filter(row=>row.entries.length).map(row=><div key={row.label} className="flex items-start justify-between gap-3 py-1.5 text-sm">
             <dt className="text-slate-700">{row.label}{!commonWindow && [...new Set(row.entries.flatMap(entry=>entry.date && explicitWindow(normalized(entry.date)) ? [entry.date] : []))].map(date=><span key={date} className="mt-0.5 block text-xs text-slate-600">{date}</span>)}</dt>
-            <dd className="text-right font-semibold text-emerald-950" title={row.label==="Twilight" && !row.entries.length ? "No verified twilight rate for this season" : undefined}>{row.label==="Twilight" && !row.entries.length ? "N/A" : displayBands(row.entries)}{!allHistorical && row.entries.some(entry=>entry.fallback) && <span className="block text-xs font-normal text-slate-600">{row.entries.every(entry=>entry.fallback) ? "2026 rates" : "Includes 2026 rates"}</span>}</dd>
+            <dd className="text-right font-semibold text-emerald-950">{displayBands(row.entries)}{!allHistorical && row.entries.some(entry=>entry.fallback) && <span className="block text-xs font-normal text-slate-600">{row.entries.every(entry=>entry.fallback) ? "2026 rates" : "Includes 2026 rates"}</span>}</dd>
           </div>)}</dl>
         </section>;
       })}
     </div>
-    {(!any && !hasDisplayRates && !data.examples.length && !data.extras.length) && <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>}
+    {(!any && !hasDisplayRates && !usesDisplayStandard && !data.examples.length && !data.extras.length) && <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>}
     {any && !verifiedSeasons?.[0]?.dateLabel.match(/^All year.*18 holes/i) && <p className="mt-2 text-xs text-slate-700">Winter layouts can vary. Check with the club for the number of holes open on your date.</p>}
   </>}
   <GolfIrelandDiscount rates={golfIreland}/>

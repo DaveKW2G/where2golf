@@ -1221,8 +1221,8 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://ballyliffingolfclub.com/plan-your-visit/green-fees/",
       seasons:[
-        {dateLabel:"Indicative green fees",
-          coverageNote:"€€€€€ (2027 booking examples); €€€€ (2026 rates).",
+        {dateLabel:"2026 rates",
+          displayStandard:{year:2026,rate:300},
           golfIreland:{byEnquiry:true,eligibility:"Permanent residents of the island of Ireland with valid Golf Ireland membership through an affiliated club."},
           periods:[],
         },
@@ -1259,8 +1259,8 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://ballyliffingolfclub.com/plan-your-visit/green-fees/",
       seasons:[
-        {dateLabel:"Indicative green fees",
-          coverageNote:"€€€€€ (2026 rates and 2027 booking examples).",
+        {dateLabel:"2026 rates",
+          displayStandard:{year:2026,rate:330},
           golfIreland:{byEnquiry:true,eligibility:"Permanent residents of the island of Ireland with valid Golf Ireland membership through an affiliated club."},
           periods:[],
         },

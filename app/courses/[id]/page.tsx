@@ -1311,8 +1311,8 @@ export default async function CoursePage({
                     </>}
                     {supplementaryRates?.notes.map(note=><p key={note} className="mt-1">{note}</p>)}
                     {!!supplementaryRates?.examples.length && <details className="mt-2">
-                      <summary className="cursor-pointer font-semibold text-emerald-900">Dated booking examples</summary>
-                      <p className="mt-1 text-xs text-slate-600">These bands apply to individual booking dates, not the season.</p>
+                      <summary className="cursor-pointer font-semibold text-emerald-900">Tee-sheet prices</summary>
+                      <p className="mt-1 text-xs text-slate-600">Prices for the dates checked.</p>
                       <ul className="mt-1 space-y-1">{supplementaryRates.examples.map((entry,i)=><li key={i}>
                         {entry.date}{entry.short ? " · Shorter round" : ""} · {entry.band}
                       </li>)}</ul>
