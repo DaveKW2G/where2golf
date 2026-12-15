@@ -6084,4 +6084,1371 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       standard:{year:2026,weekday:35,weekend:45},
     },
   },
+  94:{
+    county:"limerick",jurisdiction:"ireland",routing:"The Golf Course at Adare Manor",holes:18,
+    artwork:{url:"/course-art/ireland-adare-resort-v1.webp",width:1536,height:1024,alt:"Original illustration of the Adare Manor resort course along the River Maigue",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Adare Resort; championship distance from the resort.",
+    defaultTee:"gold",par:72,
+    tees:[["gold","men",7509,75.6,137,72],["white","men",null,72,127,72],["green","men",null,69,127,72],["red","women",null,70.6,117,72]],
+    access:"Resort Access",visitorHeading:"18-hole championship parkland",
+    visitorAccess:"5 May to 8 August 2027: golf is part of the one-night Exclusive Golf Experience. 27 September to 29 November: golf is open to resort guests. Closed on Tuesdays and outside those dates.",
+    visitorTerms:"A caddie is required. Included in the May–August package; €150 per caddie after the Ryder Cup. This is the resort course, not neighbouring Adare Manor Old.",
+    overview:"Tom Fazio’s championship course follows the River Maigue. Raised greens and closely mown run-offs make the approaches the challenge.",
+    address:"Adare Manor, Adare, Co. Limerick, V94 W8WR",
+    bookingUrl:"https://www.adaremanor.com/golf/our-course/green-fees/",bookingLabel:"Request a tee time",
+    facilities:["clubhouse","restaurant","bar","pro_shop","locker_rooms","driving_range","short_game_area","putting_green","caddies","club_hire","available_buggy_hire","electric_trolley","pull_trolley_hire","golf_lessons"],
+    facilityNotes:{caddies:"Required for each golfer.",available_buggy_hire:"Limited in 2027; enquire before arrival."},
+    closures:[["2027-01-01","2027-05-04"],["2027-08-09","2027-09-26"],["2027-11-30","2027-12-31"]],
+    pubRates:{
+      source:"https://www.adaremanor.com/golf/our-course/green-fees/",
+      seasons:[
+        {dateLabel:"5 May to 8 August; 27 September to 29 November · 2027",periods:[],displayPeriods:[{label:"27 September to 29 November · resort guests",weekday:750,weekend:750}]},
+        {dateLabel:"Closed outside the main season",periods:[]},
+      ],
+    },
+  },
+  295:{
+    county:"kildare",jurisdiction:"ireland",routing:"Athy",holes:18,
+    artwork:{url:"/course-art/ireland-athy-v1.webp",width:1536,height:1024,alt:"Original illustration of Athy’s tree-lined parkland",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Athy Golf Club, Geraldine.",
+    defaultTee:"white",par:72,
+    tees:[["black","men",null,71.5,128,72],["white","men",null,70.3,125,72],["silver","men",null,68.8,123,72],["gold","men",null,66.9,117,72],["white","women",null,76.4,137,73],["silver","women",null,74.7,133,73],["gold","women",null,72.5,125,73]],
+    access:"Visitors Everyday",visitorHeading:"18-hole parkland",
+    visitorAccess:"Choose Casual Booking for an ordinary visitor round. Open competitions have separate entry fees.",
+    overview:"An 18-hole parkland course at Geraldine, just outside Athy.",
+    address:"Geraldine, Athy, Co. Kildare",
+    bookingUrl:"https://visitors.brsgolf.com/athy#/course/1",
+    facilities:["clubhouse","putting_green","pro_shop","restaurant","bar","available_buggy_hire"],facilityNotes:{},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/athy#/course/1",
+      seasons:[
+        {dateLabel:"Regular season dates not published",periods:[]},
+        {dateLabel:"December 2026 booking checks · indicative",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:30,weekend:37.5}]},
+      ],
+    },
+  },
+  212:{
+    county:"dublin",jurisdiction:"ireland",routing:"Balbriggan",holes:18,
+    artwork:{url:"/course-art/ireland-balbriggan-v1.webp",width:1536,height:1024,alt:"Original illustration of Balbriggan’s gently rolling parkland and bunkered green",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Balbriggan Golf Club, Blackhall.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",null,72.5,129,72],["white","men",null,71.7,127,72],["yellow","men",null,69.7,126,72],["red","men",null,67.2,111,72],["yellow","women",null,75.9,136,74],["red","women",null,72.7,128,74]],
+    access:"Visitors Everyday",visitorHeading:"18-hole championship parkland",
+    visitorAccess:"The club opens year-round. Check the visitor tee sheet for designated times and the price on your date.",
+    overview:"Mature, gently rolling parkland at Blackhall, north of Dublin.",
+    address:"Blackhall, Balbriggan, Co. Dublin, K32 HH00",
+    bookingUrl:"https://visitors.brsgolf.com/balbriggan#/course/1",
+    facilities:["clubhouse","bar","restaurant","pro_shop","putting_green","short_game_area","available_buggy_hire","club_hire","pull_trolley_hire","electric_trolley"],facilityNotes:{available_buggy_hire:"Reserve through the pro shop."},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/balbriggan#/course/1",
+      seasons:[
+        {dateLabel:"Weekday booking checks · indicative",periods:[],displayPeriods:[{label:"Visitor booking checks",weekday:31.25}]},
+        {dateLabel:"Separate off-season tariff not published",periods:[]},
+      ],
+    },
+  },
+  131:{
+    county:"dublin",jurisdiction:"ireland",routing:"Balcarrick",holes:18,
+    artwork:{url:"/course-art/ireland-balcarrick-v1.webp",width:1536,height:1024,alt:"Original illustration of Balcarrick’s fairways near the Malahide Estuary",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for the standard Balcarrick routing, Donabate.",
+    defaultTee:"white",par:73,
+    tees:[["blue","men",null,74.4,134,73],["white","men",null,73.3,131,73],["yellow","men",null,71.4,127,73],["yellow","women",null,77,140,74],["red","women",null,73.8,128,73]],
+    access:"Visitors Everyday",visitorHeading:"18-hole course by Malahide Estuary",
+    visitorAccess:"Book the individual visitor tee sheet. The club publishes separate group rates for societies.",
+    visitorTerms:"The winter layout can have fewer holes open; check the tee sheet on your date.",
+    overview:"Low mounds, water hazards and estuary views on the Donabate peninsula.",
+    address:"Corballis, Donabate, Co. Dublin, K36 YY64",
+    bookingUrl:"https://visitors.brsgolf.com/balcarrick#/course/1",
+    facilities:["clubhouse","bar","restaurant","pro_shop"],facilityNotes:{pro_shop:"Check hire availability with the pro shop."},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/balcarrick#/course/1",
+      seasons:[
+        {dateLabel:"Regular season dates not published",periods:[]},
+        {dateLabel:"December 2026 booking checks · indicative",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:35,weekend:50}]},
+      ],
+    },
+  },
+  304:{
+    county:"leitrim",jurisdiction:"ireland",routing:"Ballinamore",holes:9,
+    artwork:{url:"/course-art/ireland-ballinamore-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballinamore parkland beside the Shannon–Erne Waterway",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Ballinamore Golf Club, Creevy, for two loops.",
+    defaultTee:"white",par:70,
+    tees:[["white","men",null,69.8,127,70],["red","men",null,65.2,107,70],["white","women",null,76,130,70],["red","women",null,69.6,120,70]],
+    access:"Limited Visitor Access",visitorHeading:"9-hole parkland",
+    visitorAccess:"Book online before play. Sunday mornings are reserved for club competitions.",
+    visitorTerms:"The club does not specify the round length for its published visitor rate. Tee ratings shown are for two loops.",
+    overview:"Rolling parkland beside the Shannon–Erne Waterway, looking towards Slieve Anierin.",
+    address:"Golf Links Road, Creevy, Ballinamore, Co. Leitrim, N41 C567",
+    bookingUrl:"https://www.ballinamoregolf.club/visitors",
+    facilities:["clubhouse","bar","locker_rooms"],facilityNotes:{},
+    pubRates:{
+      source:"https://www.ballinamoregolf.club/visitors",
+      seasons:[
+        {dateLabel:"Published visitor rate",periods:[],displayPeriods:[{label:"Visitor band",weekday:25,weekend:25}]},
+        {dateLabel:"No separate rate published",periods:[]},
+      ],
+    },
+  },
+  219:{
+    county:"dublin",jurisdiction:"ireland",routing:"Ballinascorney",holes:9,
+    artwork:{url:"/course-art/ireland-ballinascorney-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballinascorney’s parkland in the Dublin foothills",position:"center 44%"},
+    ratingsSource:"https://www.ballinascorneygolfclub.com/course-guide",ratingsSourceLabel:"Club’s 2026 two-loop scorecard; additional men’s rating from the R&A.",
+    defaultTee:"blue/white",par:71,
+    tees:[["blue/white","men",5757,68.9,122,71],["red/yellow","men",null,65.9,115,71],["red/yellow","women",5171,71.7,128,73]],
+    access:"Limited Visitor Access",visitorHeading:"9-hole parkland",
+    visitorAccess:"Visitors can book after 4 pm on Tuesdays and at weekends. Book by phone or text and pay at the bar before playing.",
+    visitorTerms:"The club does not specify how many holes the published visitor rate covers. Tee ratings shown are for two loops.",
+    overview:"A nine-hole parkland course in the foothills of the Dublin Mountains.",
+    address:"Kilmashogue Lane, Rathfarnham, Dublin 16, D16 AF80",
+    bookingUrl:"tel:+353851555573",bookingLabel:"Request a tee time",
+    facilities:["clubhouse","bar","available_buggy_hire"],
+    facilityNotes:{available_buggy_hire:"Subject to availability on the day. No advance booking, club hire or trolley hire."},
+    pubRates:{
+      source:"https://www.ballinascorneygolfclub.com/green-fees",
+      seasons:[
+        {dateLabel:"2026 visitor rate",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:25,weekend:25}]},
+        {dateLabel:"No separate rate published",periods:[]},
+      ],
+    },
+  },
+  247:{
+    county:"galway",jurisdiction:"ireland",routing:"Ballinasloe",holes:18,
+    artwork:{url:"/course-art/ireland-ballinasloe-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballinasloe’s rolling parkland and water hazards",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for the full Ballinasloe routing, Rossgloss.",
+    defaultTee:"green",par:72,
+    tees:[["blue","men",null,71.4,120,72],["yellow","men",null,71.1,117,72],["green","men",null,69,116,72],["green","women",null,73.4,124,73],["red","women",null,71.3,126,73]],
+    access:"Visitors Everyday",visitorHeading:"18-hole parkland",
+    visitorAccess:"Check the public tee sheet and call ahead for weekend bookings; Sunday mornings may be reserved for members.",
+    overview:"Tree-lined doglegs and changes in elevation, with water on the 11th and 12th holes.",
+    address:"Rossgloss, Ballinasloe, Co. Galway, H53 X940",
+    bookingUrl:"https://visitors.brsgolf.com/ballinasloe#/course/1",
+    facilities:["clubhouse","bar","restaurant","driving_range","putting_green","chipping_green","short_game_area","available_buggy_hire"],facilityNotes:{},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/ballinasloe#/course/1",
+      seasons:[
+        {dateLabel:"Regular season dates not published",periods:[]},
+        {dateLabel:"December 2026 booking checks · indicative",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:40,weekend:45}]},
+      ],
+    },
+  },
+  177:{
+    county:"tipperary",jurisdiction:"ireland",routing:"Ballykisteen",holes:18,
+    artwork:{url:"/course-art/ireland-ballykisteen-v1.webp",width:1536,height:1024,alt:"Original illustration of a water-guarded hole on Ballykisteen’s parkland course",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Ballykisteen Golf Club, Limerick Junction.",
+    defaultTee:"white",par:72,
+    tees:[["blue","men",null,73.2,129,72],["white","men",null,71,130,72],["green","men",null,69.8,129,72],["red","women",null,72.3,125,72]],
+    access:"Visitors Everyday",visitorHeading:"18-hole championship parkland",
+    visitorAccess:"Use the public tee sheet to book a casual round, or call the golf shop.",
+    overview:"A Des Smyth parkland layout at Limerick Junction, with water on three sides of the sixth green.",
+    address:"Ballykisteen, Limerick Junction, Co. Tipperary, E34 VK12",
+    bookingUrl:"https://visitors.brsgolf.com/ballykisteen#/course/1",
+    facilities:["clubhouse","restaurant","bar","pro_shop","driving_range","putting_green","chipping_green","golf_lessons","accommodation"],facilityNotes:{driving_range:"Covered bays."},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/ballykisteen#/course/1",
+      seasons:[
+        {dateLabel:"Regular season dates not published",periods:[]},
+        {dateLabel:"December 2026 booking checks · indicative",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:30,weekend:40}]},
+      ],
+    },
+  },
+  314:{
+    county:"antrim",jurisdiction:"northern-ireland",routing:"Ballymena",holes:18,
+    artwork:{url:"/course-art/northern-ireland-ballymena-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballymena’s inland parkland near Broughshane",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Ballymena Golf Club, Broughshane.",
+    defaultTee:"white",par:68,
+    tees:[["white","men",null,67.8,110,68],["yellow","men",null,66.7,106,68],["red","women",null,70.6,121,71]],
+    access:"Visitors Everyday",visitorHeading:"18-hole inland parkland",
+    visitorAccess:"Book through the public visitor tee sheet, which displays prices and open times.",
+    overview:"An inland parkland course near Broughshane, with views towards Slemish.",
+    address:"128 Raceview Road, Broughshane, Ballymena, BT42 4HY",
+    bookingUrl:"https://visitors.brsgolf.com/ballymena#/course/1",
+    facilities:["clubhouse","bar","putting_green","warm_up_area"],facilityNotes:{},
+    pubRates:{
+      source:"https://visitors.brsgolf.com/ballymena#/course/1",
+      seasons:[
+        {dateLabel:"Regular season dates not published",periods:[]},
+        {dateLabel:"December 2026 weekday booking check · indicative",periods:[],displayPeriods:[{label:"Weekday booking check",weekday:30}]},
+      ],
+    },
+  },
+  436:{
+    county:"wexford",jurisdiction:"ireland",routing:"Ballymoney (Gorey)",holes:18,
+    artwork:{url:"/course-art/ireland-ballymoney-wexford-v1.webp",width:1536,height:1024,alt:"Original illustration of the Ballymoney parkland course near Gorey and Tara Hill",position:"center 44%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Ballymoney Golf Club, Gorey; white distance from the club.",
+    defaultTee:"white",par:71,
+    tees:[["white","men",6337,70.7,123,71],["yellow","men",null,68.9,125,71],["yellow","women",null,75.1,133,71],["red","women",null,71.6,123,71]],
+    access:"Visitors Everyday",visitorHeading:"18-hole parkland",
+    visitorAccess:"Use Visitor Booking on the club website. All players need their own clubs and bag.",
+    visitorTerms:"Winter play can use fewer holes or temporary greens.",
+    overview:"Mature parkland near Gorey and Courtown, with views towards Tara Hill.",
+    address:"Prospect, Gorey, Co. Wexford, Y25 DE42",
+    bookingUrl:"https://ballymoneygolfclub.ie/",
+    facilities:["clubhouse","locker_rooms"],facilityNotes:{clubhouse:"Café food served April to October."},
+    pubRates:{
+      source:"https://ballymoneygolfclub.ie/",
+      seasons:[
+        {dateLabel:"2026 visitor checks · indicative",periods:[],displayPeriods:[{label:"Weekday and weekend",weekday:28,weekend:32}]},
+        {dateLabel:"No separate published rate",periods:[]},
+      ],
+    },
+  },
+  305:{
+    "county": "limerick",
+    "jurisdiction": "ireland",
+    "routing": "Ballyneety",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-ballyneety-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Ballyneety’s parkland in County Limerick",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Ballyneety Golf Club.",
+    "defaultTee": "blue",
+    "par": 70,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        70.3,
+        131,
+        70
+      ],
+      [
+        "white",
+        "men",
+        null,
+        69,
+        128,
+        70
+      ],
+      [
+        "green",
+        "men",
+        null,
+        67.5,
+        125,
+        70
+      ],
+      [
+        "red",
+        "women",
+        null,
+        69.7,
+        119,
+        71
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland",
+    "visitorAccess": "Use Casual Booking for regular visitor tee times. Open competitions have separate fees and entry rules.",
+    "visitorTerms": "The club hosts the 2027 Junior Ryder Cup. Check visitor availability around the event.",
+    "overview": "Parkland south of Limerick city, with extensive practice and driving-range facilities.",
+    "address": "Ballyneety, Co. Limerick, V94 7W13",
+    "bookingUrl": "https://visitors.brsgolf.com/ballyneety#/course/1",
+    "facilities": [
+      "clubhouse",
+      "locker_rooms",
+      "driving_range",
+      "short_game_area",
+      "putting_green"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://visitors.brsgolf.com/ballyneety#/course/1",
+      "seasons": [
+        {
+          "dateLabel": "December 2026 booking checks · indicative",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday and weekend",
+              "weekday": [
+                40,
+                65
+              ],
+              "weekend": 50
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate published rate",
+          "periods": []
+        }
+      ]
+    }
+  },
+  220:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Beaverstown",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-beaverstown-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Beaverstown’s orchard parkland near the Rogerstown estuary",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Beaverstown Golf Club.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        72.4,
+        136,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        70.8,
+        133,
+        72
+      ],
+      [
+        "yellow",
+        "women",
+        null,
+        76.9,
+        145,
+        73
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.2,
+        129,
+        73
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.9,
+        112,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole orchard parkland",
+    "visitorAccess": "Tuesday visitor times start at 12:40. Monday Open Singles requires a WHS handicap. Book ordinary visitor rounds through the main-course tee sheet.",
+    "visitorTerms": "Overseas visitors need a current handicap certificate from their home club. Check tee-time availability around club competitions.",
+    "overview": "An orchard parkland course with a winding stream, six lakes and mature apple trees near the Rogerstown estuary.",
+    "address": "Beaverstown Road, Donabate, Co. Dublin, K36 W089",
+    "bookingUrl": "https://www.brsgolf.com/beaverstown/visitor_month.php?course_id=1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "available_buggy_hire"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.beaverstown.com/visitor-information/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "From 1 September 2026",
+          "periods": [
+            {
+              "label": "Published visitor rate",
+              "windows": [
+                [
+                  "2026-09-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 75,
+              "weekend": 100
+            }
+          ],
+          "golfIreland": {
+            "rate": [
+              45,
+              60
+            ],
+            "eligibility": "Golf Ireland members only. Weekend rate also applies on bank holidays."
+          }
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  391:{
+    "county": "meath",
+    "jurisdiction": "ireland",
+    "routing": "Bellewstown",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-bellewstown-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Bellewstown’s hilltop parkland in East Meath",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Bellewstown Golf Club.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        73.8,
+        124,
+        72
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        72.9,
+        124,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        71.4,
+        121,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        65.8,
+        113,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole hilltop parkland",
+    "visitorAccess": "Book on the public visitor tee sheet. Prices can vary by tee time.",
+    "visitorTerms": "December booking checks are examples, not standing rates.",
+    "overview": "The fairways climb Crockafotha Hill, with views towards the coast and the Mournes.",
+    "address": "Bellewstown, Drogheda, Co. Meath, A92 FY92",
+    "bookingUrl": "https://visitors.brsgolf.com/bellewstown#/course/1",
+    "facilities": [
+      "clubhouse",
+      "pro_shop",
+      "available_buggy_hire",
+      "club_hire",
+      "pull_trolley_hire",
+      "electric_trolley"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://visitors.brsgolf.com/bellewstown#/course/1",
+      "seasons": [
+        {
+          "dateLabel": "Regular season dates not published",
+          "periods": []
+        },
+        {
+          "dateLabel": "December 2026 booking checks · indicative",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday and weekend",
+              "weekday": [
+                15,
+                20
+              ],
+              "weekend": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  210:{
+    "county": "cork",
+    "jurisdiction": "ireland",
+    "routing": "Berehaven",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-berehaven-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Berehaven’s course beside Millcove, West Cork",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Berehaven Golf Club.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "green",
+        "men",
+        null,
+        68.1,
+        123,
+        71
+      ],
+      [
+        "red",
+        "women",
+        null,
+        70,
+        128,
+        74
+      ],
+      [
+        "white",
+        "men",
+        null,
+        69.9,
+        130,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole coastal parkland",
+    "visitorAccess": "Pay through the club website or at the green-fee box, and sign the guestbook. Paying does not reserve a tee time.",
+    "visitorTerms": "The 18-hole visitor fee and tee ratings are for two laps. The separate Glengarriff Golf Club rate is reciprocal, not a general Golf Ireland discount.",
+    "overview": "A compact coastal course beside Millcove, near Castletownbere on the Beara Peninsula.",
+    "address": "Millcove, Castletownbere, Co. Cork",
+    "bookingUrl": "https://berehavengolf.com/visitors/",
+    "facilities": [
+      "clubhouse"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://berehavengolf.com/visitors/",
+      "seasons": [
+        {
+          "dateLabel": "April to September",
+          "periods": [
+            {
+              "label": "Weekday and weekend · two laps",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 40,
+              "weekend": 40
+            }
+          ]
+        },
+        {
+          "dateLabel": "October to March",
+          "periods": [
+            {
+              "label": "Weekday and weekend · two laps",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": 30,
+              "weekend": 30
+            }
+          ]
+        }
+      ]
+    },
+    "bookingLabel": "Pay green fee"
+  },
+  368:{
+    "county": "cavan",
+    "jurisdiction": "ireland",
+    "routing": "Blacklion",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-blacklion-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Blacklion beside Upper Lough MacNean",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Blacklion Golf Club.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        71.3,
+        120,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        71.4,
+        115,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        65.6,
+        107,
+        68
+      ],
+      [
+        "white",
+        "women",
+        null,
+        76.5,
+        132,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole lakeside parkland",
+    "visitorAccess": "Book regular visitor tee times through the club’s visitor tee sheet. Some weekend competitions also admit visitors.",
+    "visitorTerms": "The club’s 2026 visitor fee is the same on any day and for either round length. The 18-hole card uses two loops with different tees.",
+    "overview": "An Eddie Hackett course beside Upper Lough MacNean, with several holes bringing the lake into play.",
+    "address": "Toam, Blacklion, Co. Cavan, F91 WY82",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=CBAK52-63075-24400",
+    "facilities": [
+      "clubhouse"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.blackliongolf.com/home",
+      "seasons": [
+        {
+          "dateLabel": "2026 rates",
+          "periods": [
+            {
+              "label": "Weekday and weekend · any round length",
+              "windows": [
+                [
+                  "2026-01-01",
+                  "2026-12-31"
+                ]
+              ],
+              "weekday": 30,
+              "weekend": 30
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  148:{
+    "county": "cork",
+    "jurisdiction": "ireland",
+    "routing": "Blarney",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-blarney-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of the Blarney heathland course in the Shournagh Valley",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Blarney Golf Club.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        70.9,
+        123,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        71.4,
+        127,
+        70
+      ],
+      [
+        "white",
+        "men",
+        null,
+        70.7,
+        126,
+        70
+      ],
+      [
+        "green",
+        "men",
+        null,
+        68.6,
+        123,
+        70
+      ],
+      [
+        "red",
+        "men",
+        null,
+        66,
+        114,
+        70
+      ],
+      [
+        "green",
+        "women",
+        null,
+        74.7,
+        130,
+        72
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole heathland",
+    "visitorAccess": "Choose a casual round on the public visitor tee sheet. Thursday and Friday open competitions have separate conditions.",
+    "visitorTerms": "The December booking prices are examples. The published 2026 main-season twilight started after 6 pm.",
+    "overview": "A heathland course co-designed by John Daly in the wooded Shournagh Valley outside Blarney.",
+    "address": "Tower, Blarney, Co. Cork, T23 DK50",
+    "bookingUrl": "https://visitors.brsgolf.com/blarney#/course/1",
+    "facilities": [
+      "clubhouse",
+      "restaurant",
+      "bar",
+      "pro_shop",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.blarneygolfclub.ie/visitors",
+      "seasons": [
+        {
+          "dateLabel": "20 March to 20 September · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Published visitor rate",
+              "weekday": 50,
+              "weekend": 55,
+              "twilight": [
+                40,
+                45
+              ]
+            }
+          ]
+        },
+        {
+          "dateLabel": "December 2026 booking checks · indicative",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday and weekend",
+              "weekday": 35,
+              "weekend": 40
+            }
+          ]
+        }
+      ]
+    }
+  },
+  282:{
+    "county": "carlow",
+    "jurisdiction": "ireland",
+    "routing": "Borris",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-borris-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Borris’s estate parkland in County Carlow",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Borris Golf Club.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        70,
+        124,
+        70
+      ],
+      [
+        "red",
+        "women",
+        null,
+        72.7,
+        127,
+        72
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        70.6,
+        126,
+        70
+      ],
+      [
+        "green",
+        "men",
+        null,
+        68.9,
+        122,
+        70
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.6,
+        119,
+        70
+      ],
+      [
+        "green",
+        "women",
+        null,
+        74,
+        130,
+        74
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole estate parkland",
+    "visitorAccess": "Use Casual Booking for regular visitor tee times. Open competitions have separate entry terms.",
+    "visitorTerms": "The dated weekday booking example is for 18 holes over two laps. Tee ratings shown are also for the 18-hole round.",
+    "overview": "A compact parkland course on the Borris House estate in County Carlow.",
+    "address": "Deerpark, Borris, Co. Carlow, R95 ET21",
+    "bookingUrl": "https://visitors.brsgolf.com/borris#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://visitors.brsgolf.com/borris#/course/1",
+      "seasons": [
+        {
+          "dateLabel": "Regular season dates not published",
+          "periods": []
+        },
+        {
+          "dateLabel": "December 2026 weekday booking checks · indicative",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday booking check",
+              "weekday": 30
+            }
+          ]
+        }
+      ]
+    }
+  },
+  437:{
+    "county": "wexford",
+    "jurisdiction": "ireland",
+    "routing": "Bunclody",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-bunclody-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Bunclody’s woodland golf course by the River Slaney",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Bunclody Golf Club.",
+    "defaultTee": "white",
+    "par": 72,
+    "tees": [
+      [
+        "black",
+        "men",
+        null,
+        75.2,
+        137,
+        72
+      ],
+      [
+        "white",
+        "men",
+        null,
+        73.5,
+        132,
+        72
+      ],
+      [
+        "green",
+        "men",
+        null,
+        71.7,
+        129,
+        72
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.5,
+        129,
+        72
+      ],
+      [
+        "grey",
+        "men",
+        null,
+        74.5,
+        135,
+        72
+      ],
+      [
+        "red",
+        "men",
+        null,
+        68.3,
+        118,
+        72
+      ],
+      [
+        "green",
+        "women",
+        null,
+        77.6,
+        139,
+        75
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole riverside parkland",
+    "visitorAccess": "Book regular visitor rounds via Casual Booking. Wednesday Open Singles is a separate competition.",
+    "visitorTerms": "The club booking terms do not require a handicap certificate for ordinary visitor rounds. December booking prices are examples.",
+    "overview": "Jeff Howes’ parkland course follows the River Slaney through the former Hall-Dare estate.",
+    "address": "Carrigduff, Bunclody, Co. Wexford",
+    "bookingUrl": "https://visitors.brsgolf.com/bunclody#/course/1",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "pro_shop",
+      "driving_range",
+      "available_buggy_hire",
+      "pull_trolley_hire"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.bunclodygfc.ie/bunclody-golf-club/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "Summer · 2026 rates",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Published visitor rate",
+              "weekday": [
+                50,
+                70
+              ],
+              "weekend": 80
+            }
+          ]
+        },
+        {
+          "dateLabel": "December 2026 booking checks · indicative",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday and weekend",
+              "weekday": 50,
+              "weekend": 80
+            }
+          ]
+        }
+      ]
+    }
+  },
+  264:{
+    "county": "donegal",
+    "jurisdiction": "ireland",
+    "routing": "Buncrana",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-buncrana-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Buncrana’s links course overlooking Lough Swilly",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Buncrana Golf Club.",
+    "defaultTee": "white",
+    "par": 66,
+    "tees": [
+      [
+        "red",
+        "men",
+        null,
+        62.8,
+        103,
+        66
+      ],
+      [
+        "white",
+        "men",
+        null,
+        63.6,
+        105,
+        66
+      ],
+      [
+        "red",
+        "women",
+        null,
+        67.2,
+        112,
+        70
+      ],
+      [
+        "white",
+        "women",
+        null,
+        68.7,
+        115,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole coastal links",
+    "visitorAccess": "Use the club’s visitor tee sheet. Access is subject to competition blocks and course conditions.",
+    "visitorTerms": "The club’s December tee sheet showed a weekday price from €24 but did not identify a round length for that quote. The tee ratings shown are for two laps.",
+    "overview": "A nine-hole links overlooking White Strand on the shores of Lough Swilly in Inishowen.",
+    "address": "Buncrana, Co. Donegal, F93 HA89",
+    "bookingUrl": "https://buncranagolfclub.ie/visitor-tee-sheet/",
+    "facilities": [
+      "clubhouse"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://buncranagolfclub.ie/visitor-tee-sheet/",
+      "seasons": [
+        {
+          "dateLabel": "Regular season dates not published",
+          "periods": []
+        },
+        {
+          "dateLabel": "No confirmed separate rate",
+          "periods": []
+        }
+      ]
+    }
+  },
+  367:{
+    "county": "carlow",
+    "jurisdiction": "ireland",
+    "routing": "Deerpark",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-carlow-deerpark-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Carlow’s Deerpark course, framed by mature trees and a stone boundary wall",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Deerpark Golf Club.",
+    "defaultTee": "white",
+    "par": 70,
+    "tees": [
+      [
+        "white",
+        "men",
+        null,
+        71.3,
+        126,
+        70
+      ],
+      [
+        "red",
+        "women",
+        null,
+        74.3,
+        121,
+        75
+      ],
+      [
+        "blue",
+        "men",
+        null,
+        72.8,
+        128,
+        70
+      ],
+      [
+        "green",
+        "men",
+        null,
+        65.1,
+        113,
+        70
+      ],
+      [
+        "red",
+        "men",
+        null,
+        69.3,
+        121,
+        70
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland",
+    "visitorAccess": "Choose the 18-hole Deerpark course rather than nine-hole Oak Park. The club publishes Saturday rates only for weekends; check Sunday access directly.",
+    "visitorTerms": "Visitor buggies are not permitted. Thursday open competitions are separate from regular visitor tee times.",
+    "overview": "Carlow Golf Club’s championship routing follows mature inland parkland off Dublin Road.",
+    "address": "Deerpark, Dublin Road, Carlow, Co. Carlow, R93 HX46",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=PVFBYV-50302-66906",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "driving_range",
+      "putting_green"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.carlowgolfclub.ie/green-fees.html",
+      "seasons": [
+        {
+          "dateLabel": "April to October",
+          "periods": [
+            {
+              "label": "Monday to Friday and Saturday",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": [
+                50,
+                60
+              ],
+              "weekend": 80
+            }
+          ]
+        },
+        {
+          "dateLabel": "November to March",
+          "periods": [
+            {
+              "label": "Monday to Friday and Saturday",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": [
+                30,
+                40
+              ],
+              "weekend": 60
+            }
+          ]
+        }
+      ]
+    }
+  },
+  215:{
+    "county": "dublin",
+    "jurisdiction": "ireland",
+    "routing": "Butter Mountain",
+    "holes": 18,
+    "artwork": {
+      "url": "/course-art/ireland-butter-mountain-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Butter Mountain’s golf course in the Dublin foothills",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Butter Mountain Golf Club.",
+    "defaultTee": "yellow",
+    "par": 71,
+    "tees": [
+      [
+        "blue",
+        "men",
+        null,
+        70.7,
+        122,
+        71
+      ],
+      [
+        "red",
+        "women",
+        null,
+        73.2,
+        121,
+        73
+      ],
+      [
+        "red",
+        "men",
+        null,
+        67.9,
+        113,
+        71
+      ],
+      [
+        "yellow",
+        "men",
+        null,
+        69.1,
+        120,
+        71
+      ],
+      [
+        "black",
+        "men",
+        null,
+        70.9,
+        123,
+        71
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "18-hole parkland",
+    "visitorAccess": "Book casual rounds through the public visitor tee sheet. Some Wednesday competitions have separate conditions.",
+    "visitorTerms": "The club lists a lower Wednesday price. Its separate nine-hole rate is not shown in the 18-hole rates here.",
+    "overview": "A compact parkland course in the foothills of the Dublin Mountains near Brittas.",
+    "address": "Gortlum, Brittas, Co. Dublin, D24 E653",
+    "bookingUrl": "https://visitors.brsgolf.com/buttermountain#/course/1",
+    "facilities": [
+      "available_buggy_hire",
+      "club_hire",
+      "pull_trolley_hire",
+      "golf_lessons"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://buttermountaingolf.ie/green-fees/",
+      "seasons": [
+        {
+          "dateLabel": "Standard visitor rate · season dates not stated",
+          "periods": [
+            {
+              "label": "Weekday and weekend",
+              "windows": [],
+              "yearUnstated": true,
+              "weekday": [
+                20,
+                25
+              ],
+              "weekend": 30
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
+  396:{
+    "county": "carlow",
+    "jurisdiction": "ireland",
+    "routing": "Oak Park",
+    "holes": 9,
+    "artwork": {
+      "url": "/course-art/ireland-carlow-oak-park-v1.webp",
+      "width": 1536,
+      "height": 1024,
+      "alt": "Original illustration of Carlow’s Oak Park course framed by mature oak trees",
+      "position": "center 44%"
+    },
+    "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
+    "ratingsSourceLabel": "R&A ratings for Oak Park Golf Club.",
+    "defaultTee": "white/blue",
+    "par": 70,
+    "tees": [
+      [
+        "red",
+        "women",
+        null,
+        74,
+        127,
+        74
+      ],
+      [
+        "white/blue",
+        "men",
+        null,
+        71.6,
+        126,
+        70
+      ],
+      [
+        "red",
+        "men",
+        null,
+        68.8,
+        121,
+        70
+      ],
+      [
+        "white/blue",
+        "women",
+        null,
+        76.8,
+        138,
+        76
+      ]
+    ],
+    "access": "Visitors Everyday",
+    "visitorHeading": "9-hole parkland",
+    "visitorAccess": "Select Oakpark on the club’s visitor tee sheet. Deerpark and its front and back nines are different bookings.",
+    "visitorTerms": "These are the club’s Oak Park day fees. The WHS ratings shown are for two laps.",
+    "overview": "Carlow Golf Club’s shorter parkland course, a separate routing from championship Deerpark.",
+    "address": "Deerpark, Dublin Road, Carlow, Co. Carlow, R93 HX46",
+    "bookingUrl": "https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=PVFBYV-50302-66906",
+    "facilities": [
+      "clubhouse",
+      "bar",
+      "restaurant",
+      "pro_shop",
+      "driving_range",
+      "putting_green"
+    ],
+    "facilityNotes": {},
+    "pubRates": {
+      "source": "https://www.carlowgolfclub.ie/green-fees.html",
+      "seasons": [
+        {
+          "dateLabel": "Standard day fee · season dates not stated",
+          "periods": [],
+          "displayPeriods": [
+            {
+              "label": "Weekday and weekend · Oak Park day fee",
+              "weekday": 25,
+              "weekend": 35
+            }
+          ]
+        },
+        {
+          "dateLabel": "No separate season published",
+          "periods": []
+        }
+      ]
+    }
+  },
 };
