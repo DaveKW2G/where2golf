@@ -41,7 +41,9 @@ export default function BackButton({
       // The unfiltered entry from the app router can be older than the
       // current filter snapshot. A history length is not a destination.
       if (preferPortugalSearchReturn && isPortugalSearchReturn(rememberedReturnTo)) {
-        router.replace(rememberedReturnTo);
+        // Load the saved URL itself; the router can reuse a cached, unfiltered
+        // server payload even when the requested search parameters are right.
+        window.location.replace(rememberedReturnTo);
         return;
       }
       if (window.history.length > 1) {
