@@ -2,6 +2,99 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  364:{
+    county:"armagh",jurisdiction:"northern-ireland",routing:"Portadown Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-portadown-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland fairways at Portadown Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings and club scorecard yardages.",
+    defaultTee:"white",par:70,
+    tees:[["white","men",6118,69.9,121,70],["green","men",5786,68.7,116,70],["red","men",5618,67.6,112,70],["red","women",5618,72.8,122,72],["green","women",5786,73.9,128,72]],
+    access:"Visitor tee times",visitorHeading:"Portadown Golf Club · 18-hole parkland in County Armagh.",
+    visitorAccess:"Visitors can check the club’s tee sheet and book online.",
+    overview:"Parkland near the River Bann with mature trees and a clubhouse overlooking the course.",
+    address:"192 Gilford Road, Portadown, Co. Armagh, BT63 5LF",
+    bookingUrl:"https://visitors.brsgolf.com/portadown",
+    facilities:["clubhouse","restaurant","bar","pro_shop"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.portadowngolfclub.co.uk/green-fees/",
+      seasons:[
+        {dateLabel:"Published visitor rates",coverageNote:"Twilight: £25 after 6 pm. The club does not specify how many holes are included.",periods:[
+          {label:"Visitor green fees",windows:[],yearUnstated:true,weekday:35,weekend:45},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  184:{
+    county:"cork",jurisdiction:"ireland",routing:"Fermoy Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-fermoy-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling heathland at Fermoy Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A White-tee rating and club-published distance, converted to yards.",
+    defaultTee:"white",par:70,tees:[["white","men",6089,70.3,135,70]],
+    access:"Visitor tee times",visitorHeading:"Fermoy Golf Club · 18-hole heathland above the Blackwater Valley.",
+    visitorAccess:"Visitors can book online. A formal handicap is not required if you play to the equivalent standard: 28 for men or 36 for women.",
+    overview:"Heathland on Corrin Hill, with pines, gorse and rising approaches.",
+    address:"Corrin Hill, Cullenagh, Fermoy, Co. Cork",
+    bookingUrl:"https://www.brsgolf.com/fermoy/visitor_home.php",
+    facilities:["clubhouse","restaurant","bar","pro_shop","putting_green"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://fermoygolfclub.ie/green-fees/",
+      seasons:[
+        {dateLabel:"2026 rates",coverageNote:"The club lists €80 for overseas visitors who are not Golf Ireland members.",periods:[
+          {label:"2026 visitor green fees",windows:[["2026-01-01","2026-12-31"]],weekday:30,weekend:40},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  332:{
+    county:"antrim",jurisdiction:"northern-ireland",routing:"Balmoral Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-balmoral-v1.webp",width:876,height:584,
+      alt:"Illustration of tree-lined fairways at Balmoral Golf Club in south Belfast",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"WHS rating and slope, with yardage from the club scorecard.",
+    defaultTee:"white",par:69,tees:[["white","men",6227,70.5,120,69]],
+    access:"Visitor tee times",visitorHeading:"Balmoral Golf Club · 18-hole parkland in south Belfast.",
+    visitorAccess:"Check the club’s tee sheet for visitor availability.",
+    overview:"Leafy suburban parkland in south Belfast.",
+    address:"518 Lisburn Road, Belfast, BT9 6GX",
+    bookingUrl:"https://visitors.brsgolf.com/balmoral",
+    facilities:["clubhouse","restaurant","bar","pro_shop","golf_lessons","club_hire","pull_trolley_hire","available_buggy_hire"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.balmoralgolf.com/visitors/green-fees/",
+      seasons:[
+        {dateLabel:"Summer",coverageNote:"The club lists a Monday offer from £30.",periods:[
+          {label:"Tue–Fri and Sat–Sun",windows:[],yearUnstated:true,weekday:40,weekend:50},
+        ]},
+        {dateLabel:"No separate off-season tariff confirmed",periods:[]},
+      ],
+    },
+  },
+  324:{
+    county:"antrim",jurisdiction:"northern-ireland",routing:"Dunmurry Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-dunmurry-v1.webp",width:876,height:584,
+      alt:"Illustration of the tree-lined parkland at Dunmurry Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.dunmurrygolfclub.com/the-course",ratingsSourceLabel:"Club-published course ratings, slopes and scorecard distances.",
+    defaultTee:"white",par:70,tees:[["white","men",6035,69.7,125,70],["green","men",5723,68.6,123,70],["red","women",5429,71.9,125,71],["green","women",5723,74.1,128,71]],
+    access:"Visitor tee times",visitorHeading:"Dunmurry Golf Club · 18-hole parkland southwest of Belfast.",
+    visitorAccess:"Check the club’s tee sheet for visitor availability.",
+    overview:"Parkland with tree-lined fairways and well-protected greens.",
+    address:"91 Dunmurry Lane, Dunmurry, Belfast, BT17 9JS",
+    bookingUrl:"https://visitors.brsgolf.com/dunmurry",
+    facilities:["clubhouse","restaurant","bar"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://www.dunmurrygolfclub.com/greenfees",
+      seasons:[
+        {dateLabel:"2026 rates",periods:[],displayPeriods:[{label:"2026 summer visitor rates",weekday:80,weekend:[80,90]}]},
+        {dateLabel:"1 November 2026 to 31 March 2027",coverageNote:"Saturday visitors from 3 pm. Winter twilight: £25 Mon–Fri and £30 Sun.",periods:[
+          {label:"Winter visitor rates",windows:[["2026-11-01","2027-03-31"]],weekday:35,weekend:[35,40],twilight:[25,30]},
+        ]},
+      ],
+    },
+  },
   419:{
     county:"tyrone",jurisdiction:"northern-ireland",routing:"Fintona Golf Club",holes:9,
     artwork:{url:"/course-art/ireland-fintona-v1.webp",width:876,height:584,
