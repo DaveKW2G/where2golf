@@ -2,6 +2,55 @@ import type { IrelandVisitorProfile } from "./ireland-visitor-profiles";
 
 // Only public, release-checked profiles belong here. Private trials and evidence stay out.
 export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfile>> = {
+  181:{
+    county:"cork",jurisdiction:"ireland",routing:"Muskerry Golf Club · MacKenzie course",holes:18,
+    artwork:{url:"/course-art/ireland-muskerry-v1.webp",width:876,height:584,
+      alt:"Illustration of the rolling parkland and Lee valley near Muskerry Golf Club",position:"center 48%"},
+    ratingsSource:"https://www.muskerrygolfclub.com/scorecards.html",ratingsSourceLabel:"MacKenzie scorecard distances and R&A course and slope ratings.",
+    defaultTee:"white",par:71,
+    tees:[["blue","men",6342,72.4,130,71],["white","men",6024,70.8,128,71],
+      ["red","men",5519,68.7,126,71],["white","women",5897,76.1,136,75],["red","women",5519,74.1,133,75]],
+    access:"Visitor tee times",
+    visitorHeading:"Muskerry Golf Club · 18-hole parkland in the Lee Valley.",
+    visitorAccess:"Check the club’s tee sheet for visitor availability and the routing in play.",
+    overview:"Parkland near Carrigrohane with rolling fairways overlooking the Lee Valley. Tee ratings shown are for the MacKenzie course; the club also uses the Bruen routing.",
+    address:"Dromasmole, Carrigrohane, Co. Cork, T12 CH50",
+    bookingUrl:"https://clubnet.golfgraffix.com/Booking/visitors/visitors_booking.html?clubid=D4YLBF-42613-42579",
+    facilities:["clubhouse","restaurant","bar","pro_shop","golf_lessons","short_game_area"],
+    facilityNotes:{short_game_area:"The club lists a wedge zone and MacKenzie short-game zone."},
+    pubRates:{
+      source:"https://www.muskerrygolfclub.com/green-fees.html",
+      seasons:[
+        {dateLabel:"2026/27 rates",periods:[
+          {label:"Summer visitor green fees",windows:[],yearUnstated:true,weekday:63,weekend:78},
+        ]},
+        {dateLabel:"2026/27 rates",periods:[
+          {label:"Winter visitor green fees",windows:[],yearUnstated:true,weekday:48,weekend:58},
+        ]},
+      ],
+    },
+  },
+  414:{
+    county:"tipperary",jurisdiction:"ireland",routing:"Roscrea Golf Club",holes:18,
+    artwork:{url:"/course-art/ireland-roscrea-v1.webp",width:876,height:584,
+      alt:"Illustration of the mature parkland fairways and distant hills at Roscrea",position:"center 48%"},
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for the full 18-hole layout, not the shorter winter combinations.",
+    defaultTee:"white",par:71,
+    tees:[["white","men",null,71.1,123,71],["green","men",null,69.7,121,71],
+      ["red","men",null,65.9,113,71],["green","women",null,75.1,127,72],["red","women",null,71.5,124,72]],
+    access:"Visitor tee times",
+    visitorHeading:"Roscrea Golf Club · 18-hole parkland in north Tipperary.",
+    visitorAccess:"Book a visitor tee time online and check the routing in play.",
+    overview:"A mature parkland course at Derryvale, on the western side of the Slieve Bloom Mountains.",
+    address:"Derryvale, Roscrea, Co. Tipperary, E53 ED65",
+    bookingUrl:"https://visitors.brsgolf.com/roscrea#/course/1",
+    facilities:["clubhouse","restaurant","bar","locker_rooms","putting_green"],
+    facilityNotes:{},
+    pubRates:{
+      source:"https://tipperary.com/see-and-do-listing/roscrea-golf-club/",
+      standard:{year:2026,weekday:35,weekend:40},
+    },
+  },
   105:{
     county:"galway",jurisdiction:"ireland",routing:"Championship Links",holes:18,
     artwork:{url:"/course-art/ireland-connemara-championship-v1.webp",width:1536,height:1024,
