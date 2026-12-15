@@ -980,7 +980,7 @@ export default async function CoursePage({
           {isPortugal ? (
             <>
               <div className="px-5 pt-5 lg:px-8">
-                <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
+                <BackButton fallbackHref={fallbackHref} courseId={course.id} preferPortugalSearchReturn className="text-sm font-semibold text-emerald-800">← Back</BackButton>
               </div>
               <PortugalCourseProfile closed={portugalClosed} priceDate={new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Lisbon", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date())} profile={portugalProfile} key={course.id} id={course.id} name={course.course_name} town={course.town} region={regionName} holes={course.holes} access={portugalClosed ? PORTUGAL_CLOSED_LABEL : accessLabel} season={portugalClosed ? "" : course.season} type={course.course_type} price={course.price_range} distance={distanceBadge}/>
             </>

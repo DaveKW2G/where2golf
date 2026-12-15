@@ -8,13 +8,29 @@ type BackButtonProps = {
   fallbackHref: string;
   courseId: number;
   className?: string;
+  preferPortugalSearchReturn?: boolean;
   children: ReactNode;
 };
+
+function isPortugalSearchReturn(href: string) {
+  try {
+    const target = new URL(href, window.location.origin);
+    if (target.origin !== window.location.origin || !target.search) return false;
+    return target.pathname === "/golf-courses-algarve" ||
+      (target.pathname === "/results" &&
+        target.searchParams.get("country")?.trim().toLowerCase() === "portugal" &&
+        target.searchParams.get("source") !== "planner" &&
+        target.searchParams.get("planner") !== "true");
+  } catch {
+    return false;
+  }
+}
 
 export default function BackButton({
   fallbackHref,
   courseId,
   className,
+  preferPortugalSearchReturn = false,
   children,
 }: BackButtonProps) {
   const router = useRouter();
@@ -22,6 +38,12 @@ export default function BackButton({
   function handleClick() {
     const rememberedReturnTo = consumeCourseReturnTo(courseId);
     if (rememberedReturnTo) {
+      // The unfiltered entry from the app router can be older than the
+      // current filter snapshot. A history length is not a destination.
+      if (preferPortugalSearchReturn && isPortugalSearchReturn(rememberedReturnTo)) {
+        router.replace(rememberedReturnTo);
+        return;
+      }
       if (window.history.length > 1) {
         router.back();
       } else {

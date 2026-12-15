@@ -38,7 +38,8 @@ type Props = {
 export default function CountyCourseExplorer({ courses, countyName, source, initialCenter, showCounty = false, pricingFocus = false, townExample = "Limerick", hideCourseType = false, allowedPriceBands, initialOrigin, initialRadiusKm, originName = "", groups, countryName = 'Ireland', countryQuery = 'ireland', regionLabel = 'County', baseLocations = [], pricingNotice, travelOptions, initialTravelMonth = "", initialQueryString, compactMobile = false }: Props) {
   const isIrelandExplorer = countryQuery === 'ireland'
   const monthOptions = travelOptions ?? (isIrelandExplorer ? travelMonths() : undefined)
-  const [initialMonthLoaded, setInitialMonthLoaded] = useState(!isIrelandExplorer)
+  const restorePortugalSearchOnMount = source === "portugal/algarve"
+  const [initialMonthLoaded, setInitialMonthLoaded] = useState(!isIrelandExplorer && !restorePortugalSearchOnMount)
   const [initialQuery] = useState(() => {
     const params = new URLSearchParams(initialQueryString ?? (typeof window === 'undefined' ? '' : window.location.search))
     const queryFilters: Filters = {
@@ -212,6 +213,12 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       setBusy(false)
     }
 
+    // When the app restores a cached Algarve page, the browser URL can
+    // already contain the filters even if the cached server props do not.
+    if (restorePortugalSearchOnMount) {
+      restoreFromUrl()
+      setInitialMonthLoaded(true)
+    }
     window.addEventListener('popstate', restoreFromUrl)
     return () => window.removeEventListener('popstate', restoreFromUrl)
     // These route-level defaults stay fixed for this mounted explorer.
