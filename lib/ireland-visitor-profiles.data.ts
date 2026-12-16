@@ -603,7 +603,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     access:"Visitors Everyday",
     visitorHeading:"Kilkeel · 18-hole parkland in Mourne Park.",
     visitorAccess:"Visitors can book online around club fixtures.",
-    visitorTerms:"The winter layout can be shorter. Check the course in play when booking.",
+    visitorTerms:"The club’s published twilight rate starts three hours before sunset. The winter layout can be shorter.",
     overview:"Eddie Hackett’s parkland course sits beneath the Mourne Mountains, with mature trees and glimpses of Carlingford Lough.",
     address:"Kilkeel Golf Club, Mourne Park, Kilkeel, Co. Down, BT34 4LB",
     bookingUrl:"https://visitors.brsgolf.com/kilkeel#/course/1",
@@ -612,7 +612,10 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://visitors.brsgolf.com/kilkeel#/course/1",
       seasons:[
-        {dateLabel:"",coverageNote:"Check with the club for main-season visitor rates.",periods:[],golfIreland:{byEnquiry:true,eligibility:""}},
+        {dateLabel:"Published visitor rates · 2024",periods:[
+          {label:"Standard visitor rate",windows:[],yearUnstated:true,weekday:35,weekend:50},
+          {label:"Twilight",windows:[],yearUnstated:true,twilight:[25,35]},
+        ],golfIreland:{byEnquiry:true,eligibility:""}},
         {dateLabel:"December to March",periods:[
           {label:"18 holes",windows:[["2026-12-16","2027-03-31"]],weekday:30,weekend:35},
         ]},
