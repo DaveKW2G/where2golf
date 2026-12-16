@@ -310,7 +310,7 @@ export default function IrelandCourseFees({id, month, seasonNotes, storedDiscoun
       })}
     </div>
     {(!any && !hasDisplayRates && !usesDisplayStandard && !data.examples.length && !data.extras.length) && <p className="mt-2 text-sm text-slate-700">Check the club directly for current visitor rates.</p>}
-    {any && !verifiedSeasons?.[0]?.dateLabel.match(/^All year.*18 holes/i) && <p className="mt-2 text-xs text-slate-700">Winter layouts can vary. Check with the club for the number of holes open on your date.</p>}
+    {any && id!==103 && !verifiedSeasons?.[0]?.dateLabel.match(/^All year.*18 holes/i) && <p className="mt-2 text-xs text-slate-700">Winter layouts can vary. Check with the club for the number of holes open on your date.</p>}
   </>}
   <GolfIrelandDiscount rates={golfIreland} storedDiscount={storedDiscount}/>
  </section>;

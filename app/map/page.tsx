@@ -2,7 +2,7 @@ import { handicapMaxForSearch } from '../../lib/st-annes-handicap'
 import { irelandVisitorClosure } from "@/lib/ireland-course-calendar";
 import { IrelandRateTypeFrom } from "@/lib/ireland-rate-filter";
 import { irelandSearchRate } from "@/lib/ireland-search-rate";
-import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
+import { courseDiscoveryFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { travelMonth } from '@/lib/portugal-travel-month'
 import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
@@ -117,7 +117,7 @@ export default async function MapPage({
 
   const isWeekendToday = localWeekday === 'Sat' || localWeekday === 'Sun'
 
-  let query = supabase.from('courses').select('*').not('id', 'in', courseAliasFilter)
+  let query = supabase.from('courses').select('*').not('id', 'in', courseDiscoveryFilter)
 
   if (selectedCountry) {
     query = query.ilike('country', selectedCountry)

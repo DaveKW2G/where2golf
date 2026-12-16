@@ -8,7 +8,7 @@ import IrelandCourseFees, { hasIrelandCoursePricing, irelandSupplementaryRateNot
 import IrelandCourseArt from "@/components/IrelandCourseArt";
 import { irelandCardSummary } from "@/lib/ireland-card-summary";
 import { travelMonth } from "@/lib/portugal-travel-month";
-import { courseAliasFilter } from "@/lib/course-aliases";
+import { courseDiscoveryFilter, isClosedGolfCourse } from "@/lib/course-aliases";
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import Script from "next/script";
@@ -248,6 +248,15 @@ export async function generateMetadata({
         index: false,
         follow: false,
       },
+    };
+  }
+
+  if (isClosedGolfCourse(data.id)) {
+    return {
+      metadataBase: new URL(siteUrl),
+      title: `${data.course_name} | Closed | GuestPlayGolf`,
+      description: `${data.course_name} is no longer operating as a golf course. Find other visitor courses near ${data.town}.`,
+      alternates: { canonical: `${siteUrl}/courses/${data.id}` },
     };
   }
 
@@ -729,6 +738,24 @@ export default async function CoursePage({
   }
 
   const course = data as Course;
+  if (isClosedGolfCourse(course.id)) {
+    const alternatives = "/results?country=ireland&region=Tipperary";
+    return (
+      <main className="min-h-screen bg-stone-100 px-4 py-6">
+        <article className="mx-auto max-w-[720px] space-y-4 rounded-[28px] bg-white p-6 shadow-sm">
+          <BackButton fallbackHref={alternatives} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
+          <div>
+            <p className="text-sm text-slate-600">{course.town}, {course.region}</p>
+            <h1 className="mt-1 text-2xl font-semibold text-slate-900">{course.course_name}</h1>
+          </div>
+          <p className="rounded-xl bg-amber-50 p-3 font-semibold text-amber-950">Closed</p>
+          <p className="text-sm text-slate-700">Slievenamon is no longer operating as a golf course.</p>
+          <Link href={alternatives} className="inline-block text-sm font-semibold text-emerald-800">Find other golf courses in Tipperary →</Link>
+        </article>
+      </main>
+    );
+  }
+
   const country = course.country || "Switzerland";
   const isIreland = country === "Ireland";
   const isPortugal = country === "Portugal";
@@ -809,7 +836,7 @@ export default async function CoursePage({
       .select(
         "id, course_name, country, town, region, holes, independent_guest_days, season, price_range, course_type, course_image, handicap_required, max_handicap, latitude, longitude",
       )
-      .not("id", "in", courseAliasFilter)
+      .not("id", "in", courseDiscoveryFilter)
       .neq("id", course.id)
       .not("latitude", "is", null)
       .not("longitude", "is", null)
@@ -906,13 +933,14 @@ export default async function CoursePage({
         : "Handicap Not Specified";
 
   const closure = isIreland ? irelandVisitorClosure(course.id, irelandTravelMonth) : null;
+  const pendingReopening = Boolean(closure && verifiedVisitor?.pendingReopening);
   const oldHead = isIreland && course.id === 103;
   const doonbeg = isIreland && course.id === 99;
   const rcd = course.id === 112 && irelandCollection?.jurisdiction === "northern-ireland";
   const rosslareOld = isIreland && course.id === 201 && Boolean(irelandCollection);
   const visitorPilot = doonbeg || rcd || rosslareOld || Boolean(verifiedVisitor);
   const accessLabel = closure
-    ? (doonbeg || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
+    ? verifiedVisitor?.pendingReopening?.notice ? "Redevelopment closure" : (doonbeg || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through)
     : oldHead ? "Seasonal visitor access"
     : getAccessLabel(course.independent_guest_days, country);
 
@@ -1124,7 +1152,7 @@ export default async function CoursePage({
               </Link>}
             </div>
 
-            {isIreland && <IrelandCourseFees id={course.id} month={irelandTravelMonth} storedDiscount={golfIrelandDiscountText} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
+            {isIreland && !pendingReopening && <IrelandCourseFees id={course.id} month={irelandTravelMonth} storedDiscount={golfIrelandDiscountText} seasonNotes={doonbeg ? ["Visitor season starts 27 March 2027.", "Reduced visitor schedule 1 November 2026 to 26 March 2027."] : rosslareOld ? ["April to October · 2027 tariff", "November to March · 2027 tariff"] : undefined} />}
             {isIreland && <Link href={priceGuideHref} className="mx-5 mb-4 inline-block text-sm font-semibold text-emerald-700 hover:text-emerald-900 lg:col-span-2 lg:mx-8">Price bands →</Link>}
             {doonbeg && <CourseFacilities known={doonbegAmenities}
               notes={{driving_range:"Closed through 1 May 2027.",putting_green:"Check availability during range works.",chipping_area:"Check availability during range works.",practice_bunker:"Check availability during range works.",buggy_hire:"Advance approval and medical certificate required. A caddie drives.",caddies:"Reserve in advance.",forecaddies:"Reserve in advance. Minimum three players.",golf_lessons:"Private and group lessons."}} />}
@@ -1185,8 +1213,8 @@ export default async function CoursePage({
             <div className="grid min-w-0 lg:col-span-2 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
               <aside className="order-1 border-b border-slate-200 px-5 py-5 lg:col-start-2 lg:row-start-1 lg:border-b-0 lg:border-l lg:px-6 lg:py-6">
                 <div className="lg:sticky lg:top-6">
-                  {isIreland && closure?.full && (irelandTravelMonth || verifiedVisitor) ? (
-                    <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">Closed to visitors {irelandTravelMonth ? "in your selected month" : "at the moment"}. Choose another month to plan a round here.</p>
+                  {isIreland && (pendingReopening || (closure?.full && (irelandTravelMonth || verifiedVisitor))) ? (
+                    <p className="rounded-2xl bg-amber-50 p-4 text-sm font-medium text-amber-950">{verifiedVisitor?.pendingReopening?.notice ?? <>Closed to visitors {irelandTravelMonth ? "in your selected month" : "at the moment"}. Choose another month to plan a round here.</>}</p>
                   ) : isIreland || (isPortugal && !portugalClosed) ? (
                     <CourseAddToTripButton
                       compact={visitorPilot}
@@ -1545,7 +1573,7 @@ export default async function CoursePage({
       </div>
 
       <CourseCTAButtons
-        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : verifiedVisitor && !closure?.full ? verifiedVisitor.bookingUrl : null}
+        bookingUrl={isPortugal && !portugalClosed ? portugalProfile?.bookingUrl : doonbeg && !closure?.full ? doonbegBooking : rcd ? rcdEnquiry : rosslareOld ? rosslareOldBooking : verifiedVisitor && !closure?.full && !pendingReopening ? verifiedVisitor.bookingUrl : null}
         bookingLabel={rcd ? "Request a tee time" : verifiedVisitor?.bookingLabel}
         websiteUrl={websiteUrl}
         phoneNumber={course.phone_number}

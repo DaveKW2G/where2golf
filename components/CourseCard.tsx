@@ -238,7 +238,7 @@ export default function CourseCard({
   const closure = isIreland ? irelandVisitorClosure(id, irelandTravelMonth) : null
   const verifiedVisitor = isIreland ? irelandVerifiedVisitorProfile(id,region??null) : null;
   const accessLabel = portugalClosed ? PORTUGAL_CLOSED_LABEL
-    : closure ? ((id===99 || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through))
+    : closure ? (verifiedVisitor?.pendingReopening?.notice ? "Redevelopment closure" : (id===99 || verifiedVisitor) && !closure.full ? "Partial month closure" : "Closed through " + irelandClosureDate(closure.through))
     : isIreland && id === 103 ? "Seasonal visitor access"
     : getAccessLabel(independent_guest_days, isIreland || isPortugal)
 
@@ -412,7 +412,7 @@ export default function CourseCard({
               {!portugalClosed && !closure && getSingleParam(searchParams?.today) === 'true' && isLikelyOpenToday(independent_guest_days) && <span className="rounded-full bg-green-700 px-2.5 py-1 text-[11px] font-semibold text-white">Likely Open Today</span>}
             </div>
             {irelandSelectedRate && <p className="pt-1 text-sm font-semibold text-emerald-950">{irelandSelectedRate.label}: {irelandSelectedRate.band}{irelandSelectedRate.period ? <span className="block text-xs font-normal text-slate-600">{irelandSelectedRate.period}</span> : null}</p>}
-            {isIreland && irelandTravelMonth && !irelandSelectedRate && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.indicative ? "indicative winter rate" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
+            {isIreland && irelandTravelMonth && !irelandSelectedRate && <p className="text-xs text-slate-600">{travelMonthLabel(irelandTravelMonth)} · {closure?.full ? "closed to visitors" : closure ? verifiedVisitor?.pendingReopening?.notice ? "check closure dates" : "open for part of the month" : irelandPrice?.closed ? "check closure dates" : irelandPrice?.indicative ? "indicative winter rate" : irelandPrice?.dated ? "dated quotes" : irelandPrice?.band ? irelandPrice.limited ? "check dates" : "published rates" : "rates not confirmed"}</p>}
             {!portugalClosed && portugalTravel && (
               <p className="text-xs text-slate-500">{travelPrice
                 ? [travelMonthLabel(portugalTravel.month), travelPriceNote[travelPrice.basis]].filter(Boolean).join(" · ")

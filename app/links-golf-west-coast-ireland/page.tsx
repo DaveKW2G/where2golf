@@ -1,5 +1,5 @@
 import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
-import { courseAliasFilter } from "@/lib/course-aliases";
+import { courseDiscoveryFilter } from "@/lib/course-aliases";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import CountyCourseExplorer from "@/components/CountyCourseExplorer";
 import GolfTripPlannerAside from "@/components/GolfTripPlannerAside";
@@ -41,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { count } = await supabase
     .from("courses")
     .select("id", { count: "exact", head: true })
-    .not("id", "in", courseAliasFilter)
+    .not("id", "in", courseDiscoveryFilter)
     .ilike("country", "Ireland")
     .ilike("course_type", "%Links%")
     .in("region", westCoastCounties);

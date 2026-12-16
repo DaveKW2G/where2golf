@@ -18,6 +18,13 @@ export const courseAliasRedirects = Object.entries(irelandCourseAliases).map(
 // A PostgREST IN-list, used with .not('id', 'in', ...) before limits and counts.
 export const courseAliasFilter = `(${Object.keys(irelandCourseAliases).join(",")})`;
 
+const closedGolfCourseIds = new Set([415]); // Slievenamon: course closed, land marketed as agriculture.
+export const courseDiscoveryFilter = `(${[...Object.keys(irelandCourseAliases), ...closedGolfCourseIds].join(",")})`;
+
+export function isClosedGolfCourse(courseId: number) {
+  return closedGolfCourseIds.has(courseId);
+}
+
 export function canonicalCourseId(courseId: number) {
   return irelandCourseAliases[courseId as keyof typeof irelandCourseAliases] ?? courseId;
 }

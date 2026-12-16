@@ -1,9 +1,14 @@
-const ST_ANNES_ID = 119;
-const PUBLISHED_LIMITS = "28 men / 36 women";
+const VERIFIED_SPLIT_LIMITS: Readonly<Record<number, string>> = {
+  119: "28 men / 36 women",
+  236: "28 men / 36 women",
+  238: "28 men / 36 women",
+  103: "24 men / 36 women",
+};
 
 export function stAnnesHandicapLabel(courseId: number, stored: unknown) {
-  return courseId === ST_ANNES_ID && stored === PUBLISHED_LIMITS
-    ? PUBLISHED_LIMITS
+  const published = VERIFIED_SPLIT_LIMITS[courseId];
+  return published && stored === published
+    ? published
     : null;
 }
 

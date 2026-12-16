@@ -1,5 +1,5 @@
 import IrelandGuideDisclosure from "@/components/IrelandGuideDisclosure";
-import { courseAliasFilter } from "@/lib/course-aliases";
+import { courseDiscoveryFilter } from "@/lib/course-aliases";
 import Breadcrumbs from "@/components/Breadcrumbs";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { count } = await supabase
     .from("courses")
     .select("id", { count: "exact", head: true })
-    .not("id", "in", courseAliasFilter)
+    .not("id", "in", courseDiscoveryFilter)
     .ilike("country", "Ireland")
     .ilike("course_type", "%Links%");
 

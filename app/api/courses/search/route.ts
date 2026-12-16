@@ -1,4 +1,4 @@
-import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
+import { courseDiscoveryFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
@@ -63,7 +63,7 @@ export async function GET(request: Request) {
       .select(
         'id, course_name, town, region, holes, independent_guest_days, price_range, course_type, course_image, latitude, longitude, max_handicap',
       )
-      .not("id", "in", courseAliasFilter)
+      .not("id", "in", courseDiscoveryFilter)
       .order('course_name', { ascending: true })
       .range(0, 499)
 

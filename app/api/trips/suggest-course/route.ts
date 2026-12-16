@@ -1,4 +1,4 @@
-import { canonicalCourseId } from "@/lib/course-aliases";
+import { canonicalCourseId, isClosedGolfCourse } from "@/lib/course-aliases";
 import { NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
 
@@ -40,6 +40,10 @@ export async function POST(request: Request) {
         { error: 'Trip, course and participant are required' },
         { status: 400 },
       )
+    }
+
+    if (isClosedGolfCourse(courseId)) {
+      return NextResponse.json({ error: 'This golf course is closed.' }, { status: 422 })
     }
 
     const { data: tripRows, error: tripError } = await supabase

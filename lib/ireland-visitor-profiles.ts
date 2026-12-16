@@ -27,7 +27,7 @@ type VerifiedTariff = {source:string} & (
   | {seasons:readonly [main:Season, off:Season];standard?:never}
   | {standard:StandardTariff;seasons?:never}
 );
-type NamedTee = readonly [tee:string,gender:"men"|"women",yards:number|null,rating:number,slope:number,par:number];
+type NamedTee = readonly [tee:string,gender:"men"|"women",yards:number|null,rating:number|null,slope:number|null,par:number];
 type Jurisdiction = "ireland" | "northern-ireland";
 export type IrelandVisitorProfile = {
   county:string;
@@ -50,6 +50,7 @@ export type IrelandVisitorProfile = {
   bookingUrl?:string;
   bookingLabel?:string;
   closures?:readonly Window[]; // Sourced closed dates only; the two bounds are inclusive.
+  pendingReopening?:{from:string;notice:string}; // The course is unavailable for booking until the club confirms a reopening date.
   facilities:readonly string[];
   facilityNotes:Record<string,string>;
   pubRates?:VerifiedTariff;
@@ -121,7 +122,10 @@ export function irelandVerifiedCalendarRows(id:number) {
       return [entry];
     })
   )))??[];
-  return [...publishedRows,...closedRows];
+  const pendingClosure=profile.pendingReopening;
+  const openEndedClosure=pendingClosure ? days.map(
+    (day):VerifiedIrelandCalendarRow=>[day,currency,0,0,pendingClosure.from,"",0,0,0,"c"]) : [];
+  return [...publishedRows,...closedRows,...openEndedClosure];
 }
 
 export function irelandVerifiedFeeSections(id:number) {

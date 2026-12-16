@@ -3,7 +3,7 @@ import IrelandResultRates from "@/components/IrelandRateControls";
 import { IrelandRateTypeFrom } from "@/lib/ireland-rate-filter";
 import { irelandSearchRate } from "@/lib/ireland-search-rate";
 import { irelandVisitorClosure } from "@/lib/ireland-course-calendar";
-import { courseAliasFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
+import { courseDiscoveryFilter, courseIdForAliasSearch } from "@/lib/course-aliases";
 import { getPortugalSearchPrices } from '@/lib/portugal-search-data'
 import { isPortugalCourseClosed } from '@/lib/portugal-visitor-info'
 import type { Metadata } from "next"
@@ -259,7 +259,7 @@ export default async function ResultsPage({ searchParams }: ResultsPageProps) {
     .select(
       "id, country, course_name, town, region, holes, independent_guest_days, season, price_range, course_image, latitude, longitude, handicap_required, max_handicap, search_text, course_type"
     )
-    .not("id", "in", courseAliasFilter)
+    .not("id", "in", courseDiscoveryFilter)
 
   if (selectedCountry) {
     query = query.ilike("country", selectedCountry)
