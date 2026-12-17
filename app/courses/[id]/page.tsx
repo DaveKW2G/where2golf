@@ -1,3 +1,4 @@
+import { hasIrelandStayAndPlay } from "@/lib/ireland-stay-and-play";
 import { irelandVerifiedVisitorProfile } from "@/lib/ireland-visitor-profiles";
 import { rosslareOldFacilities, rosslareOldBooking } from "@/lib/rosslare-old-visitor";
 import { rcdAmenities, rcdEnquiry } from "@/lib/royal-county-down-visitor";
@@ -766,6 +767,7 @@ export default async function CoursePage({
   }
   const irelandInfo = isIreland ? irelandCardSummary(course.id) : null;
   const irelandCollection = isIreland ? irelandCourseCollection(course.id, course.region) : null;
+  const stayAndPlay = isIreland && hasIrelandStayAndPlay(course.id);
   const portugalClosed = isPortugal && isPortugalCourseClosed(course.season);
   let portugalProfile: Profile | null = null;
   if (isPortugal) {
@@ -1018,7 +1020,7 @@ export default async function CoursePage({
               <div className="px-5 pt-5 lg:px-8">
                 <BackButton fallbackHref={fallbackHref} courseId={course.id} className="text-sm font-semibold text-emerald-800">← Back</BackButton>
               </div>
-              <PortugalCourseProfile collection={irelandCollection} closed={false} priceDate=""
+              <PortugalCourseProfile collection={irelandCollection} stayAndPlay={stayAndPlay} closed={false} priceDate=""
                 profile={{ artworkUrl: null, bookingUrl: null, tees: irelandCollection.tees, amenities: [], fees: [] }}
                 id={course.id} name={course.course_name} town={course.town} region={regionName}
                 holes={course.holes} access={accessLabel} season="" type={course.course_type} distance={distanceBadge} />
@@ -1121,6 +1123,12 @@ export default async function CoursePage({
                     {!rosslareOld && !verifiedVisitor && shouldShowIrelandHandicap(course.max_handicap) && (
                       <span className="rounded-full bg-blue-100 px-3 py-1 text-[12px] font-medium text-blue-800">
                         Max Handicap {course.max_handicap}
+                      </span>
+                    )}
+
+                    {stayAndPlay && !irelandCollection && (
+                      <span className="rounded-full bg-emerald-100 px-3 py-1 text-[12px] font-medium text-emerald-800">
+                        Stay &amp; Play
                       </span>
                     )}
                   </>
