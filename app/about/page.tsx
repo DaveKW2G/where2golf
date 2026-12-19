@@ -48,30 +48,16 @@ export default function AboutPage() {
             </h1>
 
             <p className="mt-5 text-[17px] leading-7 text-emerald-50/95 lg:max-w-[720px] lg:text-[19px]">
-              Golf isn&apos;t easy. Finding where to play should be.
+              My name is Dave. I am an ordinary guy with a golfing obsession.
             </p>
 
             <p className="mt-4 text-[15px] leading-7 text-white/85 lg:max-w-[720px] lg:text-[16px]">
-              GuestPlayGolf helps visiting golfers and independent guests find
-              courses they can play, compare practical access information and
-              plan better golf trips.
+              I built GuestPlayGolf because I kept running into the same question
+              when planning a golf trip: where can I actually play as a visitor?
+              Finding courses was easy. Finding out when they welcomed visitors,
+              what a round might cost and whether I needed a handicap took much
+              longer. I wanted one place to compare those details before booking.
             </p>
-
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Link
-                href="/ireland/planner"
-                className="rounded-full bg-white px-5 py-3 text-sm font-semibold text-emerald-950 no-underline transition hover:bg-emerald-50"
-              >
-                Open Free Golf Trip Planner →
-              </Link>
-
-              <Link
-                href="/ireland"
-                className="rounded-full bg-white/10 px-5 py-3 text-sm font-semibold text-white no-underline ring-1 ring-white/20 transition hover:bg-white/15"
-              >
-                Explore Ireland →
-              </Link>
-            </div>
           </div>
         </div>
       </section>
@@ -86,18 +72,6 @@ export default function AboutPage() {
             <h2 className="mt-1 text-[22px] font-semibold text-slate-900 lg:text-[26px]">
               Built from the frustration of planning golf trips
             </h2>
-
-            <p className="mt-4 text-sm leading-7 text-slate-700">
-              GuestPlayGolf was thought up after planning many golf trips and
-              repeatedly running into the same problem: there was no simple tool
-              that clearly showed where visiting golfers could actually play.
-            </p>
-
-            <p className="mt-4 text-sm leading-7 text-slate-700">
-              Finding golf courses online is easy. Understanding visitor access,
-              course type, location, handicap rules, seasonality and whether a
-              course fits into a realistic trip is much harder.
-            </p>
 
             <p className="mt-4 text-sm leading-7 text-slate-700">
               The goal is to make golf discovery simpler and more accessible,
@@ -152,7 +126,7 @@ export default function AboutPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-700">
-                The Ireland golf trip planner helps golfers shortlist courses,
+                The golf trip planners help golfers shortlist courses,
                 build a day-by-day itinerary, share the trip and vote as a
                 group.
               </p>
@@ -190,12 +164,26 @@ export default function AboutPage() {
               </div>
 
               <div className="mt-auto pt-5">
-                <Link
-                  href="/ireland/planner"
-                  className="block w-full rounded-full bg-emerald-800 px-5 py-3 text-center text-sm font-semibold text-white no-underline transition hover:bg-emerald-900"
-                >
-                  Start Free Golf Trip Planner
-                </Link>
+                <div className="grid gap-2">
+                  <Link
+                    href="/ireland/planner"
+                    className="block rounded-full bg-emerald-800 px-5 py-3 text-center text-sm font-semibold text-white no-underline transition hover:bg-emerald-900"
+                  >
+                    Ireland trip planner
+                  </Link>
+                  <Link
+                    href="/switzerland/planner"
+                    className="block rounded-full bg-emerald-800 px-5 py-3 text-center text-sm font-semibold text-white no-underline transition hover:bg-emerald-900"
+                  >
+                    Switzerland trip planner
+                  </Link>
+                  <Link
+                    href="/portugal/planner"
+                    className="block rounded-full bg-emerald-800 px-5 py-3 text-center text-sm font-semibold text-white no-underline transition hover:bg-emerald-900"
+                  >
+                    Portugal trip planner
+                  </Link>
+                </div>
 
                 <p className="mt-3 text-center text-xs leading-5 text-slate-600">
                   GuestPlayGolf does not take bookings. It helps golfers plan
@@ -279,20 +267,8 @@ export default function AboutPage() {
               </p>
 
               <h2 className="mt-1 text-[22px] font-semibold text-slate-900">
-                Switzerland and Ireland
+                Explore golf in Ireland, Switzerland and the Algarve.
               </h2>
-
-              <p className="mt-4 text-sm leading-7 text-slate-700">
-                GuestPlayGolf is currently focused on Switzerland and Ireland,
-                with regional golf guides and destination pages designed for
-                visiting golfers.
-              </p>
-
-              <p className="mt-4 text-sm leading-7 text-slate-700">
-                Switzerland and Ireland offer very different golfing
-                experiences, but both highlight the same challenge: golfers need
-                clearer information before deciding where to play.
-              </p>
             </div>
 
             <div className="grid gap-3 sm:grid-cols-2">
@@ -322,6 +298,14 @@ export default function AboutPage() {
                   Discover golf across Switzerland with clear information on
                   guest access, regions and seasonal play.
                 </p>
+              </Link>
+              <Link
+                href="/golf-courses-algarve"
+                className="rounded-2xl bg-emerald-800 px-5 py-4 text-white no-underline shadow-sm transition hover:bg-emerald-900"
+              >
+                <div className="text-[17px] font-semibold">
+                  Golf in the Algarve
+                </div>
               </Link>
             </div>
           </div>

@@ -30,6 +30,7 @@ const topics = [
     label: "Suggest a course →",
   },
   {
+    id: "report-a-correction",
     title: "Correct a listing",
     description:
       "Spotted something out of date or in the wrong place? Send us the page and what needs fixing.",
@@ -78,6 +79,7 @@ export default function ContactPage() {
           {topics.map((topic) => (
             <article
               key={topic.title}
+              id={topic.id}
               className="flex flex-col rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-6"
             >
               <h2 className="text-xl font-semibold text-slate-900">

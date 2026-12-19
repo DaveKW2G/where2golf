@@ -41,6 +41,10 @@ await scan(app)
 const regionSource = await readFile(path.join(app, 'switzerland/[region]/page.tsx'), 'utf8')
 const regionBlock = regionSource.match(/const regionNames[^=]*=\s*\{([\s\S]*?)\n\}/)?.[1]
 if (!regionBlock) throw new Error('Could not discover Switzerland regions')
-for (const match of regionBlock.matchAll(/^\s*([A-Z]{2}):/gm)) pages.add('/switzerland/' + match[1].toLowerCase())
+// These region routes currently have no public listings and return 404.
+const unpublishedSwissRegions = new Set(['AR', 'BS', 'GL', 'NW'])
+for (const match of regionBlock.matchAll(/^\s*([A-Z]{2}):/gm)) {
+  if (!unpublishedSwissRegions.has(match[1])) pages.add('/switzerland/' + match[1].toLowerCase())
+}
 await writeFile('app/sitemap-pages.json', JSON.stringify([...pages].sort(), null, 2) + '\n')
 console.log(`Discovered ${pages.size} public sitemap pages`)

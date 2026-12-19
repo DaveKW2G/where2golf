@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
+import Link from "next/link";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -75,6 +76,13 @@ export default function RootLayout({
         </Script>
 
         {children}
+        <footer className="gpg-site-footer border-t border-slate-200 bg-stone-100 px-4 py-5 text-slate-800">
+          <nav aria-label="Footer" className="mx-auto flex max-w-[1120px] flex-wrap items-center justify-center gap-x-4 gap-y-1 text-sm font-medium">
+            <Link href="/about" className="py-2 hover:underline">About</Link>
+            <Link href="/contact" className="py-2 hover:underline">Contact</Link>
+            <Link href="/contact#report-a-correction" className="py-2 hover:underline">Report a correction</Link>
+          </nav>
+        </footer>
       </body>
     </html>
   );
