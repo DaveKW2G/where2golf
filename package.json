@@ -9,7 +9,7 @@
     "lint": "eslint",
     "test:itinerary": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/test-itinerary-recommendations.mts",
     "test:trip-email": "node --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --experimental-strip-types scripts/test-trip-email.mts",
-    "prebuild": "node scripts/generate-sitemap-pages.mjs"
+    "prebuild": "node scripts/generate-sitemap-pages.mjs && node scripts/generate-course-sitemap-dates.mjs"
   },
   "dependencies": {
     "@supabase/ssr": "^0.9.0",
