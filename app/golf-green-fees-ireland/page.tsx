@@ -5,14 +5,17 @@ import Link from 'next/link'
 import CountyCourseExplorer from '@/components/CountyCourseExplorer'
 import { getIrelandCourses } from '@/lib/ireland-courses'
 import { priceBands } from '@/lib/course-explorer'
+import { travelMonth } from '@/lib/portugal-travel-month'
 export const metadata: Metadata = {
   title: 'Golf Green Fees in Ireland | Visitor Rates by Course',
   description: 'Compare visitor green fees across Ireland, including weekday, weekend and winter prices, twilight offers and Golf Ireland rates where available.',
   alternates: { canonical: '/golf-green-fees-ireland' },
   openGraph: { title: 'Golf Green Fees in Ireland | Visitor Rates by Course', description: 'Compare seasonal visitor green fees and dated tee-time quotes for your Irish golf trip.', url: 'https://guestplaygolf.com/golf-green-fees-ireland', type: 'website' },
 }
-export default async function GreenFeesIrelandPage() {
-  const { courses, error } = await getIrelandCourses()
+export default async function GreenFeesIrelandPage({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
+  const [{ courses, error }, params] = await Promise.all([getIrelandCourses(), searchParams])
+  const query = new URLSearchParams()
+  for (const [key, value] of Object.entries(params)) if (typeof value === 'string') query.set(key, value)
   return <main className="min-h-screen overflow-x-hidden bg-stone-100 text-slate-800">
       <Breadcrumbs page="/golf-green-fees-ireland" />
     <section className="bg-gradient-to-b from-emerald-950 via-emerald-900 to-emerald-800 px-5 pb-5 pt-4 text-white lg:pb-7 lg:pt-6"><div className="mx-auto max-w-[480px] lg:max-w-[1120px]"><Link href="/ireland" className="text-sm text-emerald-100">← Explore golf in Ireland</Link><p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-emerald-200">Visitor green-fee guide</p><h1 className="mt-2 text-[28px] font-bold leading-tight sm:text-[32px] lg:text-[42px] lg:leading-[1.08]">Golf Green Fees Ireland</h1><p className="mt-2 text-sm text-emerald-50">Choose weekday, weekend, twilight or winter to compare published visitor rates.</p></div></section>
@@ -31,43 +34,8 @@ export default async function GreenFeesIrelandPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-700">
-                Choose Irish courses, build a day-by-day
-                itinerary and organise your golf trip in one
-                place. Share the plan and let your group vote on
-                where to play.
+                Shortlist courses, plan each day and share the trip with your group.
               </p>
-
-              <div className="mt-4 grid gap-3">
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    1
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Compare the courses below by price and visitor access.
-                  </p>
-                </div>
-
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    2
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Add your preferred courses to each golf day.
-                  </p>
-                </div>
-
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    3
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Share the trip and vote as a group.
-                  </p>
-                </div>
-              </div>
 
               <div className="mt-auto pt-5">
                 <Link
@@ -76,18 +44,13 @@ export default async function GreenFeesIrelandPage() {
                 >
                   Start Free Golf Trip Planner
                 </Link>
-
-                <p className="mt-3 text-center text-xs leading-5 text-slate-600">
-                  Browse Irish courses below and add your
-                  preferred options as you go.
-                </p>
               </div>
             </div>
           </aside>
       </div>
         </IrelandGuideDisclosure>
 
-      <section id="compare-courses" className="scroll-mt-6"><div className="mb-4"><h2 className="text-2xl font-bold">Compare visitor green fees across Ireland</h2><p className="mt-2 text-sm text-slate-600">For great value golf, select €50 or less. Combine a price band with any of the other filters below.</p></div>{error ? <div role="alert" className="rounded-2xl bg-red-50 p-5 text-red-800">Unable to load courses. Please refresh the page to try again.</div> : <CountyCourseExplorer compactMobile courses={courses} countyName="Ireland" source="golf-green-fees-ireland" initialCenter={[53.4,-8]} showCounty pricingFocus />}</section>
+      <section id="compare-courses" className="scroll-mt-6"><div className="mb-4"><h2 className="text-2xl font-bold">Compare visitor green fees across Ireland</h2><p className="mt-2 text-sm text-slate-600">For great value golf, select €50 or less. Combine a price band with any of the other filters below.</p></div>{error ? <div role="alert" className="rounded-2xl bg-red-50 p-5 text-red-800">Unable to load courses. Please refresh the page to try again.</div> : <CountyCourseExplorer compactMobile courses={courses} countyName="Ireland" source="golf-green-fees-ireland" initialCenter={[53.4,-8]} showCounty pricingFocus initialTravelMonth={travelMonth(query.get('travelMonth'))} initialQueryString={query.toString()} />}</section>
       <section aria-labelledby="related-guides-heading" className="rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:p-7">
         <h2 id="related-guides-heading" className="text-2xl font-bold">Continue planning your Irish golf trip</h2>
         <p className="mt-3 text-sm leading-7 text-slate-600">Explore county guides, compare links courses or choose a base for your trip.</p>

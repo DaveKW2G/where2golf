@@ -4,7 +4,7 @@ import { useEffect, useId, useMemo, useRef, useState } from 'react'
 import CourseCard from '@/components/CourseCard'
 import Link from 'next/link'
 import PortugalTravelMonth from '@/components/PortugalTravelMonth'
-import { travelBandLabel, travelMonth, travelMonths } from '@/lib/portugal-travel-month'
+import { travelBandLabel, travelMonth, travelMonthLabel, travelMonths } from '@/lib/portugal-travel-month'
 import { filterCourses, priceBands, distanceKm, type Course, type Filters } from '@/lib/course-explorer'
 import { IrelandRateTypeFrom, irelandRateTypes, localCurrencyFrom, strictCap, matchingIrelandRates, formatIrelandRateBand, irelandRateBandMatch, irelandRateBandLabel } from '@/lib/ireland-rate-filter'
 export type CountyCourse = Course
@@ -61,6 +61,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
   })
   const [filters, setFilters] = useState<Filters>(initialQuery.filters)
   const [month, setMonth] = useState(initialTravelMonth)
+  const inlineGreenFeeFilters = source === 'golf-green-fees-ireland'
   const isAffordableLinks = source === 'affordable-links-golf-ireland'
   const [rateType,setRateType] = useState(() => isIrelandExplorer ? IrelandRateTypeFrom(new URLSearchParams(initialQueryString ?? '').get('rateType')) : '')
   const [rateCurrency,setRateCurrency] = useState(() => localCurrencyFrom(new URLSearchParams(initialQueryString ?? '').get('rateCurrency')))
@@ -286,27 +287,44 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
     return <button type="button" aria-pressed={view==='map'} onClick={()=>setView(current=>current==='map'?'list':'map')} className={`rounded-full border px-5 py-2.5 text-sm font-semibold ${view==='map'?'bg-emerald-800 text-white':'border-emerald-800 text-emerald-800'}`}>{view==='map'?'Hide map':'Show map'}</button>
   }
 
-  const rateControls = (mobile = false) => isIrelandExplorer && <fieldset className="mb-3 grid gap-2 rounded-xl border border-emerald-100 bg-white p-3 sm:grid-cols-2">
-    <legend className="px-1 text-sm font-bold text-emerald-950">Green-fee filters</legend>
-    <label className="text-sm font-semibold">Rate type<select className={mobile ? `${control} min-h-11 max-md:text-base` : control} value={rateType} onChange={event=>{const next=IrelandRateTypeFrom(event.target.value);setRateType(next);if(!next&&!isAffordableLinks)setRateCap('');setVisibleCount(24)}}>
+  const rateTypeControl = (mobile = false) => <label className="text-sm font-semibold">Rate type<select className={mobile ? `${control} min-h-11 max-md:text-base` : control} value={rateType} onChange={event=>{const next=IrelandRateTypeFrom(event.target.value);setRateType(next);if(!next&&!isAffordableLinks)setRateCap('');setVisibleCount(24)}}>
       <option value="">{isAffordableLinks?'Any qualifying rate':'General price guide'}</option>{irelandRateTypes.map(([key,label])=><option value={key} key={key}>{label}</option>)}
-    </select></label>
+  </select></label>
+  const rateControls = (mobile = false) => isIrelandExplorer && (!inlineGreenFeeFilters || rateType) && <fieldset className="mb-3 grid gap-2 rounded-xl border border-emerald-100 bg-white p-3 sm:grid-cols-2">
+    <legend className="px-1 text-sm font-bold text-emerald-950">{inlineGreenFeeFilters ? 'Price limits' : 'Green-fee filters'}</legend>
+    {!inlineGreenFeeFilters && rateTypeControl(mobile)}
     {(rateType || isAffordableLinks) && <>
       <label className="text-sm font-semibold">Currency for price limits<select className={control} value={rateCurrency==='£'?'GBP':'EUR'} onChange={event=>{setRateCurrency(localCurrencyFrom(event.target.value));change('price','')}}><option value="EUR">EUR (€)</option><option value="GBP">GBP (£)</option></select></label>
       <label className="text-sm font-semibold">Maximum price (optional)<input className={control} type="number" inputMode="decimal" min="0.01" max="9999" step="0.01" value={rateCap} onChange={event=>{setRateCap(event.target.value);setVisibleCount(24)}} /></label>
       <p className="self-end text-xs leading-5 text-slate-600">Estimates and dated quotes aren’t used for a maximum price.</p>
     </>}
   </fieldset>
+  const selectedFeeBand = (rateType || isAffordableLinks) && filters.price && (inlineGreenFeeFilters || isAffordableLinks)
+    ? irelandRateBandLabel(filters.price.length, rateCurrency)
+    : ''
   const rateCardProps = (id:number) => {
     const matches=rateResults?.get(id);
+    const typeLabel = irelandRateTypes.find(([value]) => value === rateType)?.[1]
     return matches?.length ? {irelandSelectedRate:{
-      label:irelandRateTypes.find(([value]) => value===rateType)?.[1] ?? 'Qualifying rates',
+      label: typeLabel && month && (inlineGreenFeeFilters || isAffordableLinks) ? `${travelMonthLabel(month)} ${typeLabel.toLowerCase()}` : typeLabel ?? 'Qualifying rates',
       period: matches.some(r=>r.indicative) ? 'Indicative winter rate' : matches.every(r=>r.period && r.period===matches[0].period) ? matches[0].period : undefined,
-      band:[...new Set(matches.map(r=>formatIrelandRateBand(r)+(rateType?'':(' '+(irelandRateTypes.find(([value])=>value===r.type)?.[1]??'').toLowerCase()))+(r.fallback?' (2026 rates)':'')))].join(' · ')
+      band:[...new Set(matches.map(r=>(selectedFeeBand || formatIrelandRateBand(r))+(rateType?'':(' '+(irelandRateTypes.find(([value])=>value===r.type)?.[1]??'').toLowerCase()))+(r.fallback?' (2026 rates)':'')))].join(' · ')
     }} : {};
   }
   const renderCards = (items: Course[]) => <div className="grid gap-4 lg:grid-cols-2">{items.map(c=><CourseCard key={c.id} {...rateCardProps(c.id)} id={c.id} country={c.country||countryName} course_name={c.course_name} town={c.town||''} region={c.region||''} holes={c.holes??undefined} independent_guest_days={c.independent_guest_days??undefined} season={c.season??undefined} price_range={c.price_range??undefined} course_type={c.course_type??undefined} course_image={c.course_image??undefined} portugalSummary={c.portugalSummary} portugalTravel={!isIrelandExplorer && month ? {month, price: c.portugalPrices?.[month]} : undefined} irelandTravelMonth={isIrelandExplorer && month ? month : undefined} latitude={c.latitude??undefined} longitude={c.longitude??undefined} max_handicap={c.max_handicap??undefined} distance={origin && Number.isFinite(distanceKm(c,origin)) ? distanceKm(c,origin) : undefined} searchParams={{country:countryQuery,source,returnTo}} />)}</div>
   return <div>
+    {inlineGreenFeeFilters && monthOptions && <fieldset className="mb-3 grid grid-cols-2 gap-2 rounded-2xl bg-emerald-50 p-3 sm:grid-cols-3">
+      <legend className="px-1 text-sm font-bold text-emerald-950">Compare green fees</legend>
+      <label className="col-span-2 text-sm font-semibold text-slate-700 sm:col-span-1">Travel month
+        <select className={`${control} min-h-11 max-md:text-base`} value={month} onChange={event => changeTravelMonth(event.target.value)}>
+          <option value="">Any month</option>
+          {[...new Set([...(month && !monthOptions.includes(month) ? [month] : []), ...monthOptions])].map(option => <option key={option} value={option}>{travelMonthLabel(option)}</option>)}
+        </select>
+      </label>
+      {rateTypeControl(true)}
+      {select('Price band','price', availablePriceBands.map(b=>({value:b.value,label:rateType ? irelandRateBandLabel(b.value.length,rateCurrency) : b.range})),true)}
+      {month && <Link className="col-span-full hidden text-xs font-semibold text-emerald-950 underline md:block" href={plannerHref}>Use this month in the trip planner</Link>}
+    </fieldset>}
     {compactMobile && <div className="mb-3 space-y-3 md:hidden">
       <Link href={plannerHref} className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-emerald-900 px-4 text-sm font-semibold text-white no-underline hover:bg-emerald-950 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-800">
         Start planning <span aria-hidden="true">→</span>
@@ -315,9 +333,9 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
         <span className="sr-only">Search for a course or town</span>
         <input type="search" value={filters.search} onChange={(event) => change('search', event.target.value)} placeholder="Search for a course or town" className="block min-h-11 w-full rounded-xl border border-emerald-900/15 bg-white px-3 text-base text-slate-900 placeholder:text-slate-600 focus:outline-emerald-700" />
       </label>
-      <div className={`grid items-center gap-2 ${monthOptions ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)]' : 'grid-cols-2'}`}>
+      <div className={`grid items-center gap-2 ${monthOptions && !inlineGreenFeeFilters ? 'grid-cols-[minmax(0,1fr)_minmax(0,1.35fr)_minmax(0,1fr)]' : 'grid-cols-2'}`}>
         <p role="status" aria-live="polite" aria-atomic="true" className="text-sm font-bold tabular-nums text-emerald-950">{courseCountLabel(filtered.length)}</p>
-        {monthOptions && <PortugalTravelMonth compact months={monthOptions} value={month} onChange={changeTravelMonth} />}
+        {monthOptions && !inlineGreenFeeFilters && <PortugalTravelMonth compact months={monthOptions} value={month} onChange={changeTravelMonth} />}
         <button ref={filterTrigger} type="button" aria-haspopup="dialog" aria-controls={sheetId} aria-expanded={sheetOpen} onClick={showFilters} className="inline-flex min-h-11 items-center justify-center gap-1 rounded-xl border border-emerald-900/15 bg-white px-1.5 text-sm font-semibold text-emerald-950 focus-visible:outline-2 focus-visible:outline-emerald-700">
           Filters {activeFilters > 0 && <span className="rounded-full bg-emerald-100 px-1.5 text-xs" aria-label={`${activeFilters} active`}>{activeFilters}</span>}<span aria-hidden="true" className="ml-0.5">☰</span>
         </button>
@@ -336,7 +354,7 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
             <div className="grid gap-3">
               {(countryQuery !== 'ireland' || areaChoices.length > 1) && select('Area','area',areaChoices,true)}
               {rateControls(true)}
-              {select('Price band','price',(rateType || isAffordableLinks) ? availablePriceBands.map(b=>({value:b.value,label:irelandRateBandLabel(b.value.length,rateCurrency)})) : priceChoices,true)}
+              {!inlineGreenFeeFilters && select('Price band','price',(rateType || isAffordableLinks) ? availablePriceBands.map(b=>({value:b.value,label:irelandRateBandLabel(b.value.length,rateCurrency)})) : priceChoices,true)}
               {!hideCourseType && select('Course type','courseType',typeChoices,true)}
               {select('Holes','holes',holesChoices,true)}
               {select('Visitor access','when',accessChoices,true)}
@@ -359,12 +377,12 @@ export default function CountyCourseExplorer({ courses, countyName, source, init
       </dialog>
     </div>}
     <div className={`mb-5 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-slate-200/70 lg:p-5 ${compactMobile ? 'hidden md:block' : ''}`}>
-      {monthOptions && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
+      {monthOptions && !inlineGreenFeeFilters && <div className="mb-4 grid items-end gap-3 rounded-2xl bg-emerald-50 p-4 sm:grid-cols-2">
         <PortugalTravelMonth months={monthOptions} value={month} onChange={changeTravelMonth} />
         <p className="text-xs leading-5 text-emerald-950">{isIrelandExplorer ? "Choose a rate type to filter by the published price for that rate. General price guide uses indicative budget bands." : "Compare visitor green-fee bands for your month. Rates can change within a month and by tee time."} {month && <Link className="font-semibold underline" href={plannerHref}>Use this month in the trip planner</Link>}</p>
       </div>}
       {rateControls()}
-      {pricingFocus && <div className="mb-5"><h2 className="text-xl font-bold text-slate-900">Choose your visitor price band</h2><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>change('price','')} aria-pressed={!filters.price} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${!filters.price?'bg-emerald-800 text-white':'border-slate-300'}`}>All prices</button>{availablePriceBands.map(b=><button key={b.value} type="button" onClick={()=>change('price',b.value)} aria-pressed={filters.price===b.value} className={`rounded-xl border px-4 py-3 text-left text-sm ${filters.price===b.value?'bg-emerald-800 text-white':'border-slate-300'}`}><strong className="block">{(rateType || isAffordableLinks) ? rateCurrency.repeat(b.value.length) : b.value}</strong><span className="mt-1 block text-xs">{(rateType || isAffordableLinks) ? irelandRateBandLabel(b.value.length,rateCurrency) : b.range}</span></button>)}</div></div>}
+      {pricingFocus && !inlineGreenFeeFilters && <div className="mb-5"><h2 className="text-xl font-bold text-slate-900">Choose your visitor price band</h2><div className="mt-3 flex flex-wrap gap-2"><button type="button" onClick={()=>change('price','')} aria-pressed={!filters.price} className={`rounded-xl border px-4 py-3 text-sm font-semibold ${!filters.price?'bg-emerald-800 text-white':'border-slate-300'}`}>All prices</button>{availablePriceBands.map(b=><button key={b.value} type="button" onClick={()=>change('price',b.value)} aria-pressed={filters.price===b.value} className={`rounded-xl border px-4 py-3 text-left text-sm ${filters.price===b.value?'bg-emerald-800 text-white':'border-slate-300'}`}><strong className="block">{(rateType || isAffordableLinks) ? rateCurrency.repeat(b.value.length) : b.value}</strong><span className="mt-1 block text-xs">{(rateType || isAffordableLinks) ? irelandRateBandLabel(b.value.length,rateCurrency) : b.range}</span></button>)}</div></div>}
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         <label className="text-sm font-semibold text-slate-700">Search courses, towns or {regionPlural}<input className={control} value={filters.search} onChange={e=>change('search',e.target.value)} placeholder="Course name or location" /></label>
         {showCounty && select(regionLabel,'county',optionNames(counties))}
