@@ -65,7 +65,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const { coursesWithinDublinHub } = await getDublinCourses();
   const courseCount = coursesWithinDublinHub.length;
   const title = `${courseCount} Golf Courses Near Dublin | Access & Prices`;
-  const description = `Explore ${courseCount} visitor-friendly golf courses within ${dublinRadiusKm} km of Dublin. Compare visitor access and prices, then build and share a free golf trip itinerary.`;
+  const description = `Explore ${courseCount} visitor-friendly golf courses within ${dublinRadiusKm} km of Dublin. Compare green fees and visitor access for golf courses around Dublin.`;
 
   return {
     metadataBase: new URL(siteUrl),
@@ -186,31 +186,11 @@ export default async function GolfNearDublinPage() {
       <section className="mx-auto w-full max-w-[480px] px-4 py-6 lg:max-w-[1120px] lg:px-5 lg:py-8">
         <IrelandGuideDisclosure>
           <div className="mb-4 rounded-2xl bg-white px-5 pb-5 pt-1">
-
             <p className="mt-4 text-[15px] leading-6 text-slate-600 lg:max-w-[720px] lg:text-[17px] lg:leading-7">
-              Explore <strong>{courseCount} visitor-friendly golf courses</strong>{" "}
-              within {dublinRadiusKm} km of Dublin, with clear visitor access
-              and pricing information.
+              Compare green fees for <strong>{courseCount} golf courses</strong>{" "}
+              within {dublinRadiusKm} km of Dublin. Use the filters to compare by
+              travel month, price band and rate type.
             </p>
-
-            <p className="mt-3 text-[15px] leading-6 text-slate-600 lg:max-w-[720px] lg:text-[17px] lg:leading-7">
-              Compare your options, add courses to a free golf-trip itinerary,
-              then share it with your group and vote on where to play.
-            </p>
-
-            <p className="mt-4 text-[13px] font-bold uppercase tracking-[0.14em] text-emerald-800">
-              Plan. Share. Vote. Golf.
-            </p>
-
-            <div className="mt-5 flex flex-wrap gap-3">
-              <span className="inline-block rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-950 backdrop-blur">
-                {courseCount} courses within {dublinRadiusKm} km
-              </span>
-
-              <span className="hidden rounded-full bg-emerald-50 px-4 py-2 text-sm font-semibold text-emerald-950/90 backdrop-blur sm:inline-block">
-                Links, parkland and resort golf
-              </span>
-            </div>
           </div>
         <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-stretch">
           <section className="min-w-0 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-slate-200/70 lg:flex lg:h-full lg:flex-col lg:p-7">
@@ -223,56 +203,9 @@ export default async function GolfNearDublinPage() {
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-600">
-              Dublin is one of the best golf bases in Ireland for visiting
-              golfers. Within easy reach of the city, you can play famous links
-              courses, resort parkland layouts and strong inland options across
-              Dublin, Kildare, Meath, Louth and Wicklow.
+              Find links and parkland courses around Dublin, or look farther afield
+              for a day trip to Kildare, Meath, Louth or Wicklow.
             </p>
-
-            <p className="mt-4 text-sm leading-7 text-slate-600">
-              The region offers a rare mix of world-class coastal golf and
-              visitor-friendly inland courses. This makes Dublin ideal for
-              golfers who want variety, flexibility and strong course choice
-              without spending every day travelling long distances.
-            </p>
-
-            <p className="mt-4 text-sm leading-7 text-slate-600">
-              Dublin is also Ireland&apos;s main international gateway, with
-              excellent flight connections and easy road access to many of the
-              country&apos;s leading visitor golf options.
-            </p>
-
-            <div className="mt-6 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
-                <div className="text-sm font-semibold text-slate-900">
-                  Coastal links
-                </div>
-
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  Famous links courses along the Dublin and north-east coast.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
-                <div className="text-sm font-semibold text-slate-900">
-                  Inland variety
-                </div>
-
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  Parkland and resort options across the wider Dublin region.
-                </p>
-              </div>
-
-              <div className="rounded-2xl bg-stone-50 p-4 ring-1 ring-slate-200">
-                <div className="text-sm font-semibold text-slate-900">
-                  Strong travel base
-                </div>
-
-                <p className="mt-1 text-xs leading-5 text-slate-500">
-                  Good flight access and a large choice within driving range.
-                </p>
-              </div>
-            </div>
           </section>
 
           <aside className="min-w-0">
@@ -286,42 +219,8 @@ export default async function GolfNearDublinPage() {
               </h2>
 
               <p className="mt-3 text-sm leading-6 text-slate-700">
-                Choose courses, build a day-by-day itinerary and organise your
-                Dublin golf trip in one place. Share the plan and let your group
-                vote on where to play.
+                Shortlist courses, plan each day and share the trip with your group.
               </p>
-
-              <div className="mt-4 grid gap-3">
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    1
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Add courses to your shortlist.
-                  </p>
-                </div>
-
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    2
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Assign courses to each golf day.
-                  </p>
-                </div>
-
-                <div className="flex gap-3">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs font-bold text-emerald-800 ring-1 ring-emerald-200">
-                    3
-                  </span>
-
-                  <p className="pt-1 text-sm text-slate-700">
-                    Share the trip and vote as a group.
-                  </p>
-                </div>
-              </div>
 
               <div className="mt-auto pt-5">
                 <Link
@@ -330,11 +229,6 @@ export default async function GolfNearDublinPage() {
                 >
                   Start Free Golf Trip Planner
                 </Link>
-
-                <p className="mt-3 text-center text-xs leading-5 text-slate-600">
-                  Browse the courses below and add your preferred options as you
-                  go.
-                </p>
               </div>
             </div>
           </aside>
