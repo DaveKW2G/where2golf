@@ -2400,7 +2400,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
   },
   154:{
     county:"wicklow",jurisdiction:"ireland",routing:"Arklow Golf Links",holes:18,
-    artwork:{url:"/course-art/ireland-arklow-v3.webp",width:1200,height:800,
+    artwork:{url:"/course-art/ireland-arklow-v4.webp",width:1200,height:800,
       alt:"Daylight illustration of the fairway, coastal dunes and Irish Sea at Arklow Golf Links",position:"center 53%"},
     ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A rating and official scorecard for White tees.",
     defaultTee:"white",par:70,tees:[["white","men",6157,70.7,123,70]],
