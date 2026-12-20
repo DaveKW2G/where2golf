@@ -2412,10 +2412,11 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     facilities:["clubhouse","restaurant","bar","pro_shop","available_buggy_hire"],
     facilityNotes:{},
     pubRates:{
-      source:"https://www.arklowgolflinks.com/visitor-green-fees/",
+      source:"https://brsgolf.com/arklow/visitor_home.php",
       seasons:[
         {dateLabel:"Published visitor rates",coverageNote:"The weekend price also applies on Fridays.",periods:[
-          {label:"Visitor green fees",windows:[],yearUnstated:true,weekday:75,weekend:85},
+          {label:"December 2026",windows:[["2026-12-01","2026-12-31"]],weekday:75,weekend:85},
+          {label:"2027",windows:[["2027-01-01","2027-12-31"]],weekday:95,weekend:105},
         ]},
         {dateLabel:"No separate off-season tariff confirmed",periods:[]},
       ],
