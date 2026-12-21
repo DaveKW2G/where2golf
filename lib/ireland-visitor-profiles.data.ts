@@ -70,7 +70,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     visitorTerms:"A shorter winter layout may be in play. Check with the club before travelling.",
     overview:"Tree-lined fairways through Portumna Forest Park open towards Lough Derg.",
     address:"Portumna Golf Club, Ennis Road, Portumna, Co. Galway, H53 Y038",
-    bookingUrl:"https://portumnagolfclub.ie/contact/",bookingLabel:"Visitor information",
+    bookingUrl:"tel:+353909741059",bookingLabel:"Call to Book",
     facilities:["clubhouse","restaurant","bar","pro_shop","locker_rooms","driving_range","putting_green","chipping_area","practice_bunker","golf_lessons","available_buggy_hire"],
     facilityNotes:{driving_range:"Covered practice bays."},
     pubRates:{
@@ -2057,6 +2057,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     visitorTerms:"Sign in at the clubhouse before playing.",
     overview:"An elevated Dublin course with original heathland turf, hawthorn and gorse. The second loop uses alternate tees; the ratings shown are for the first nine.",
     address:"Carrickmines Golf Club, Golf Lane, Carrickmines, Dublin 18, D18 F443",
+    bookingUrl:"tel:+35312955972",bookingLabel:"Call to Book",
     facilities:["clubhouse","bar","putting_green","pull_trolley_hire"],
     facilityNotes:{bar:"Bar menu available in the clubhouse."},
     pubRates:{
@@ -3471,9 +3472,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       source:"https://www.portmarnock.com/golf/rates/",
       seasons:[
         {dateLabel:"1 April to 31 October · 2026 rates",
-          coverageNote:"Weekday and weekend €€€€€ in the published 2026 tariff. The club has not confirmed a 2027 tariff.",periods:[]},
+          periods:[{label:"18 holes",windows:[["2026-04-01","2026-10-31"]],weekday:320,weekend:320}]},
         {dateLabel:"January to March and November to December · 2026 rates",
-          coverageNote:"Weekday and weekend €€€ in 2026. Shorter winter rounds on the tee sheet are separate products.",periods:[]},
+          periods:[{label:"18 holes",windows:[["2026-01-01","2026-03-31"],["2026-11-01","2026-12-31"]],weekday:150,weekend:150}]},
       ],
     },
   },
@@ -15005,10 +15006,11 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "club_hire",
       "available_buggy_hire",
       "electric_trolley",
+      "pull_trolley_hire",
       "caddies"
     ],
     "facilityNotes": {},
-    "visitorTerms": "The tee-sheet examples are for specific dates, not a standing tariff. Book hired clubs, buggies or a caddie in advance."
+    "visitorTerms": "Men play from the amber tees; women from the red tees. Book hired clubs, buggies or a caddie in advance."
   },
   397:{
     "county": "carlow",
@@ -15103,7 +15105,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "yellow",
         "women",
-        null,
+        5971,
         74.8,
         129,
         74
@@ -15111,7 +15113,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "blue",
         "men",
-        null,
+        7212,
         75.2,
         132,
         72
@@ -15119,7 +15121,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "white",
         "men",
-        null,
+        6898,
         73.4,
         130,
         72
@@ -15127,7 +15129,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "green",
         "men",
-        null,
+        6620,
         72.2,
         128,
         72
@@ -15429,6 +15431,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "restaurant",
       "bar",
       "pro_shop",
+      "driving_range",
+      "putting_green",
+      "chipping_area",
       "available_buggy_hire",
       "pull_trolley_hire",
       "electric_trolley"
