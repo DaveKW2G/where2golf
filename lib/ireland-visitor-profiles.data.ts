@@ -10486,9 +10486,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Celbridge Elm Hall Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "green",
-    "par": 70,
+    "par": 35,
     "tees": [
       [
         "blue",
@@ -10496,7 +10496,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         70.4,
         123,
-        70
+        35
       ],
       [
         "red",
@@ -10504,7 +10504,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         72.2,
         124,
-        72
+        36
       ],
       [
         "green",
@@ -10512,7 +10512,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         69.1,
         120,
-        70
+        35
       ]
     ],
     "access": "Visitors Everyday",
@@ -11184,9 +11184,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Crossgar Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 64,
+    "par": 32,
     "tees": [
       [
         "white",
@@ -11194,7 +11194,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         63.4,
         109,
-        64
+        32
       ],
       [
         "green",
@@ -11202,7 +11202,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         63.2,
         107,
-        64
+        32
       ],
       [
         "red",
@@ -11210,7 +11210,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         61.6,
         102,
-        64
+        32
       ],
       [
         "white",
@@ -11218,7 +11218,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         67.2,
         109,
-        64
+        32
       ],
       [
         "red",
@@ -11226,7 +11226,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         65.4,
         105,
-        64
+        32
       ],
       [
         "green",
@@ -11234,7 +11234,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         66.8,
         109,
-        64
+        32
       ]
     ],
     "access": "Visitors Everyday",
@@ -11360,9 +11360,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Doneraile Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 68,
+    "par": 34,
     "tees": [
       [
         "white",
@@ -11370,7 +11370,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         69.2,
         119,
-        68
+        34
       ],
       [
         "red",
@@ -11378,7 +11378,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         69.5,
         114,
-        69
+        35
       ]
     ],
     "access": "Visitors Everyday",
@@ -11844,9 +11844,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Cushendall Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "blue",
-    "par": 66,
+    "par": 33,
     "tees": [
       [
         "blue",
@@ -11854,7 +11854,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         62.8,
         100,
-        66
+        33
       ],
       [
         "green",
@@ -11862,7 +11862,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         62.2,
         98,
-        66
+        33
       ],
       [
         "red",
@@ -11870,7 +11870,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         66.7,
         119,
-        66
+        33
       ],
       [
         "green",
@@ -11878,7 +11878,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         67.2,
         121,
-        66
+        33
       ],
       [
         "red",
@@ -11886,7 +11886,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         60.9,
         95,
-        66
+        33
       ]
     ],
     "access": "Visitors Everyday",
@@ -12036,9 +12036,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Dunmore East Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "blue",
-    "par": 70,
+    "par": 35,
     "tees": [
       [
         "blue",
@@ -12046,7 +12046,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         64.8,
         104,
-        70
+        35
       ],
       [
         "red",
@@ -12054,7 +12054,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         66.8,
         113,
-        70
+        35
       ]
     ],
     "access": "Visitors Everyday",
@@ -12582,9 +12582,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://glengarriffgolfclub.com/wp-content/uploads/2026/08/Approved-Scorecard-March-2026-1.pdf",
-    "ratingsSourceLabel": "Club scorecard confirms two-lap par 66 and 4,514 yards from White.",
+    "ratingsSourceLabel": "Club scorecard confirms par 33 for nine holes.",
     "defaultTee": "white",
-    "par": 66,
+    "par": 33,
     "tees": [],
     "access": "Visitors Everyday",
     "visitorHeading": "9-hole parkland",
@@ -12712,25 +12712,25 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.greenislandgolfclub.co.uk/scorecard-and-local-rules",
-    "ratingsSourceLabel": "Official club 18-hole scorecard for two laps.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "men’s competition",
-    "par": 71,
+    "par": 36,
     "tees": [
       [
         "men’s competition",
         "men",
-        6090,
+        3123,
         69.7,
         117,
-        71
+        36
       ],
       [
         "green",
         "men",
-        5723,
-        68.0,
+        2897,
+        68,
         114,
-        71
+        36
       ]
     ],
     "access": "Visitors Everyday",
