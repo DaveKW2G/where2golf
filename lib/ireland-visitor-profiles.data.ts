@@ -1018,7 +1018,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     pubRates:{
       source:"https://www.chronogolf.com/club/17624/widget?medium=widget&source=club",
       seasons:[
-        {dateLabel:"Check main-season prices on the tee sheet",periods:[]},
+        {dateLabel:"April to November",periods:[],displayPeriods:[{label:"2026 rates",weekday:180,weekend:180}]},
         {dateLabel:"December to March",periods:[
           {label:"Winter visitor rates",windows:[["2026-12-01","2027-03-31"]],weekday:180,weekend:180},
         ]},
@@ -9390,9 +9390,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Berehaven Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 70,
+    "par": 35,
     "tees": [
       [
         "green",
@@ -9400,7 +9400,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         68.1,
         123,
-        71
+        35
       ],
       [
         "red",
@@ -9408,7 +9408,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         70,
         128,
-        74
+        37
       ],
       [
         "white",
@@ -9416,13 +9416,13 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         69.9,
         130,
-        70
+        35
       ]
     ],
     "access": "Visitors Everyday",
     "visitorHeading": "9-hole coastal parkland",
     "visitorAccess": "Pay through the club website or at the green-fee box, and sign the guestbook. Paying does not reserve a tee time.",
-    "visitorTerms": "The 18-hole visitor fee and tee ratings are for two laps. The separate Glengarriff Golf Club rate is reciprocal, not a general Golf Ireland discount.",
+    "visitorTerms": "The 18-hole visitor fee covers two laps. The separate Glengarriff Golf Club rate is reciprocal, not a general Golf Ireland discount.",
     "overview": "A compact coastal course beside Millcove, near Castletownbere on the Beara Peninsula.",
     "address": "Millcove, Castletownbere, Co. Cork",
     "bookingUrl": "https://berehavengolf.com/visitors/",
