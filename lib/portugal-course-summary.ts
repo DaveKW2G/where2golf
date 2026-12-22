@@ -49,6 +49,8 @@ export function portugalCourseArtwork(id: number, url?: string | null): Portugal
 export function portugalCourseDifficulty(tee: PortugalTee | undefined) {
   if (!tee || !tee.holes || tee.slope == null || tee.rating == null || tee.par == null) return null
   const holes = tee.holes === 9 ? 9 : 18
+  // Do not calculate a nine-hole difficulty from a published two-loop WHS rating/par.
+  if (holes === 9 && (tee.rating >= 50 || tee.par >= 50)) return null
   const relative = (holes * tee.slope / 113 + tee.rating - tee.par - holes) * (18 / tee.holes)
   return relative < -4 ? 1 : relative < -1 ? 2 : relative < 2 ? 3 : relative < 5 ? 4 : 5
 }
