@@ -8971,9 +8971,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
   304:{
     county:"leitrim",jurisdiction:"ireland",routing:"Ballinamore",holes:9,
     artwork:{url:"/course-art/ireland-ballinamore-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballinamore parkland beside the Shannon–Erne Waterway",position:"center 44%"},
-    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"R&A ratings for Ballinamore Golf Club, Creevy, for two loops.",
-    defaultTee:"white",par:70,
-    tees:[["white","men",null,69.8,127,70],["red","men",null,65.2,107,70],["white","women",null,76,130,70],["red","women",null,69.6,120,70]],
+    ratingsSource:"https://www.randa.org/en/course-handicap-calculator",ratingsSourceLabel:"Par is for the front nine; WHS ratings are for 18 holes.",
+    defaultTee:"white",par:35,
+    tees:[["white","men",null,69.8,127,35],["red","men",null,65.2,107,35],["white","women",null,76,130,35],["red","women",null,69.6,120,35]],
     access:"Limited Visitor Access",visitorHeading:"9-hole parkland",
     visitorAccess:"Book online before play. Sunday mornings are reserved for club competitions.",
     visitorTerms:"The club does not specify the round length for its published visitor rate. Tee ratings shown are for two loops.",
@@ -8992,9 +8992,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
   219:{
     county:"dublin",jurisdiction:"ireland",routing:"Ballinascorney",holes:9,
     artwork:{url:"/course-art/ireland-ballinascorney-v1.webp",width:1536,height:1024,alt:"Original illustration of Ballinascorney’s parkland in the Dublin foothills",position:"center 44%"},
-    ratingsSource:"https://www.ballinascorneygolfclub.com/course-guide",ratingsSourceLabel:"Club’s 2026 two-loop scorecard; additional men’s rating from the R&A.",
-    defaultTee:"blue/white",par:71,
-    tees:[["blue/white","men",5757,68.9,122,71],["red/yellow","men",null,65.9,115,71],["red/yellow","women",5171,71.7,128,73]],
+    ratingsSource:"https://www.ballinascorneygolfclub.com/course-guide",ratingsSourceLabel:"Par is for the front nine; WHS ratings are for 18 holes.",
+    defaultTee:"blue/white",par:35,
+    tees:[["blue/white","men",2900,68.9,122,35],["red/yellow","men",2650,65.9,115,35],["red/yellow","women",2650,71.7,128,37]],
     access:"Limited Visitor Access",visitorHeading:"9-hole parkland",
     visitorAccess:"Visitors can book after 4 pm on Tuesdays and at weekends. Book by phone or text and pay at the bar before playing.",
     visitorTerms:"The club does not specify how many holes the published visitor rate covers. Tee ratings shown are for two loops.",
@@ -9474,9 +9474,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Blacklion Golf Club.",
+    "ratingsSourceLabel": "Par shown is the standard front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 72,
+    "par": 36,
     "tees": [
       [
         "red",
@@ -9484,7 +9484,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         71.3,
         120,
-        72
+        36
       ],
       [
         "white",
@@ -9492,7 +9492,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         71.4,
         115,
-        72
+        36
       ],
       [
         "red",
@@ -9500,7 +9500,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         65.6,
         107,
-        68
+        36
       ],
       [
         "white",
@@ -9508,7 +9508,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         76.5,
         132,
-        74
+        36
       ]
     ],
     "access": "Visitors Everyday",
@@ -9674,9 +9674,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Borris Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 70,
+    "par": 35,
     "tees": [
       [
         "white",
@@ -9684,7 +9684,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         70,
         124,
-        70
+        35
       ],
       [
         "red",
@@ -9692,7 +9692,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         72.7,
         127,
-        72
+        36
       ],
       [
         "blue",
@@ -9700,7 +9700,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         70.6,
         126,
-        70
+        35
       ],
       [
         "green",
@@ -9708,7 +9708,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         68.9,
         122,
-        70
+        35
       ],
       [
         "red",
@@ -9716,7 +9716,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         67.6,
         119,
-        70
+        35
       ],
       [
         "green",
@@ -9724,7 +9724,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         74,
         130,
-        74
+        37
       ]
     ],
     "access": "Visitors Everyday",
@@ -9895,9 +9895,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Buncrana Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 66,
+    "par": 33,
     "tees": [
       [
         "red",
@@ -9905,7 +9905,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         62.8,
         103,
-        66
+        33
       ],
       [
         "white",
@@ -9913,7 +9913,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         63.6,
         105,
-        66
+        33
       ],
       [
         "red",
@@ -9921,7 +9921,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         67.2,
         112,
-        70
+        35
       ],
       [
         "white",
@@ -9929,7 +9929,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         68.7,
         115,
-        70
+        35
       ]
     ],
     "access": "Visitors Everyday",
@@ -10177,9 +10177,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Oak Park Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white/blue",
-    "par": 70,
+    "par": 35,
     "tees": [
       [
         "red",
@@ -10187,7 +10187,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         74,
         127,
-        74
+        37
       ],
       [
         "white/blue",
@@ -10195,7 +10195,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         71.6,
         126,
-        70
+        35
       ],
       [
         "red",
@@ -10203,7 +10203,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         68.8,
         121,
-        70
+        35
       ],
       [
         "white/blue",
@@ -10211,7 +10211,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         76.8,
         138,
-        76
+        38
       ]
     ],
     "access": "Visitors Everyday",
@@ -10566,9 +10566,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for City of Belfast Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 67,
+    "par": 33,
     "tees": [
       [
         "yellow",
@@ -10576,7 +10576,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         66.6,
         114,
-        66
+        33
       ],
       [
         "white",
@@ -10584,7 +10584,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         64,
         112,
-        67
+        33
       ],
       [
         "yellow",
@@ -10592,7 +10592,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         62.4,
         109,
-        66
+        33
       ],
       [
         "white",
@@ -10600,7 +10600,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         68.9,
         121,
-        67
+        33
       ]
     ],
     "access": "Visitors Everyday",
@@ -11285,9 +11285,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Crover House Golf Club.",
+    "ratingsSourceLabel": "Par is for the front nine; WHS ratings are for 18 holes.",
     "defaultTee": "white",
-    "par": 64,
+    "par": 32,
     "tees": [
       [
         "red",
@@ -11295,7 +11295,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         61.8,
         103,
-        66
+        33
       ],
       [
         "white",
@@ -11303,7 +11303,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         62.1,
         111,
-        64
+        32
       ],
       [
         "red",
@@ -11311,7 +11311,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
         null,
         60.4,
         95,
-        64
+        32
       ]
     ],
     "access": "Visitors Everyday",
