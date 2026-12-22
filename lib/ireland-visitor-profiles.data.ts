@@ -9105,14 +9105,14 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       "position": "center 44%"
     },
     "ratingsSource": "https://www.randa.org/en/course-handicap-calculator",
-    "ratingsSourceLabel": "R&A ratings for Ballyneety Golf Club.",
+    "ratingsSourceLabel": "R&A ratings and published scorecard distances.",
     "defaultTee": "blue",
     "par": 70,
     "tees": [
       [
         "blue",
         "men",
-        null,
+        6236,
         70.3,
         131,
         70
@@ -9120,7 +9120,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "white",
         "men",
-        null,
+        5933,
         69,
         128,
         70
@@ -9128,7 +9128,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "green",
         "men",
-        null,
+        5627,
         67.5,
         125,
         70
@@ -9136,7 +9136,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
       [
         "red",
         "women",
-        null,
+        4965,
         69.7,
         119,
         71
@@ -9146,37 +9146,82 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     "visitorHeading": "18-hole parkland",
     "visitorAccess": "Use Casual Booking for regular visitor tee times. Open competitions have separate fees and entry rules.",
     "visitorTerms": "The club hosts the 2027 Junior Ryder Cup. Check visitor availability around the event.",
-    "overview": "Parkland south of Limerick city, with extensive practice and driving-range facilities.",
+    "overview": "Parkland south of Limerick city with elevated views towards the Clare Hills.",
     "address": "Ballyneety, Co. Limerick, V94 7W13",
     "bookingUrl": "https://visitors.brsgolf.com/ballyneety#/course/1",
     "facilities": [
       "clubhouse",
+      "restaurant",
+      "bar",
       "locker_rooms",
+      "pro_shop",
       "driving_range",
-      "short_game_area",
-      "putting_green"
+      "putting_green",
+      "chipping_area",
+      "practice_bunker",
+      "golf_lessons",
+      "available_buggy_hire",
+      "electric_trolley",
+      "pull_trolley_hire",
+      "club_hire",
+      "caddies",
+      "car_park"
     ],
-    "facilityNotes": {},
+    "facilityNotes": {
+      "driving_range": "TrackMan range, outdoor bays and swing studios.",
+      "caddies": "Available on request.",
+      "available_buggy_hire": "Subject to course and weather conditions."
+    },
     "pubRates": {
       "source": "https://visitors.brsgolf.com/ballyneety#/course/1",
       "seasons": [
         {
-          "dateLabel": "December 2026 booking checks · indicative",
-          "periods": [],
-          "displayPeriods": [
+          "dateLabel": "April to October 2027",
+          "periods": [
             {
-              "label": "Weekday and weekend",
+              "label": "",
+              "windows": [
+                [
+                  "2027-04-01",
+                  "2027-10-31"
+                ]
+              ],
+              "weekday": [
+                100,
+                175
+              ],
+              "weekend": [
+                100,
+                175
+              ]
+            }
+          ],
+          "golfIreland": {
+            "eligibility": "Valid Golf Ireland number required at check-in. Savings vary by tee time.",
+            "percentage": "Approx. 36–50%"
+          }
+        },
+        {
+          "dateLabel": "December to March",
+          "periods": [
+            {
+              "label": "",
+              "windows": [
+                [
+                  "2026-12-01",
+                  "2027-03-31"
+                ]
+              ],
               "weekday": [
                 40,
                 65
               ],
-              "weekend": 50
+              "weekend": [
+                50,
+                65
+              ]
             }
           ]
-        },
-        {
-          "dateLabel": "No separate published rate",
-          "periods": []
         }
       ]
     }

@@ -143,7 +143,7 @@ function VerifiedDayRows({season}:{season:NonNullable<ReturnType<typeof irelandV
    {visitorDays.map(({key,label})=>{
      const entries=season.periods.flatMap(period=>!earlyBird(period.label)&&period[key] ? [{band:period[key],qualifier:verifiedQualifier(period.label)}] : []);
      const unique=entries.filter((entry,i)=>entries.findIndex(other=>other.band===entry.band&&other.qualifier===entry.qualifier)===i);
-     if(!unique.length) return null;
+     if(!unique.length) return <div key={key} className={rowClass}><dt className="text-slate-700">{label}</dt><dd className="text-right font-semibold text-emerald-950">N/A</dd></div>;
      return <div key={key} className={rowClass}><dt className="text-slate-700">{label}</dt>
        {unique.length<=1 ? <dd className="text-right font-semibold text-emerald-950">
          {unique[0].band}
