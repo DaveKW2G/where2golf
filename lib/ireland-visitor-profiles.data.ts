@@ -9145,7 +9145,7 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
     "access": "Visitors Everyday",
     "visitorHeading": "18-hole parkland",
     "visitorAccess": "Use Casual Booking for regular visitor tee times. Open competitions have separate fees and entry rules.",
-    "visitorTerms": "The club hosts the 2027 Junior Ryder Cup. Check visitor availability around the event.",
+    "visitorTerms": "The club hosts the 2027 Junior Ryder Cup. Check visitor availability around the event. Tee-sheet prices vary by time. Twilight usually starts at 3pm weekdays and 4pm weekends in the main season; 1pm weekdays and 2pm weekends in winter. Early-bird rates are available before 8am on main-season weekdays.",
     "overview": "Parkland south of Limerick city with elevated views towards the Clare Hills.",
     "address": "Ballyneety, Co. Limerick, V94 7W13",
     "bookingUrl": "https://visitors.brsgolf.com/ballyneety#/course/1",
@@ -9186,14 +9186,9 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
                   "2027-10-31"
                 ]
               ],
-              "weekday": [
-                100,
-                175
-              ],
-              "weekend": [
-                100,
-                175
-              ]
+              "weekday": 175,
+              "weekend": 175,
+              "twilight": 100
             }
           ],
           "golfIreland": {
@@ -9212,13 +9207,11 @@ export const verifiedVisitorProfiles: Readonly<Record<number,IrelandVisitorProfi
                   "2027-03-31"
                 ]
               ],
-              "weekday": [
+              "weekday": 65,
+              "weekend": 65,
+              "twilight": [
                 40,
-                65
-              ],
-              "weekend": [
-                50,
-                65
+                50
               ]
             }
           ]
